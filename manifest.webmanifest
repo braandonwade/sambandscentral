@@ -1,0 +1,16 @@
+{
+  "name": "Sambandscentral",
+  "short_name": "Sambandscentral",
+  "description": "Operatörsverktyg för sambandscentralen på Västerås Cityfestival",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#00265A",
+  "theme_color": "#00265A",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon-maskerbar.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
