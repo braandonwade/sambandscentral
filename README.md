@@ -1,6 +1,6 @@
 # Sambandscentral
 
-Operatörsverktyg för sambandscentralen på Västerås Cityfestival: översikt, ärenden med guidade rutiner, schema, resurser och organisation.
+Operatörsverktyg för sambandscentralen på Västerås Cityfestival: översikt, ärenden med guidade rutiner, schema och organisation.
 
 Allt som skrivs in sparas bara i webbläsaren på den dator som används. Inget skickas till GitHub eller någon annan server. Sidan hämtar bara väder från SMHI och VMA från Sveriges Radio.
 
@@ -8,7 +8,8 @@ Allt som skrivs in sparas bara i webbläsaren på den dator som används. Inget 
 
 | Fil | Innehåll |
 |---|---|
-| `kalla/vyer.js` | Alla vyer: översikt, ärenden, rutiner, schema, resurser, inställningar |
+| `kalla/vyer.js` | Alla vyer: översikt, ärenden, rutiner, inställningar |
+| `kalla/schema.js` | Schemat: artistprogram och att göra, en dag i taget |
 | `kalla/rutiner.js` | Grundrutinerna (frågor, svar och åtgärder) |
 | `kalla/bas.js` | Lagring, uppdatering av sparade uppgifter, exempeldata, väder och VMA |
 | `kalla/org.js` | Organisationsträdet |
