@@ -16,7 +16,7 @@ nav a:hover{background:var(--b3)}nav a[aria-current]{background:#fff;color:var(-
 .oversikt nav a[aria-current]{background:var(--b3);color:#fff}
 nav em{font-style:normal;font-weight:700;background:var(--ice);color:var(--ink);padding:0 .45rem;font-size:1rem}nav em.sen{background:var(--gulk)}
 .nytt{background:var(--gul);color:var(--ink);font-weight:700;font-size:1.25rem;display:flex;align-items:center;padding:0 2rem;text-decoration:none;white-space:nowrap}.nytt:hover{background:#fff}
-.halv .rad{gap:.4rem}.halv .ur{font-size:1.9rem;min-width:6.3rem;padding:.7rem .2rem .7rem 1rem}.halv nav a{padding:0 .62rem;font-size:1.02rem}.halv .nytt{padding:0 1rem;font-size:1.1rem}
+.halv .rad{gap:.4rem}.halv .ur{font-size:1.9rem;min-width:5.6rem;padding:.7rem .2rem .7rem 1rem}.halv nav a{padding:0 .42rem;font-size:.96rem}.halv .nytt{padding:0 1rem;font-size:1.1rem}
 .smal .rad{flex-wrap:wrap;gap:0}.smal .ur{flex:1}.smal nav{order:3;flex:1 0 100%;overflow-x:auto;min-height:2.8rem}
 .fel{background:var(--rosa);padding:.5rem 1.5rem;font-weight:600}
 
@@ -87,7 +87,7 @@ input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--navy);flex:no
 .ik{width:1.6rem;height:1.6rem;flex:none}.ar .ik{width:1.9rem;height:1.9rem}.tat .ar .ik{width:1.35rem;height:1.35rem}.guide header .ik{width:1.9rem;height:1.9rem}.rutiner h2{display:flex;gap:.6rem;align-items:center}.val .ik{width:2.9rem;height:2.9rem}.halv .val .ik{width:2.3rem;height:2.3rem}.smal .val .ik{width:1.8rem;height:1.8rem}
 .val button{display:flex;gap:1.1rem;align-items:center;background:var(--navy);color:#fff;border:0;font-size:1.4rem;font-weight:600;text-align:left;padding:1.35rem 1.2rem;line-height:1.15}.val button:hover{background:var(--b3)}.val .akut{background:var(--rod)}.halv .val button{font-size:1.2rem;padding:1.15rem .9rem}.smal .val button{font-size:1.05rem;padding:1rem .8rem}
 
-.duo{display:grid;grid-template-columns:1.35fr 1fr;min-height:100%}.smal .duo{display:block}.halv .duo{grid-template-columns:1.12fr 1fr}
+.duo{display:grid;grid-template-columns:1.35fr 1fr;min-height:100%}.smal .duo{display:block}.halv .duo{grid-template-columns:1.5fr 1fr}
 .vanster{background:var(--ice)}.vanster .guide{padding:1.4rem 2rem 3rem}.halv .vanster .guide{padding:1.1rem 1.1rem 3rem}.hoger{padding:1.4rem 1.6rem 3rem}.halv .hoger{padding:1.1rem}
 .smalare .guide{background:var(--ice);padding:1.5rem 2rem}
 .guide>header{display:flex;gap:.8rem;align-items:center;margin-bottom:.8rem;flex-wrap:wrap}.guide h2{font-size:1.35rem;letter-spacing:-.01em}.guide header .btn{margin-left:auto}
@@ -411,3 +411,22 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 .filst{display:flex;align-items:center;padding:0 .7rem;margin-right:0;text-decoration:none}.filst svg{width:1.45rem;height:1.45rem}
 .filst.f-ok{opacity:.8}.filst:hover{opacity:1;background:var(--b3)}.filst.f-ingen:hover,.filst.f-behorighet:hover{background:#fff}
 .opknapp{margin:.55rem .2rem}.halv .opknapp .lang{display:none}
+
+/* Tonad kant där menyn eller rutineditorn går att scrolla vidare */
+.mer-h{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 3rem),transparent)}
+.mer-v{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 3rem),transparent)}
+.mer-v.mer-h{-webkit-mask-image:linear-gradient(to right,transparent,#000 3rem,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(to right,transparent,#000 3rem,#000 calc(100% - 3rem),transparent)}
+
+/* Rutinlistan: en rad per rutin, hela raden öppnar den */
+.rstatus{display:inline-block;background:var(--gul);padding:.3rem .7rem;margin:0 0 1.2rem;font-weight:600}
+.rlista{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(21rem,1fr));gap:0 2.5rem}
+.rlista li{display:flex;align-items:center;border-bottom:1px solid #c9d6e3}
+.rlank{flex:1;min-width:0;display:flex;align-items:center;gap:.75rem;padding:.65rem .5rem;text-decoration:none}
+.rlank:hover{background:var(--ice)}.rlank b{font-size:1.15rem;font-weight:600}.rlank small{display:block;font-size:.9rem}
+.rlank span{min-width:0;flex:1}.rfast{font-style:normal;font-size:.85rem;font-weight:600;border:1px solid var(--navy);padding:0 .4rem;white-space:nowrap}
+.rand{font-size:.95rem;font-weight:600;padding:.4rem .6rem;white-space:nowrap}.rand:hover{background:var(--ice)}
+
+/* Guiden och editorn på halv skärm */
+.logg li.ltom{display:block;opacity:.75}
+.halv .edtop{gap:.4rem;padding:.6rem 1rem}.halv .edtop #ednamn{width:13rem;font-size:1.3rem}.halv .fast input{width:9rem}
+.halv .edtop .lang{display:none}.halv .edtop .btn{padding:.36rem .7rem}.halv #edstatus{display:none}.halv .zoom{margin-left:auto}
