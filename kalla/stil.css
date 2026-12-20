@@ -190,7 +190,7 @@ dialog{margin:auto;border:0;padding:1.6rem;width:min(42rem,94vw);color:var(--ink
 .oruta.dim{opacity:.35}.oruta.traff{background:var(--gul);color:var(--ink)}
 .oruta .olucka{margin-top:.2rem;font-size:.85rem;font-weight:600;background:var(--gul);color:var(--ink);padding:0 .3rem;align-self:flex-start}
 .onamn{font-size:1.05rem!important;font-weight:700!important;padding:.15rem .3rem!important;margin-bottom:.15rem}
-.trad.passad{overflow:hidden}.trad.passad .tradin{transform-origin:0 0}
+.trad.passad{overflow:auto}.trad.passad .tradin{transform-origin:0 0}
 .orgsida.skarm .orgvanster{padding:1rem 1.5rem}
 .onu{background:#fff;padding:.5rem .7rem;margin-bottom:.9rem}.onu a{font-weight:600}
 .orut{margin:-.4rem 0 .8rem}
@@ -430,3 +430,24 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 .logg li.ltom{display:block;opacity:.75}
 .halv .edtop{gap:.4rem;padding:.6rem 1rem}.halv .edtop #ednamn{width:13rem;font-size:1.3rem}.halv .fast input{width:9rem}
 .halv .edtop .lang{display:none}.halv .edtop .btn{padding:.36rem .7rem}.halv #edstatus{display:none}.halv .zoom{margin-left:auto}
+
+/* Organisation: en verktygsrad, träd eller lista, trädet och panelen scrollar var för sig */
+.ovy{display:inline-flex}.ovy .btn+.btn{margin-left:-.12rem}
+.orgsida{height:100%}.orgvanster,.orgpanel{min-height:0;overflow:auto}.smal .orgsida{height:auto}
+.halv .otopp{gap:.4rem}.halv .osok input{width:12rem}.halv .otopp .btn{padding:.36rem .75rem}
+.oinfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.olista{border-collapse:collapse;width:100%;max-width:70rem}
+.olista th{text-align:left;font-size:.95rem;padding:.4rem .5rem;border-bottom:2px solid var(--navy)}
+.olista td{padding:.45rem .5rem;border-bottom:1px solid #c9d6e3;vertical-align:top}
+.olista td:first-child a{font-weight:600;text-decoration:none}.olista td:first-child a:hover{text-decoration:underline}
+.olista tr.otop td{border-top:2px solid var(--navy)}.olista tr.otop td:first-child a{font-weight:700;font-size:1.08rem}
+.olista tr.oext td:first-child a{font-style:italic}
+.olista tr.vald td{background:var(--ice)}.olista .ledig{font-style:normal;background:var(--gul);padding:0 .3rem}.olista .otomt{opacity:.6}
+.olista td:last-child{white-space:nowrap;font-weight:600}
+
+/* Zoom i organisationsträdet */
+.tradram{position:relative}
+.ozoom{position:absolute;top:.4rem;right:.4rem;z-index:6;display:flex;box-shadow:0 .2rem .6rem rgba(0,38,90,.15)}
+.ozoom .btn{padding:.25rem .7rem;font-size:1.05rem;border-radius:0}.ozoom .btn+.btn{margin-left:-.12rem}.ozoom .ozv{min-width:4.6rem;font-size:.95rem}.ozoom .ozv[aria-pressed=true]{background:var(--ice)}
+@media print{.ozoom{display:none}}
+.trad.passad{cursor:grab}.trad.panorera{cursor:grabbing;user-select:none}

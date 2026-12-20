@@ -78,7 +78,7 @@ function festDagar(n) {
 }
 
 /* ---------- Visning ---------- */
-let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false;
+let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 'trad', oVisaM = false, oHjalp = false, oVisadVald = '', oZoom = null; /* oZoom null = anpassa efter skärmen */
 const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, ...n.pass.flatMap(p => [p.namn, p.tel])].some(x => String(x || '').toLowerCase().includes(q)); };
 function ruta(n, vald) {
   const b = bemannad(n), q = nastaPass(n), l = luckor(n).filter(x => x[1] > Date.now());
@@ -107,7 +107,7 @@ function orgLarm() {
   const tom = S.org.filter(n => !ext(n) && !barnTill(n.id).length && !n.pass.some(harNamn)), sak = saknasIRutiner();
   let h = '';
   if (l.length) h += `<div class="olarm"><b>Luckor i bemanningen</b><ul>${l.slice(0, 6).map(({ n, x }) => `<li><a href="#org/${n.id}">${esc(n.roll)}</a> saknas ${spann(x)}</li>`).join('')}${l.length > 6 ? `<li>och ${l.length - 6} till</li>` : ''}</ul></div>`;
-  if (!oSkarm && tom.length) h += `<div class="oinfo"><b>${tom.length === 1 ? 'En roll saknar' : `${tom.length} roller saknar`} namn</b> ${tom.slice(0, 6).map(n => `<a href="#org/${n.id}">${esc(n.roll)}</a>`).join(', ')}${tom.length > 6 ? ` och ${tom.length - 6} till` : ''}</div>`;
+  if (!oSkarm && tom.length) h += `<div class="oinfo"><b>${tom.length === 1 ? 'En roll saknar' : `${tom.length} roller saknar`} namn</b> ${tom.slice(0, 3).map(n => `<a href="#org/${n.id}">${esc(n.roll)}</a>`).join(', ')}${tom.length > 3 ? ` och ${tom.length - 3} till` : ''}</div>`;
   if (!oSkarm && sak.length) h += `<div class="oinfo"><b>Rutinerna nämner roller som inte finns i trädet</b> ${sak.map(esc).join(', ')}. Lägg till rollen, eller skriv namnet under Kallas också på en befintlig roll.</div>`;
   return h ? `<div class="olarmen">${h}</div>` : '';
 }
@@ -116,11 +116,21 @@ function vOrg(i) {
   if (oSok) S.org.filter(traff).forEach(x => anor(x).forEach(a => visa.add(a.id)));
   const antal = oSok ? S.org.filter(traff).length : 0;
   const fria = friRoller().map(x => `<div class="ofri" data-fri="${x.id}" style="left:${x.fx ?? 0}px;top:${x.fy ?? 0}px;${x.fx == null ? 'visibility:hidden' : ''}"><ul>${gren(x, i, sett, visa)}</ul></div>`).join('');
-  const trad = S.org.length ? `<div class="trad ${oPassa || oSkarm ? 'passad' : ''}"><div class="tradin"><ul>${rotter().map(x => gren(x, i, sett, visa)).join('')}</ul>${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
+  const zoom = oSkarm ? '' : `<div class="ozoom" role="group" aria-label="Zoom"><button class="btn" data-ozoom="-1" aria-label="Zooma ut">−</button><button class="btn ozv" data-ozoom="0" title="Anpassa till skärmen">${Math.round(oSkala * 100)} %</button><button class="btn" data-ozoom="1" aria-label="Zooma in">+</button></div>`;
+  const trad = S.org.length ? `<div class="tradram">${zoom}<div class="trad ${oPassa || oSkarm || oZoom != null ? 'passad' : ''}"><div class="tradin"><ul>${rotter().map(x => gren(x, i, sett, visa)).join('')}</ul>${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
   const verktyg = oSkarm ? `<button class="btn liten" data-oskarm>Avsluta skärmläge</button>` : `<label class="osok"><span class="sr">Sök roll eller person</span><input id="osok" type="search" value="${esc(oSok)}" placeholder="Sök roll eller person" autocomplete="off"></label>${oSok ? `<span class="tips">${antal === 1 ? 'En träff' : `${antal} träffar`}</span>` : ''}
-    <button class="btn" data-onytt>Lägg till roll</button><button class="btn" data-opassa aria-pressed="${oPassa}">Anpassa till skärmen</button><button class="btn" data-oskarm>Skärmläge</button>
-    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera och mallar</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och pass till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla arbetspass</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
-  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion vid sidan om. Släpp en roll eller en linjes fäste på en linje för att hänga den på linjen. En roll med fri placering kan du dra vart du vill. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, eller vid kanten för att lägga den bredvid.</p>'}${orgLarm()}${trad}</div>${n ? orgPanel(n) : ''}</div>`;
+    <button class="btn" data-onytt>Lägg till roll</button><span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button></span>
+    <div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>
+    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och pass till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla arbetspass</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
+  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy === 'lista' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion vid sidan om. Släpp en roll eller en linjes fäste på en linje för att hänga den på linjen. En roll med fri placering kan du dra vart du vill. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, eller vid kanten för att lägga den bredvid.</p>'}${orgLarm()}${oVy === 'lista' && !oSkarm ? orgLista(i) : trad}</div>${n ? orgPanel(n) : ''}</div>`;
+}
+/* Listan: en rad per roll i trädets ordning, med vem som har rollen nu. Lättare att läsa på halv skärm. */
+function orgLista(i) {
+  const rader = [], sett = new Set(), q = oSok.trim();
+  const ga_ = (n, niv) => { if (sett.has(n.id)) return; sett.add(n.id); if (!q || traff(n)) rader.push([n, niv]); barnTill(n.id).forEach(x => ga_(x, niv + 1)); };
+  [...rotter(), ...friRoller()].forEach(n => ga_(n, 0)); S.org.forEach(n => ga_(n, 0));
+  const vem = n => { const b = bemannad(n), x = nastaPass(n); return b.length ? b.map(p => `<b>${esc(p.namn || 'Namn saknas')}</b>${p.tel ? ` <span class="nw">${esc(p.tel)}</span>` : ''}`).join('<br>') : x ? `<em class="ledig">Ingen nu. ${kl(ms(x.a))}: ${esc(x.namn || x.tel)}</em>` : n.pass.length ? '<em class="ledig">Ingen bemannad nu</em>' : '<span class="otomt">Inget namn ifyllt</span>'; };
+  return `<table class="olista"><thead><tr><th>Roll</th><th>Har rollen nu</th><th>Talgrupp</th></tr></thead><tbody>${rader.map(([n, niv]) => `<tr class="${n.id === i ? 'vald' : ''} ${niv ? '' : 'otop'} ${ext(n) ? 'oext' : ''}"><td style="padding-left:${.5 + Math.min(niv, 5) * 1.3}rem"><a href="#org/${n.id}">${esc(n.roll || 'Ny roll')}</a></td><td>${vem(n)}</td><td>${esc(n.kanal)}</td></tr>`).join('') || '<tr><td colspan="3">Inga träffar.</td></tr>'}</tbody></table>`;
 }
 function passTidslinje(n) {
   const p = n.pass.filter(x => harNamn(x) && (x.a || x.e)); if (!p.length) return '';
@@ -158,10 +168,31 @@ function orgEfter() {
   if (ny) spara();
   const W = Math.max(tr.offsetLeft + tr.offsetWidth, ...friRoller().map(n => { const d = $(`[data-fri="${n.id}"]`); return d ? n.fx + d.offsetWidth + 40 : 0; })), H = Math.max(tr.offsetTop + tr.offsetHeight, ...friRoller().map(n => { const d = $(`[data-fri="${n.id}"]`); return d ? n.fy + d.offsetHeight + 24 : 0; }));
   u.style.width = W + 'px'; u.style.height = H + 'px';
-  if (t.classList.contains('passad')) { const w = t.clientWidth, h = innerHeight - t.getBoundingClientRect().top - 12; oSkala = Math.max(.3, Math.min(oSkarm ? 1.8 : 1, w / W, h / H)); u.style.transform = `scale(${oSkala})`; t.style.height = H * oSkala + 'px'; }
+  if (t.classList.contains('passad')) { const w = t.clientWidth, h = Math.max(240, innerHeight - t.getBoundingClientRect().top - 12); oSkala = oZoom != null && !oSkarm ? oZoom : Math.max(oSkarm ? .3 : .6, Math.min(oSkarm ? 1.8 : 1, w / W, h / H)); u.style.transform = `scale(${oSkala})`; t.style.height = Math.min(H * oSkala + 20, h) + 'px'; }
+  /* Under 60 % blir texten oläslig. Då får trädet scrollas i stället för att krympa mer. */
+  u.style.marginRight = W * (oSkala - 1) + 'px'; u.style.marginBottom = H * (oSkala - 1) + 'px';
   orgLinjer();
+  const v = $('.oruta.vald', t), id_ = vag()[1] || ''; if (v && oVisadVald !== id_) { const tb = t.getBoundingClientRect(), vb = v.getBoundingClientRect(); if (vb.left < tb.left || vb.right > tb.right) t.scrollLeft += vb.left - tb.left - (tb.width - vb.width) / 2; if (vb.top < tb.top || vb.bottom > tb.bottom) t.scrollTop += vb.top - tb.top - (tb.height - vb.height) / 2; }
+  oVisadVald = id_; kanter(); const zv = $('.ozv'); if (zv) { zv.textContent = Math.round(oSkala * 100) + ' %'; zv.title = oZoom == null ? 'Anpassad till skärmen' : 'Klicka för att anpassa till skärmen'; zv.setAttribute('aria-pressed', oZoom == null); }
 }
 let oSkala = 1;
+/* Zoom: knapparna, eller Ctrl/⌘ och scrollhjulet (nypa på styrplattan). Mitten av det som syns ligger kvar. */
+function orgZooma(k, fx = .5, fy = .5) {
+  const t = $('.trad'); if (!t) return; const cx = (t.scrollLeft + t.clientWidth * fx) / oSkala, cy = (t.scrollTop + t.clientHeight * fy) / oSkala;
+  oZoom = k === 0 ? null : Math.round(Math.min(1.8, Math.max(.3, (oZoom ?? oSkala) * (k === 1 ? 1.1 : k === -1 ? 1 / 1.1 : k))) * 1000) / 1000; /* k: 1 eller -1 från knapparna, annars en faktor */
+  if (oZoom != null) t.classList.add('passad'); else if (!oPassa) t.classList.remove('passad');
+  orgEfter(); t.scrollLeft = cx * oSkala - t.clientWidth * fx; t.scrollTop = cy * oSkala - t.clientHeight * fy; kanter();
+}
+/* Dra i en tom yta för att flytta vyn när trädet är större än rutan */
+let oPan = null;
+$('#sida').addEventListener('pointerdown', e => { const t = e.target.closest?.('.trad'); if (!t || e.button || e.target.closest('.oruta, button, a, input, select, [data-fh], [data-fny], .ofri') || (t.scrollWidth <= t.clientWidth && t.scrollHeight <= t.clientHeight)) return; oPan = { t, x: e.clientX, y: e.clientY, l: t.scrollLeft, o: t.scrollTop }; t.classList.add('panorera'); });
+addEventListener('pointermove', e => { if (!oPan) return; oPan.t.scrollLeft = oPan.l - (e.clientX - oPan.x); oPan.t.scrollTop = oPan.o - (e.clientY - oPan.y); });
+for (const h of ['pointerup', 'pointercancel']) addEventListener(h, () => { if (oPan) { oPan.t.classList.remove('panorera'); oPan = null; } });
+/* Hjulet: zoomen följer hur långt man scrollar. Ett hack på musen ger ungefär 7 %, en nypning på styrplattan går mjukt. */
+let oHjul = null;
+$('#sida').addEventListener('wheel', e => { const t = e.target.closest?.('.trad'); if (!t || !(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const b = t.getBoundingClientRect(), d = Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode === 1 ? 33 : 1)));
+  oHjul = { f: (oHjul?.f || 1) * Math.exp(-d * .0012), x: (e.clientX - b.left) / b.width, y: (e.clientY - b.top) / b.height, v: oHjul?.v };
+  if (!oHjul.v) oHjul.v = requestAnimationFrame(() => { const h = oHjul; oHjul = null; if (Math.abs(h.f - 1) > .001) orgZooma(h.f, h.x, h.y); }); }, { passive: false });
 /* Streckade linjer från fritt placerade roller till de roller de stöttar. Utan kopplingar stöttar rollen hela organisationen. */
 function orgLinjer(tmp) {
   const u = $('.tradin'), svg = $('.olinjer'); if (!u || !svg) return;
@@ -198,9 +229,13 @@ function orgKlick(d) {
   if ('ostod' in d) { const m = orgRoll(d.ostod), x = nyRoll('Ny stödfunktion', m.id, { sida: true }); m.ihop = false; S.org.push(x); oByter = x.id; spara(); ga('org/' + x.id); return true; }
   if ('oover' in d) { const m = orgRoll(d.oover), x = nyRoll('Ny roll', m.under && orgRoll(m.under) ? m.under : '', { sida: m.sida }); m.under = x.id; m.sida = false; S.org.splice(S.org.indexOf(m), 0, x); oByter = x.id; spara(); ga('org/' + x.id); return true; }
   if ('ofall' in d) { const x = orgRoll(d.ofall); x.ihop = !x.ihop; spara(); rita(); return true; }
-  if ('opassa' in d) { oPassa = !oPassa; rita(); return true; }
-  if ('oskarm' in d) { oSkarm = !oSkarm; oSok = ''; ga('org'); return true; }
-  if ('omeny' in d) { oMeny = !oMeny; rita(); return true; }
+  if ('opassa' in d) { oPassa = !oPassa; oVisaM = false; rita(); return true; }
+  if ('ozoom' in d) { orgZooma(+d.ozoom); return true; }
+  if ('ovy' in d) { oVy = d.ovy; oVisaM = false; rita(); return true; }
+  if ('ovisa' in d) { oVisaM = !oVisaM; oMeny = false; rita(); return true; }
+  if ('ohjalp' in d) { oHjalp = !oHjalp; oVisaM = false; rita(); return true; }
+  if ('oskarm' in d) { oSkarm = !oSkarm; oSok = ''; oVisaM = false; ga('org'); return true; }
+  if ('omeny' in d) { oMeny = !oMeny; oVisaM = false; rita(); return true; }
   if ('oskriv' in d) { oMeny = false; rita(); setTimeout(() => print(), 50); return true; }
   if ('oexcel' in d) { oMeny = false; rita(); try { orgExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } return true; }
   if ('omall' in d) { oMeny = false; rita(); ladda(`organisation-${stampel()}.json`, JSON.stringify({ typ: 'sambandscentral-organisation', v: 1, org: S.org.map(x => ({ ...x, resNamn: S.resurser.find(r => r.id === x.res)?.namn || '' })) }, null, 1), 'application/json'); return true; }
@@ -250,7 +285,7 @@ function orgExcel() {
 $('#sida').addEventListener('input', e => { if (e.target.id !== 'osok') return; oSok = e.target.value; rita(); const s = $('#osok'); if (s) { s.focus(); s.setSelectionRange(oSok.length, oSok.length); } });
 $('#sida').addEventListener('keydown', e => { if (e.target.id !== 'onamn') return; if (e.key === 'Enter') { e.preventDefault(); sparaNamn(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); sparaNamn(false); } });
 $('#sida').addEventListener('focusout', e => { if (e.target.id === 'onamn' && oByter) sparaNamn(true); });
-addEventListener('click', e => { if (oMeny && !e.target.closest?.('.omeny')) { oMeny = false; if (vag()[0] === 'org') rita(); } });
+addEventListener('click', e => { if ((oMeny || oVisaM) && !e.target.closest?.('.omeny')) { oMeny = oVisaM = false; if (vag()[0] === 'org') rita(); } });
 addEventListener('resize', () => { if (vag()[0] === 'org') orgEfter(); });
 
 /* Mitt på en roll: lägg under. Vid kanten: lägg bredvid. På tom yta: högst upp. */

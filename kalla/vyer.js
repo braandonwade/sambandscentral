@@ -52,8 +52,8 @@ function matt() {
   document.documentElement.style.fontSize = Math.max(ov ? 8.5 : 14, px) + 'px'; document.body.className = `${form} ${ov ? 'oversikt' : 'sida'}`;
 }
 /* Tonar kanten på menyn och på rutineditorns yta när det finns mer att scrolla till */
-function kanter() { for (const e of [$('#rad nav'), $('#duk')]) { if (!e) continue; const v = e.scrollLeft > 2, h = e.scrollLeft + e.clientWidth < e.scrollWidth - 2; e.classList.toggle('mer-v', v); e.classList.toggle('mer-h', h); } }
-addEventListener('scroll', e => { if (e.target?.matches?.('#rad nav, #duk')) kanter(); }, true); addEventListener('resize', kanter);
+function kanter() { for (const e of [$('#rad nav'), $('#duk'), $('.trad')]) { if (!e) continue; const v = e.scrollLeft > 2, h = e.scrollLeft + e.clientWidth < e.scrollWidth - 2; e.classList.toggle('mer-v', v); e.classList.toggle('mer-h', h); } }
+addEventListener('scroll', e => { if (e.target?.matches?.('#rad nav, #duk, .trad')) kanter(); }, true); addEventListener('resize', kanter);
 /* Menyn byggs en gång och uppdateras på plats. Byts länkarna ut mitt i ett klick tappar webbläsaren klicket. */
 function ritaRad() {
   const r = $('#rad'); if (!r.firstChild) r.innerHTML = `<header class="rad"><b class="ur"></b><nav>${FLIKAR.map(([h, t]) => `<a href="#${h || 'oversikt'}" data-h="${h}">${t}${h === 'arenden' ? '<em></em>' : ''}</a>`).join('')}</nav><button class="filst" data-filval hidden></button><button class="opknapp" data-op></button><a class="nytt" href="#nytt">Nytt ärende</a></header><p class="opfel" hidden>Inget operatörspass är startat, så loggen visar inte vem som gör vad. <button class="btn liten" data-op>Starta pass</button></p><p class="fel" hidden>Det gick inte att spara, webbläsarens lagring är full. Spara till fil under Inställningar.</p><p class="natfel" hidden>Ingen nätanslutning. Allt du gör sparas på den här datorn. Väder och VMA uppdateras när nätet är tillbaka.</p>${LAGRING ? '' : '<p class="fh">Förhandsvisning. Du kan prova allt, men inget sparas här. Öppna sidan via er länk när ni ska använda den.</p>'}`;

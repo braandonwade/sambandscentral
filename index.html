@@ -14,7 +14,7 @@
 if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-20 23.14'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-20 23.33'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -211,7 +211,7 @@ dialog{margin:auto;border:0;padding:1.6rem;width:min(42rem,94vw);color:var(--ink
 .oruta.dim{opacity:.35}.oruta.traff{background:var(--gul);color:var(--ink)}
 .oruta .olucka{margin-top:.2rem;font-size:.85rem;font-weight:600;background:var(--gul);color:var(--ink);padding:0 .3rem;align-self:flex-start}
 .onamn{font-size:1.05rem!important;font-weight:700!important;padding:.15rem .3rem!important;margin-bottom:.15rem}
-.trad.passad{overflow:hidden}.trad.passad .tradin{transform-origin:0 0}
+.trad.passad{overflow:auto}.trad.passad .tradin{transform-origin:0 0}
 .orgsida.skarm .orgvanster{padding:1rem 1.5rem}
 .onu{background:#fff;padding:.5rem .7rem;margin-bottom:.9rem}.onu a{font-weight:600}
 .orut{margin:-.4rem 0 .8rem}
@@ -451,6 +451,27 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 .logg li.ltom{display:block;opacity:.75}
 .halv .edtop{gap:.4rem;padding:.6rem 1rem}.halv .edtop #ednamn{width:13rem;font-size:1.3rem}.halv .fast input{width:9rem}
 .halv .edtop .lang{display:none}.halv .edtop .btn{padding:.36rem .7rem}.halv #edstatus{display:none}.halv .zoom{margin-left:auto}
+
+/* Organisation: en verktygsrad, träd eller lista, trädet och panelen scrollar var för sig */
+.ovy{display:inline-flex}.ovy .btn+.btn{margin-left:-.12rem}
+.orgsida{height:100%}.orgvanster,.orgpanel{min-height:0;overflow:auto}.smal .orgsida{height:auto}
+.halv .otopp{gap:.4rem}.halv .osok input{width:12rem}.halv .otopp .btn{padding:.36rem .75rem}
+.oinfo{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.olista{border-collapse:collapse;width:100%;max-width:70rem}
+.olista th{text-align:left;font-size:.95rem;padding:.4rem .5rem;border-bottom:2px solid var(--navy)}
+.olista td{padding:.45rem .5rem;border-bottom:1px solid #c9d6e3;vertical-align:top}
+.olista td:first-child a{font-weight:600;text-decoration:none}.olista td:first-child a:hover{text-decoration:underline}
+.olista tr.otop td{border-top:2px solid var(--navy)}.olista tr.otop td:first-child a{font-weight:700;font-size:1.08rem}
+.olista tr.oext td:first-child a{font-style:italic}
+.olista tr.vald td{background:var(--ice)}.olista .ledig{font-style:normal;background:var(--gul);padding:0 .3rem}.olista .otomt{opacity:.6}
+.olista td:last-child{white-space:nowrap;font-weight:600}
+
+/* Zoom i organisationsträdet */
+.tradram{position:relative}
+.ozoom{position:absolute;top:.4rem;right:.4rem;z-index:6;display:flex;box-shadow:0 .2rem .6rem rgba(0,38,90,.15)}
+.ozoom .btn{padding:.25rem .7rem;font-size:1.05rem;border-radius:0}.ozoom .btn+.btn{margin-left:-.12rem}.ozoom .ozv{min-width:4.6rem;font-size:.95rem}.ozoom .ozv[aria-pressed=true]{background:var(--ice)}
+@media print{.ozoom{display:none}}
+.trad.passad{cursor:grab}.trad.panorera{cursor:grabbing;user-select:none}
 </style>
 </head>
 <body>
@@ -458,7 +479,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-20 23.14';
+const VERSION = '2026-12-20 23.33';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -1072,7 +1093,7 @@ function festDagar(n) {
 }
 
 /* ---------- Visning ---------- */
-let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false;
+let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 'trad', oVisaM = false, oHjalp = false, oVisadVald = '', oZoom = null; /* oZoom null = anpassa efter skärmen */
 const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, ...n.pass.flatMap(p => [p.namn, p.tel])].some(x => String(x || '').toLowerCase().includes(q)); };
 function ruta(n, vald) {
   const b = bemannad(n), q = nastaPass(n), l = luckor(n).filter(x => x[1] > Date.now());
@@ -1101,7 +1122,7 @@ function orgLarm() {
   const tom = S.org.filter(n => !ext(n) && !barnTill(n.id).length && !n.pass.some(harNamn)), sak = saknasIRutiner();
   let h = '';
   if (l.length) h += `<div class="olarm"><b>Luckor i bemanningen</b><ul>${l.slice(0, 6).map(({ n, x }) => `<li><a href="#org/${n.id}">${esc(n.roll)}</a> saknas ${spann(x)}</li>`).join('')}${l.length > 6 ? `<li>och ${l.length - 6} till</li>` : ''}</ul></div>`;
-  if (!oSkarm && tom.length) h += `<div class="oinfo"><b>${tom.length === 1 ? 'En roll saknar' : `${tom.length} roller saknar`} namn</b> ${tom.slice(0, 6).map(n => `<a href="#org/${n.id}">${esc(n.roll)}</a>`).join(', ')}${tom.length > 6 ? ` och ${tom.length - 6} till` : ''}</div>`;
+  if (!oSkarm && tom.length) h += `<div class="oinfo"><b>${tom.length === 1 ? 'En roll saknar' : `${tom.length} roller saknar`} namn</b> ${tom.slice(0, 3).map(n => `<a href="#org/${n.id}">${esc(n.roll)}</a>`).join(', ')}${tom.length > 3 ? ` och ${tom.length - 3} till` : ''}</div>`;
   if (!oSkarm && sak.length) h += `<div class="oinfo"><b>Rutinerna nämner roller som inte finns i trädet</b> ${sak.map(esc).join(', ')}. Lägg till rollen, eller skriv namnet under Kallas också på en befintlig roll.</div>`;
   return h ? `<div class="olarmen">${h}</div>` : '';
 }
@@ -1110,11 +1131,21 @@ function vOrg(i) {
   if (oSok) S.org.filter(traff).forEach(x => anor(x).forEach(a => visa.add(a.id)));
   const antal = oSok ? S.org.filter(traff).length : 0;
   const fria = friRoller().map(x => `<div class="ofri" data-fri="${x.id}" style="left:${x.fx ?? 0}px;top:${x.fy ?? 0}px;${x.fx == null ? 'visibility:hidden' : ''}"><ul>${gren(x, i, sett, visa)}</ul></div>`).join('');
-  const trad = S.org.length ? `<div class="trad ${oPassa || oSkarm ? 'passad' : ''}"><div class="tradin"><ul>${rotter().map(x => gren(x, i, sett, visa)).join('')}</ul>${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
+  const zoom = oSkarm ? '' : `<div class="ozoom" role="group" aria-label="Zoom"><button class="btn" data-ozoom="-1" aria-label="Zooma ut">−</button><button class="btn ozv" data-ozoom="0" title="Anpassa till skärmen">${Math.round(oSkala * 100)} %</button><button class="btn" data-ozoom="1" aria-label="Zooma in">+</button></div>`;
+  const trad = S.org.length ? `<div class="tradram">${zoom}<div class="trad ${oPassa || oSkarm || oZoom != null ? 'passad' : ''}"><div class="tradin"><ul>${rotter().map(x => gren(x, i, sett, visa)).join('')}</ul>${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
   const verktyg = oSkarm ? `<button class="btn liten" data-oskarm>Avsluta skärmläge</button>` : `<label class="osok"><span class="sr">Sök roll eller person</span><input id="osok" type="search" value="${esc(oSok)}" placeholder="Sök roll eller person" autocomplete="off"></label>${oSok ? `<span class="tips">${antal === 1 ? 'En träff' : `${antal} träffar`}</span>` : ''}
-    <button class="btn" data-onytt>Lägg till roll</button><button class="btn" data-opassa aria-pressed="${oPassa}">Anpassa till skärmen</button><button class="btn" data-oskarm>Skärmläge</button>
-    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera och mallar</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och pass till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla arbetspass</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
-  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion vid sidan om. Släpp en roll eller en linjes fäste på en linje för att hänga den på linjen. En roll med fri placering kan du dra vart du vill. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, eller vid kanten för att lägga den bredvid.</p>'}${orgLarm()}${trad}</div>${n ? orgPanel(n) : ''}</div>`;
+    <button class="btn" data-onytt>Lägg till roll</button><span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button></span>
+    <div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>
+    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och pass till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla arbetspass</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
+  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy === 'lista' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion vid sidan om. Släpp en roll eller en linjes fäste på en linje för att hänga den på linjen. En roll med fri placering kan du dra vart du vill. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, eller vid kanten för att lägga den bredvid.</p>'}${orgLarm()}${oVy === 'lista' && !oSkarm ? orgLista(i) : trad}</div>${n ? orgPanel(n) : ''}</div>`;
+}
+/* Listan: en rad per roll i trädets ordning, med vem som har rollen nu. Lättare att läsa på halv skärm. */
+function orgLista(i) {
+  const rader = [], sett = new Set(), q = oSok.trim();
+  const ga_ = (n, niv) => { if (sett.has(n.id)) return; sett.add(n.id); if (!q || traff(n)) rader.push([n, niv]); barnTill(n.id).forEach(x => ga_(x, niv + 1)); };
+  [...rotter(), ...friRoller()].forEach(n => ga_(n, 0)); S.org.forEach(n => ga_(n, 0));
+  const vem = n => { const b = bemannad(n), x = nastaPass(n); return b.length ? b.map(p => `<b>${esc(p.namn || 'Namn saknas')}</b>${p.tel ? ` <span class="nw">${esc(p.tel)}</span>` : ''}`).join('<br>') : x ? `<em class="ledig">Ingen nu. ${kl(ms(x.a))}: ${esc(x.namn || x.tel)}</em>` : n.pass.length ? '<em class="ledig">Ingen bemannad nu</em>' : '<span class="otomt">Inget namn ifyllt</span>'; };
+  return `<table class="olista"><thead><tr><th>Roll</th><th>Har rollen nu</th><th>Talgrupp</th></tr></thead><tbody>${rader.map(([n, niv]) => `<tr class="${n.id === i ? 'vald' : ''} ${niv ? '' : 'otop'} ${ext(n) ? 'oext' : ''}"><td style="padding-left:${.5 + Math.min(niv, 5) * 1.3}rem"><a href="#org/${n.id}">${esc(n.roll || 'Ny roll')}</a></td><td>${vem(n)}</td><td>${esc(n.kanal)}</td></tr>`).join('') || '<tr><td colspan="3">Inga träffar.</td></tr>'}</tbody></table>`;
 }
 function passTidslinje(n) {
   const p = n.pass.filter(x => harNamn(x) && (x.a || x.e)); if (!p.length) return '';
@@ -1152,10 +1183,31 @@ function orgEfter() {
   if (ny) spara();
   const W = Math.max(tr.offsetLeft + tr.offsetWidth, ...friRoller().map(n => { const d = $(`[data-fri="${n.id}"]`); return d ? n.fx + d.offsetWidth + 40 : 0; })), H = Math.max(tr.offsetTop + tr.offsetHeight, ...friRoller().map(n => { const d = $(`[data-fri="${n.id}"]`); return d ? n.fy + d.offsetHeight + 24 : 0; }));
   u.style.width = W + 'px'; u.style.height = H + 'px';
-  if (t.classList.contains('passad')) { const w = t.clientWidth, h = innerHeight - t.getBoundingClientRect().top - 12; oSkala = Math.max(.3, Math.min(oSkarm ? 1.8 : 1, w / W, h / H)); u.style.transform = `scale(${oSkala})`; t.style.height = H * oSkala + 'px'; }
+  if (t.classList.contains('passad')) { const w = t.clientWidth, h = Math.max(240, innerHeight - t.getBoundingClientRect().top - 12); oSkala = oZoom != null && !oSkarm ? oZoom : Math.max(oSkarm ? .3 : .6, Math.min(oSkarm ? 1.8 : 1, w / W, h / H)); u.style.transform = `scale(${oSkala})`; t.style.height = Math.min(H * oSkala + 20, h) + 'px'; }
+  /* Under 60 % blir texten oläslig. Då får trädet scrollas i stället för att krympa mer. */
+  u.style.marginRight = W * (oSkala - 1) + 'px'; u.style.marginBottom = H * (oSkala - 1) + 'px';
   orgLinjer();
+  const v = $('.oruta.vald', t), id_ = vag()[1] || ''; if (v && oVisadVald !== id_) { const tb = t.getBoundingClientRect(), vb = v.getBoundingClientRect(); if (vb.left < tb.left || vb.right > tb.right) t.scrollLeft += vb.left - tb.left - (tb.width - vb.width) / 2; if (vb.top < tb.top || vb.bottom > tb.bottom) t.scrollTop += vb.top - tb.top - (tb.height - vb.height) / 2; }
+  oVisadVald = id_; kanter(); const zv = $('.ozv'); if (zv) { zv.textContent = Math.round(oSkala * 100) + ' %'; zv.title = oZoom == null ? 'Anpassad till skärmen' : 'Klicka för att anpassa till skärmen'; zv.setAttribute('aria-pressed', oZoom == null); }
 }
 let oSkala = 1;
+/* Zoom: knapparna, eller Ctrl/⌘ och scrollhjulet (nypa på styrplattan). Mitten av det som syns ligger kvar. */
+function orgZooma(k, fx = .5, fy = .5) {
+  const t = $('.trad'); if (!t) return; const cx = (t.scrollLeft + t.clientWidth * fx) / oSkala, cy = (t.scrollTop + t.clientHeight * fy) / oSkala;
+  oZoom = k === 0 ? null : Math.round(Math.min(1.8, Math.max(.3, (oZoom ?? oSkala) * (k === 1 ? 1.1 : k === -1 ? 1 / 1.1 : k))) * 1000) / 1000; /* k: 1 eller -1 från knapparna, annars en faktor */
+  if (oZoom != null) t.classList.add('passad'); else if (!oPassa) t.classList.remove('passad');
+  orgEfter(); t.scrollLeft = cx * oSkala - t.clientWidth * fx; t.scrollTop = cy * oSkala - t.clientHeight * fy; kanter();
+}
+/* Dra i en tom yta för att flytta vyn när trädet är större än rutan */
+let oPan = null;
+$('#sida').addEventListener('pointerdown', e => { const t = e.target.closest?.('.trad'); if (!t || e.button || e.target.closest('.oruta, button, a, input, select, [data-fh], [data-fny], .ofri') || (t.scrollWidth <= t.clientWidth && t.scrollHeight <= t.clientHeight)) return; oPan = { t, x: e.clientX, y: e.clientY, l: t.scrollLeft, o: t.scrollTop }; t.classList.add('panorera'); });
+addEventListener('pointermove', e => { if (!oPan) return; oPan.t.scrollLeft = oPan.l - (e.clientX - oPan.x); oPan.t.scrollTop = oPan.o - (e.clientY - oPan.y); });
+for (const h of ['pointerup', 'pointercancel']) addEventListener(h, () => { if (oPan) { oPan.t.classList.remove('panorera'); oPan = null; } });
+/* Hjulet: zoomen följer hur långt man scrollar. Ett hack på musen ger ungefär 7 %, en nypning på styrplattan går mjukt. */
+let oHjul = null;
+$('#sida').addEventListener('wheel', e => { const t = e.target.closest?.('.trad'); if (!t || !(e.ctrlKey || e.metaKey)) return; e.preventDefault(); const b = t.getBoundingClientRect(), d = Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode === 1 ? 33 : 1)));
+  oHjul = { f: (oHjul?.f || 1) * Math.exp(-d * .0012), x: (e.clientX - b.left) / b.width, y: (e.clientY - b.top) / b.height, v: oHjul?.v };
+  if (!oHjul.v) oHjul.v = requestAnimationFrame(() => { const h = oHjul; oHjul = null; if (Math.abs(h.f - 1) > .001) orgZooma(h.f, h.x, h.y); }); }, { passive: false });
 /* Streckade linjer från fritt placerade roller till de roller de stöttar. Utan kopplingar stöttar rollen hela organisationen. */
 function orgLinjer(tmp) {
   const u = $('.tradin'), svg = $('.olinjer'); if (!u || !svg) return;
@@ -1192,9 +1244,13 @@ function orgKlick(d) {
   if ('ostod' in d) { const m = orgRoll(d.ostod), x = nyRoll('Ny stödfunktion', m.id, { sida: true }); m.ihop = false; S.org.push(x); oByter = x.id; spara(); ga('org/' + x.id); return true; }
   if ('oover' in d) { const m = orgRoll(d.oover), x = nyRoll('Ny roll', m.under && orgRoll(m.under) ? m.under : '', { sida: m.sida }); m.under = x.id; m.sida = false; S.org.splice(S.org.indexOf(m), 0, x); oByter = x.id; spara(); ga('org/' + x.id); return true; }
   if ('ofall' in d) { const x = orgRoll(d.ofall); x.ihop = !x.ihop; spara(); rita(); return true; }
-  if ('opassa' in d) { oPassa = !oPassa; rita(); return true; }
-  if ('oskarm' in d) { oSkarm = !oSkarm; oSok = ''; ga('org'); return true; }
-  if ('omeny' in d) { oMeny = !oMeny; rita(); return true; }
+  if ('opassa' in d) { oPassa = !oPassa; oVisaM = false; rita(); return true; }
+  if ('ozoom' in d) { orgZooma(+d.ozoom); return true; }
+  if ('ovy' in d) { oVy = d.ovy; oVisaM = false; rita(); return true; }
+  if ('ovisa' in d) { oVisaM = !oVisaM; oMeny = false; rita(); return true; }
+  if ('ohjalp' in d) { oHjalp = !oHjalp; oVisaM = false; rita(); return true; }
+  if ('oskarm' in d) { oSkarm = !oSkarm; oSok = ''; oVisaM = false; ga('org'); return true; }
+  if ('omeny' in d) { oMeny = !oMeny; oVisaM = false; rita(); return true; }
   if ('oskriv' in d) { oMeny = false; rita(); setTimeout(() => print(), 50); return true; }
   if ('oexcel' in d) { oMeny = false; rita(); try { orgExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } return true; }
   if ('omall' in d) { oMeny = false; rita(); ladda(`organisation-${stampel()}.json`, JSON.stringify({ typ: 'sambandscentral-organisation', v: 1, org: S.org.map(x => ({ ...x, resNamn: S.resurser.find(r => r.id === x.res)?.namn || '' })) }, null, 1), 'application/json'); return true; }
@@ -1244,7 +1300,7 @@ function orgExcel() {
 $('#sida').addEventListener('input', e => { if (e.target.id !== 'osok') return; oSok = e.target.value; rita(); const s = $('#osok'); if (s) { s.focus(); s.setSelectionRange(oSok.length, oSok.length); } });
 $('#sida').addEventListener('keydown', e => { if (e.target.id !== 'onamn') return; if (e.key === 'Enter') { e.preventDefault(); sparaNamn(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); sparaNamn(false); } });
 $('#sida').addEventListener('focusout', e => { if (e.target.id === 'onamn' && oByter) sparaNamn(true); });
-addEventListener('click', e => { if (oMeny && !e.target.closest?.('.omeny')) { oMeny = false; if (vag()[0] === 'org') rita(); } });
+addEventListener('click', e => { if ((oMeny || oVisaM) && !e.target.closest?.('.omeny')) { oMeny = oVisaM = false; if (vag()[0] === 'org') rita(); } });
 addEventListener('resize', () => { if (vag()[0] === 'org') orgEfter(); });
 
 /* Mitt på en roll: lägg under. Vid kanten: lägg bredvid. På tom yta: högst upp. */
@@ -1699,8 +1755,8 @@ function matt() {
   document.documentElement.style.fontSize = Math.max(ov ? 8.5 : 14, px) + 'px'; document.body.className = `${form} ${ov ? 'oversikt' : 'sida'}`;
 }
 /* Tonar kanten på menyn och på rutineditorns yta när det finns mer att scrolla till */
-function kanter() { for (const e of [$('#rad nav'), $('#duk')]) { if (!e) continue; const v = e.scrollLeft > 2, h = e.scrollLeft + e.clientWidth < e.scrollWidth - 2; e.classList.toggle('mer-v', v); e.classList.toggle('mer-h', h); } }
-addEventListener('scroll', e => { if (e.target?.matches?.('#rad nav, #duk')) kanter(); }, true); addEventListener('resize', kanter);
+function kanter() { for (const e of [$('#rad nav'), $('#duk'), $('.trad')]) { if (!e) continue; const v = e.scrollLeft > 2, h = e.scrollLeft + e.clientWidth < e.scrollWidth - 2; e.classList.toggle('mer-v', v); e.classList.toggle('mer-h', h); } }
+addEventListener('scroll', e => { if (e.target?.matches?.('#rad nav, #duk, .trad')) kanter(); }, true); addEventListener('resize', kanter);
 /* Menyn byggs en gång och uppdateras på plats. Byts länkarna ut mitt i ett klick tappar webbläsaren klicket. */
 function ritaRad() {
   const r = $('#rad'); if (!r.firstChild) r.innerHTML = `<header class="rad"><b class="ur"></b><nav>${FLIKAR.map(([h, t]) => `<a href="#${h || 'oversikt'}" data-h="${h}">${t}${h === 'arenden' ? '<em></em>' : ''}</a>`).join('')}</nav><button class="filst" data-filval hidden></button><button class="opknapp" data-op></button><a class="nytt" href="#nytt">Nytt ärende</a></header><p class="opfel" hidden>Inget operatörspass är startat, så loggen visar inte vem som gör vad. <button class="btn liten" data-op>Starta pass</button></p><p class="fel" hidden>Det gick inte att spara, webbläsarens lagring är full. Spara till fil under Inställningar.</p><p class="natfel" hidden>Ingen nätanslutning. Allt du gör sparas på den här datorn. Väder och VMA uppdateras när nätet är tillbaka.</p>${LAGRING ? '' : '<p class="fh">Förhandsvisning. Du kan prova allt, men inget sparas här. Öppna sidan via er länk när ni ska använda den.</p>'}`;
