@@ -40,7 +40,7 @@ function visaFil() {
   const p = $('.filpanel'); if (p) p.outerHTML = filPanel();
 }
 async function filSpara() {
-  if (!FIL.h || FIL.status === 'behorighet') return; if (FIL.upptagen) { FIL.igen = true; return; } FIL.upptagen = true;
+  if (!FIL.h || FIL.status === 'behorighet' || S.ovning) return; /* övningen ska inte skriva över säkerhetskopian */ if (FIL.upptagen) { FIL.igen = true; return; } FIL.upptagen = true;
   try {
     if ((await FIL.h.queryPermission({ mode: 'readwrite' })) !== 'granted') { FIL.status = 'behorighet'; return; }
     const w = await FIL.h.createWritable(); await w.write(JSON.stringify(S, null, 1)); await w.close(); FIL.tid = Date.now(); FIL.status = 'ok';

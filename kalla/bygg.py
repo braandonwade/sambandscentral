@@ -44,6 +44,11 @@ const VERSION = '{ver}';
 {r('runsheet.js')}
 {r('drift.js')}
 {r('schema.js')}
+{r('logg.js')}
+{r('utrop.js')}
+{r('vader.js')}
+{r('rapport.js')}
+{r('ovning.js')}
 {r('vyer.js')}
 egna.push(radnr());</script>
 </body>

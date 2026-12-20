@@ -14,7 +14,7 @@
 if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-20 23.33'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 00.07'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -472,6 +472,53 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 .ozoom .btn{padding:.25rem .7rem;font-size:1.05rem;border-radius:0}.ozoom .btn+.btn{margin-left:-.12rem}.ozoom .ozv{min-width:4.6rem;font-size:.95rem}.ozoom .ozv[aria-pressed=true]{background:var(--ice)}
 @media print{.ozoom{display:none}}
 .trad.passad{cursor:grab}.trad.panorera{cursor:grabbing;user-select:none}
+
+/* Flikar inom en sida: Ärenden, Loggbok, Rapport och Rutiner, Utrop */
+.underflik{display:flex;gap:0;border-bottom:2px solid var(--navy);margin:0 0 1.2rem;flex-wrap:wrap}
+.underflik a{padding:.45rem 1.1rem;text-decoration:none;font-weight:600;border:2px solid transparent;border-bottom:0;margin-bottom:-2px}
+.underflik a:hover{background:var(--ice)}.underflik a[aria-current]{border-color:var(--navy);background:#fff;border-bottom:2px solid #fff}
+
+/* Loggbok */
+.lgform{display:grid;grid-template-columns:6rem minmax(0,1fr) auto;gap:.5rem;max-width:70rem;margin-bottom:1rem}
+.lgfilter{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem;max-width:70rem}.lgfilter input[type=search]{flex:1;min-width:12rem}.lgfilter .ochk{margin:0;font-weight:400}
+.lgbok{max-width:70rem}.lgbok li{border-bottom:1px solid #e1e9f1;grid-template-columns:7.5rem 1fr}.lgbok li.lgar{opacity:.8}.lgbok li.lgar a{font-weight:600}
+
+/* Snabbval av plats i Nytt ärende */
+.platsval{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 0}
+.platsval button{border:1px solid var(--navy);background:#fff;padding:.3rem .75rem;font-size:1rem;border-radius:1rem}
+.platsval button:hover{background:var(--ice)}.platsval button[aria-pressed=true]{background:var(--navy);color:#fff}
+
+/* Utrop */
+.utlista{display:flex;flex-direction:column;gap:.5rem;max-width:62rem}
+.utkort{border:2px solid var(--navy);background:#fff}.utkort.oppet{box-shadow:0 .3rem .9rem rgba(0,38,90,.12)}
+.uthuv{display:flex;flex-direction:column;gap:.15rem;width:100%;text-align:left;background:none;border:0;padding:.7rem 1rem}.uthuv:hover{background:var(--ice)}
+.uthuv b{font-size:1.2rem}.uthuv span{font-size:.98rem;opacity:.8}
+.uttext{padding:.2rem 1.2rem .4rem}.uttext p{font-size:1.45rem;line-height:1.45;margin:.3rem 0 .9rem;max-width:48ch}.uttext p.en{font-size:1.2rem;opacity:.85;border-top:1px solid #c9d6e3;padding-top:.8rem}
+.uttext .fylls{text-decoration:none;background:var(--ice);padding:0 .2rem}
+.utknapp{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 1.2rem 1rem}.utform{padding:.4rem 1.2rem 0}.utform label{margin-bottom:.7rem}.utform .utknapp{padding:0 0 1rem}
+
+/* Väder */
+a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem}a.vad:hover{background:var(--b3)}.vad .vprog{font-size:.9rem;opacity:.85;white-space:nowrap}
+.vdagar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,32rem),1fr));gap:1.5rem 2.5rem}.vdag h2{font-size:1.35rem}.vdag h2 small{font-weight:400;font-size:1rem}
+.vsum{margin:.3rem 0 .7rem}.vtab{width:100%;border-collapse:collapse}.vtab th{text-align:left;font-size:.9rem;padding:.3rem .4rem;border-bottom:2px solid var(--navy)}
+.vtab td{padding:.3rem .4rem;border-bottom:1px solid #e1e9f1;white-space:nowrap}.vtab td:nth-child(2){white-space:normal}.vtab .h{text-align:right}.vtab tr.vnu td{background:var(--ice);font-weight:600}
+.pil{display:inline-block;font-style:normal;transform:rotate(var(--r))}.vstap{display:inline-block;min-width:4.5rem;background:linear-gradient(90deg,#c9e6f5 var(--w),transparent var(--w));padding:0 .3rem}.vstap.regn{background:linear-gradient(90deg,#a9d3ea var(--w),transparent var(--w))}
+.varn.ljus{background:var(--gul);color:var(--ink);padding:.6rem .9rem;margin-bottom:1rem;max-width:70rem}
+
+/* Rapport */
+.rpval{display:flex;align-items:center;gap:.5rem;font-weight:600}.rpval select{width:auto}
+.rptalrad{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.6rem}.rptal{background:var(--ice);padding:.7rem 1rem;min-width:10rem}.rptal b{display:block;font-size:1.8rem;letter-spacing:-.02em}.rptal small{display:block;font-size:.85rem;opacity:.8}
+.rptre{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem 2.5rem}.rptre h2,.rprub{font-size:1.2rem;margin:0 0 .5rem}.rprub{margin-top:1.8rem}
+.rpstap{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) 2rem;gap:.5rem;align-items:center;padding:.15rem 0}.rpstap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpstap i{height:.9rem;background:linear-gradient(90deg,var(--b3) var(--w),#eef3f8 var(--w))}.rpstap b{text-align:right}
+.rpavv{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem 2rem}.rpavv h3{font-size:1rem}.rpavv h3 small{background:var(--navy);color:#fff;padding:0 .4rem;font-size:.85rem}.rpavv ul{list-style:none}.rpavv li{padding:.15rem 0}
+
+/* Övning */
+.ovbar{background:#d94f00;color:#fff;padding:.4rem 1.5rem;font-weight:500}.ovbar b{text-transform:uppercase;letter-spacing:.08em;margin-right:.3rem}.ovbar .btn{margin-left:.4rem}
+#inkommande{position:fixed;right:1rem;top:9.5rem;z-index:50;display:flex;flex-direction:column;gap:.6rem;max-width:26rem}
+.inkort{background:#fff;border:3px solid #d94f00;padding:.8rem 1rem;box-shadow:0 .5rem 1.4rem rgba(0,38,90,.25)}.inkort b{display:block;color:#a33b00;text-transform:uppercase;font-size:.9rem;letter-spacing:.05em}.inkort p{font-size:1.15rem;margin:.3rem 0 .6rem}.inkort p span{font-weight:600}.inkort small{opacity:.75}
+.ovnamn{max-width:30rem;margin-bottom:.8rem}.ovred td{padding:.2rem .3rem .2rem 0}.ovred input[data-ovf=min]{width:4.5rem}.ovred input[data-ovf=text]{min-width:20rem}
+.ovtab{border-collapse:collapse;width:100%}.ovtab th{text-align:left;font-size:.92rem;padding:.35rem .5rem;border-bottom:2px solid var(--navy)}.ovtab td{padding:.4rem .5rem;border-bottom:1px solid #e1e9f1;vertical-align:top}.ovej{color:var(--rod)}
+.ovhuv{max-width:60rem;margin-bottom:.4rem}
 </style>
 </head>
 <body>
@@ -479,7 +526,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-20 23.33';
+const VERSION = '2026-12-21 00.07';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -713,8 +760,8 @@ const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 
 function tomt() {
   return { v: 3, rv: 11, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
-    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' } },
-    scener: [], spel: [], hall: [], arenden: [], utkast: [], resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
+    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
+    scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 function exempel() {
   const s = tomt(), b = Math.round(Date.now() / (15 * MIN)) * 15 * MIN, t = m => lok(b + m * MIN), n = m => new Date(Date.now() + m * MIN).toISOString();
@@ -756,8 +803,12 @@ function stada(x) {
   }
   const rv = x.rv || 1, s = { ...t, ...x, rv: 11 }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
   if (!Array.isArray(x.org)) s.org = grundOrg(Array.isArray(s.resurser) ? s.resurser.filter(r => r && typeof r.namn === 'string') : []);
-  for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
+  for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'logg', 'utrop', 'scenarier', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
   s.spel.forEach(g => { if (!(g.klass in KLASS)) g.klass = ''; });
+  s.inst.snabbplatser = Array.isArray(s.inst.snabbplatser) ? s.inst.snabbplatser.map(String).filter(Boolean) : [];
+  s.logg.forEach(l => { l.text = String(l.text ?? ''); l.tid = String(l.tid || iso()); }); s.utrop.forEach(u => { for (const k of ['titel', 'sv', 'en']) u[k] = String(u[k] ?? ''); });
+  s.scenarier.forEach(c => { c.namn = String(c.namn || 'Scenario'); c.injekt = (Array.isArray(c.injekt) ? c.injekt : []).filter(j => j && typeof j === 'object').map(j => ({ ...j, id: arId(j.id) ? j.id : 'i' + id(), min: hel(j.min), text: String(j.text ?? '') })); });
+  s.ovning = s.ovning && typeof s.ovning === 'object' && Array.isArray(s.ovning.injekt) ? s.ovning : null;
   if (Array.isArray(x.org) && x.org.length && x.org.every(n => !n || !('alias' in n))) { const g = grundOrg(); x.org.forEach(n => { const m = n && g.find(q => q.roll === n.roll); if (m) { n.alias = m.alias; n.extern = m.extern; } }); } // äldre organisation: lägg till andra namn som rutinerna använder
   s.op = s.op && typeof s.op === 'object' ? { ini: String(s.op.ini || '').slice(0, 6), sedan: String(s.op.sedan || '') } : { ini: '', sedan: '' }; s.pass = Array.isArray(s.pass) ? s.pass.filter(p => p && p.ini).map(p => ({ ini: String(p.ini).slice(0, 6), fran: String(p.fran || ''), till: String(p.till || '') })) : [];
   s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; n.fx = isFinite(n.fx) && n.fx !== null ? Math.max(0, +n.fx) : null; n.fy = isFinite(n.fy) && n.fy !== null ? Math.max(0, +n.fy) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; n.pass = (Array.isArray(n.pass) ? n.pass : []).filter(p => p && typeof p === 'object').map(p => ({ id: arId(p.id) ? p.id : id(), namn: String(p.namn ?? ''), tel: String(p.tel ?? ''), a: String(p.a ?? ''), e: String(p.e ?? '') })); });
@@ -812,7 +863,7 @@ addEventListener('pagehide', sparaNu); addEventListener('beforeunload', sparaNu)
 /* ---------- Öppna data ---------- */
 const KALLA = {
   smhi: { namn: 'SMHI', var: 10, hamta: async () => {
-    const r = await hjson(`https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${(+S.inst.lon).toFixed(4)}/lat/${(+S.inst.lat).toFixed(4)}/data.json?timeseries=30`);
+    const r = await hjson(`https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${(+S.inst.lon).toFixed(4)}/lat/${(+S.inst.lat).toFixed(4)}/data.json?timeseries=60`);
     return r.timeSeries.map(x => ({ t: ms(x.time), temp: x.data.air_temperature, v: x.data.wind_speed, by: x.data.wind_speed_of_gust, rikt: x.data.wind_from_direction, mm: x.data.precipitation_amount_mean, sym: x.data.symbol_code }));
   } },
   varn: { namn: 'Varningar', var: 5, hamta: async () => {
@@ -1504,7 +1555,7 @@ function visaFil() {
   const p = $('.filpanel'); if (p) p.outerHTML = filPanel();
 }
 async function filSpara() {
-  if (!FIL.h || FIL.status === 'behorighet') return; if (FIL.upptagen) { FIL.igen = true; return; } FIL.upptagen = true;
+  if (!FIL.h || FIL.status === 'behorighet' || S.ovning) return; /* övningen ska inte skriva över säkerhetskopian */ if (FIL.upptagen) { FIL.igen = true; return; } FIL.upptagen = true;
   try {
     if ((await FIL.h.queryPermission({ mode: 'readwrite' })) !== 'granted') { FIL.status = 'behorighet'; return; }
     const w = await FIL.h.createWritable(); await w.write(JSON.stringify(S, null, 1)); await w.close(); FIL.tid = Date.now(); FIL.status = 'ok';
@@ -1701,6 +1752,312 @@ $('#sida').addEventListener('change', e => {
   spara(); if (['a', 'e', 'sc', 'dag'].includes(f)) krock(typ, r); schRita();
 });
 
+/* ---------- Loggbok och snabbval av platser ----------
+   Loggboken är för det som ska dokumenteras men inte är ett ärende: besked från polisen,
+   beslut från staben, radiotrafik. Poster går inte att ta bort, bara rätta med en ny post. */
+
+/* Flikar inom en sida, till exempel Ärenden, Loggbok och Rapport */
+function flikrad(lista, akt) { return `<nav class="underflik" aria-label="Del av sidan">${lista.map(([h, t]) => `<a href="#${h}" ${h === akt ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`; }
+const arFlikar = akt => flikrad([['arenden', 'Ärenden'], ['logg', 'Loggbok'], ['rapport', 'Rapport']], akt);
+const rutFlikar = akt => flikrad([['rutiner', 'Rutiner'], ['utrop', 'Utrop']], akt);
+
+let lgSok = '', lgAlla = false;
+function loggPost(text, tid) { const p = { id: id(), tid: tid || iso(), text, ...(opIni() ? { av: opIni() } : {}) }; S.logg.push(p); return p; }
+/* Klockslag som skrivs in gäller i dag, eller i går om tiden ligger långt fram */
+function loggTid(kl_) { const m = tolkKl(kl_); if (m == null) return null; const d = new Date(); d.setHours(0, m, 0, 0); if (d.getTime() - Date.now() > 6 * TIM) d.setDate(d.getDate() - 1); return d.toISOString(); }
+function loggRader() {
+  const q = lgSok.trim().toLowerCase();
+  const egna = S.logg.map(l => ({ tid: l.tid, av: l.av, text: l.text, rattad: l.rattad }));
+  const ar = lgAlla ? S.arenden.flatMap(a => a.logg.map(l => ({ tid: l.tid, av: l.av, text: l.text + (l.not ? ` (${l.not})` : ''), ar: a }))) : [];
+  return [...egna, ...ar].filter(l => !q || `${l.text} ${l.av || ''} ${l.ar ? l.ar.nr + ' ' + l.ar.typ + ' ' + l.ar.plats : ''}`.toLowerCase().includes(q)).sort((a, b) => ms(b.tid) - ms(a.tid));
+}
+function vLogg() {
+  const r = loggRader();
+  return `<div class="inre"><header class="topp2"><h1>Loggbok</h1></header>${arFlikar('logg')}
+  <p class="ing">För det som ska dokumenteras men inte är ett ärende, till exempel besked från polisen, beslut från staben eller radiotrafik. Lämna klockslaget tomt för att använda tiden nu.</p>
+  <div class="lgform"><input id="lgkl" inputmode="decimal" maxlength="5" placeholder="${kl(Date.now())}" aria-label="Klockslag, tomt betyder nu" autocomplete="off"><input id="lgtext" maxlength="400" placeholder="Vad har hänt eller beslutats?" aria-label="Vad har hänt eller beslutats" autocomplete="off"><button class="btn pri" data-lglogga>Logga</button></div>
+  <div class="lgfilter"><input id="lgsok" type="search" placeholder="Sök i loggboken" aria-label="Sök i loggboken" value="${esc(lgSok)}"><label class="ochk"><input type="checkbox" id="lgalla" ${lgAlla ? 'checked' : ''}> Visa även händelser i ärenden</label><button class="btn" data-lgexcel ${r.length ? '' : 'disabled'}>Excel</button></div>
+  <ul class="logg lgbok">${r.map(l => `<li class="${l.ar ? 'lgar' : ''}"><time>${klDag(ms(l.tid))}${l.av ? `<small class="av">${esc(l.av)}</small>` : ''}</time><span>${l.ar ? `<a href="#arende/${l.ar.id}">Ärende ${l.ar.nr}</a> ` : ''}${esc(l.text)}</span></li>`).join('') || `<li class="ltom">${lgSok ? 'Inget i loggboken matchar sökningen.' : 'Loggboken är tom.'}</li>`}</ul></div>`;
+}
+function logga_() {
+  const t = $('#lgtext'), k = $('#lgkl'), text = t.value.trim(); if (!text) return t.focus();
+  const tid = k.value.trim() ? loggTid(k.value) : iso(); if (!tid) { toast('Skriv klockslaget som 21.30, eller lämna det tomt.'); return k.focus(); }
+  loggPost(text, tid); spara(); rita(); $('#lgtext')?.focus();
+}
+function loggExcel() {
+  const D = t => ({ d: ms(t) });
+  xlsxBok(`loggbok-${stampel()}`, [{ namn: S.ovning ? 'Loggbok (övning)' : 'Loggbok', rader: [['Tid', 'Av', 'Ärende', 'Händelse'], ...loggRader().reverse().map(l => [D(l.tid), l.av || '', l.ar ? l.ar.nr : '', l.text])], bredd: [17, 8, 8, 80] }]);
+}
+
+/* ---------- Snabbval av platser i Nytt ärende ---------- */
+const snabbplatser = () => [...new Set([...S.scener.map(s => s.namn), ...(S.inst.snabbplatser || []), ...Object.values(S.inst.platser)].map(x => String(x || '').trim()).filter(Boolean))];
+const platsval = () => { const l = snabbplatser(); return l.length ? `<div class="platsval" role="group" aria-label="Välj plats">${l.map(p => `<button type="button" data-plval="${esc(p)}">${esc(p)}</button>`).join('')}</div>` : ''; };
+
+$('#sida').addEventListener('click', e => {
+  const b = e.target.closest?.('button'); if (!b) return; const d = b.dataset;
+  if ('plval' in d) { const i = $('#nplats'); if (i) { i.value = d.plval; ny.plats = d.plval; alla$('[data-plval]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#nbesk')?.focus(); } return; }
+  if ('lglogga' in d) return logga_();
+  if ('lgexcel' in d) { try { loggExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } }
+});
+$('#sida').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'lgtext' || e.target.id === 'lgkl')) { e.preventDefault(); logga_(); } });
+$('#sida').addEventListener('input', e => { if (e.target.id !== 'lgsok') return; lgSok = e.target.value; rita(); const s = $('#lgsok'); s.focus(); s.setSelectionRange(lgSok.length, lgSok.length); });
+$('#sida').addEventListener('change', e => {
+  if (e.target.id === 'lgalla') { lgAlla = e.target.checked; return rita(); }
+  if ('snabbpl' in e.target.dataset) { S.inst.snabbplatser = e.target.value.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 40); spara(); }
+});
+
+/* ---------- Färdiga utrop ----------
+   Texter att läsa upp på scen eller i radio, på svenska och engelska.
+   {plats} hämtas från Platser och avstånd i rutinerna under Inställningar. Text inom [ ] fylls i när man läser. */
+function GRUNDUTROP() {
+  return [
+    ['paus', 'Paus i programmet', 'Hej allihop! Vi behöver göra ett kort uppehåll i programmet. Stanna där ni är och lyssna efter mer information. Tack för att ni hjälper till.', 'Hi everyone! We need to take a short break in the programme. Please stay where you are and listen for more information. Thank you for your help.'],
+    ['fortsatt', 'Programmet fortsätter', 'Tack för ert tålamod! Nu fortsätter programmet.', 'Thank you for your patience! The programme will now continue.'],
+    ['backa', 'Backa från scenen', 'Hej, vi behöver mer utrymme längst fram vid scenen. Ta ett par steg bakåt och hjälp varandra. Tack!', 'Hi, we need more space at the front of the stage. Please take a few steps back and look out for each other. Thank you!'],
+    ['utrym', 'Utrymning', 'Viktigt meddelande. Vi behöver utrymma området. Gå lugnt mot närmaste utgång och följ personalens anvisningar. Hjälp dem som behöver hjälp.', 'Important announcement. We need to evacuate the area. Walk calmly to the nearest exit and follow the instructions from the staff. Help those who need help.'],
+    ['aska', 'Åska', 'Det är åska i närheten och programmet pausas. Sök skydd vid {skyddsplatser vid åska}. Undvik öppna ytor, höga träd och staket.', 'There is thunder nearby and the programme is paused. Seek shelter at {skyddsplatser vid åska}. Avoid open spaces, tall trees and fences.'],
+    ['vind', 'Kraftig vind', 'Det blåser kraftigt just nu. Håll avstånd till scener, tält och staket och följ personalens anvisningar.', 'It is very windy right now. Keep your distance from stages, tents and fences and follow the instructions from the staff.'],
+    ['letar', 'Vi letar efter ett barn', 'Vi letar efter ett barn, [ålder] år, klädd i [kläder]. Ser du barnet, säg till närmaste personal. Tack!', 'We are looking for a child, [age] years old, wearing [clothes]. If you see the child, please tell the nearest member of staff. Thank you!'],
+    ['hittat', 'Barn som letar efter sin vuxna', 'Vi har ett barn hos oss som letar efter sin vuxna. Saknar du ett barn, gå till {uppsamlingsplats för barn}.', 'We have a child with us who is looking for their grown-up. If you are missing a child, please go to {uppsamlingsplats för barn}.'],
+    ['sjukvard', 'Sjukvård', 'Behöver du sjukvård, säg till närmaste personal eller gå till {sjukvårdstält}.', 'If you need medical help, please tell the nearest member of staff or go to {sjukvårdstält}.']
+  ].map(([id_, titel, sv, en]) => ({ id: 'u' + id_, titel, sv, en }));
+}
+let utOppen = '', utAndra = '';
+const utText = t => esc(t).replace(/\{([^}]+)\}/g, (_, p) => S.inst.platser[p.toLowerCase()] ? esc(S.inst.platser[p.toLowerCase()]) : `<mark>[fyll i ${esc(p)}]</mark>`).replace(/\[([^\]{}]+)\]/g, '<u class="fylls">[$1]</u>');
+const utRen = t => String(t || '').replace(/\{([^}]+)\}/g, (_, p) => S.inst.platser[p.toLowerCase()] || `[${p}]`);
+function vUtrop() {
+  return `<div class="inre"><header class="topp2"><h1>Utrop</h1><button class="btn" data-utny>Lägg till utrop</button></header>${rutFlikar('utrop')}
+  <p class="ing">Färdiga texter att läsa upp på scen eller i radio. Klicka på ett utrop för att se hela texten. Platser hämtas från Inställningar, och det som står inom hakparentes fyller du i när du läser.</p>
+  <div class="utlista">${S.utrop.map(u => { const o = utOppen === u.id, a = utAndra === u.id; return `<article class="utkort ${o ? 'oppet' : ''}" id="u-${u.id}"><button class="uthuv" data-utoppna="${u.id}" aria-expanded="${o}"><b>${esc(u.titel) || 'Nytt utrop'}</b>${o ? '' : `<span>${esc(utRen(u.sv)).slice(0, 110)}${u.sv.length > 110 ? '…' : ''}</span>`}</button>${!o ? '' : a ? `<div class="utform">
+    <label>Rubrik<input data-uf="titel" data-uid="${u.id}" value="${esc(u.titel)}" maxlength="60"></label>
+    <label>Svenska<textarea data-uf="sv" data-uid="${u.id}" rows="4" maxlength="800">${esc(u.sv)}</textarea></label>
+    <label>Engelska<textarea data-uf="en" data-uid="${u.id}" rows="4" maxlength="800">${esc(u.en)}</textarea></label>
+    <p class="tips">Skriv en plats inom klammerparentes, till exempel {sjukvårdstält}, så hämtas den från Inställningar.</p>
+    <p class="utknapp"><button class="btn pri" data-utklar>Klar</button><button class="btn" data-utbort="${u.id}">Ta bort utropet</button></p></div>` : `<div class="uttext"><p lang="sv">${utText(u.sv)}</p>${u.en ? `<p lang="en" class="en">${utText(u.en)}</p>` : ''}</div>
+    <p class="utknapp"><button class="btn pri" data-utlast="${u.id}">Logga som uppläst</button><button class="btn" data-utkop="sv" data-uid="${u.id}">Kopiera svenska</button>${u.en ? `<button class="btn" data-utkop="en" data-uid="${u.id}">Kopiera engelska</button>` : ''}<button class="btn" data-utand="${u.id}">Ändra</button></p>`}</article>`; }).join('') || '<p>Inga utrop inlagda.</p>'}</div></div>`;
+}
+$('#sida').addEventListener('click', e => {
+  const b = e.target.closest?.('button'); if (!b || vag()[0] !== 'utrop') return; const d = b.dataset, u = i => S.utrop.find(x => x.id === i);
+  if ('utoppna' in d) { utOppen = utOppen === d.utoppna ? '' : d.utoppna; utAndra = ''; rita(); return $('#u-' + utOppen)?.scrollIntoView({ block: 'nearest' }); }
+  if ('utand' in d) { utAndra = d.utand; rita(); return $('[data-uf="titel"]')?.focus(); }
+  if ('utklar' in d) { utAndra = ''; return rita(); }
+  if ('utny' in d) { const n = { id: 'u' + id(), titel: '', sv: '', en: '' }; S.utrop.push(n); utOppen = utAndra = n.id; spara(); rita(); return $('[data-uf="titel"]')?.focus(); }
+  if ('utbort' in d) { const g = angerbart('Utropet är borttaget.', 'utrop'); S.utrop = S.utrop.filter(x => x.id !== d.utbort); utOppen = utAndra = ''; spara(); rita(); return g(); }
+  if ('utlast' in d) { const x = u(d.utlast); loggPost(`Utrop uppläst: ${x.titel}`); spara(); return toast(`Loggat i loggboken: ${x.titel}.`); }
+  if ('utkop' in d) { const x = u(d.uid); navigator.clipboard?.writeText(utRen(x[d.utkop])).then(() => toast('Texten är kopierad.'), () => toast('Det gick inte att kopiera. Markera texten och kopiera den själv.')); }
+});
+$('#sida').addEventListener('change', e => { const t = e.target, f = t.dataset?.uf; if (!f) return; const x = S.utrop.find(q => q.id === t.dataset.uid); if (!x) return; x[f] = t.value.trim(); spara(); });
+
+/* ---------- Väderprognos för i dag och i morgon ----------
+   Prognosen kommer från SMHI och hämtas var tionde minut, för festivalområdets position (lat och lon i inställningarna). */
+function vVader() {
+  const d = (data('smhi') || []).filter(x => isFinite(x.t)), nu = Date.now(), idag = lok(nu).slice(0, 10), m = new Date(nu); m.setDate(m.getDate() + 1); const imorgon = lok(m).slice(0, 10);
+  const dagar = [[idag, 'I dag', d.filter(x => lok(x.t).slice(0, 10) === idag && x.t > nu - 50 * MIN)], [imorgon, 'I morgon', d.filter(x => lok(x.t).slice(0, 10) === imorgon)]];
+  const maxBy = Math.max(10, ...d.map(x => +x.by || 0)), maxMm = Math.max(2, ...d.map(x => +x.mm || 0));
+  const varn = varnNu();
+  const dag = ([dt, rub, l]) => {
+    if (!l.length) return `<section class="vdag"><h2>${rub} <small>${esc(dagTxt(new Date(`${dt}T12:00`).getTime()))}</small></h2><p class="ing">Ingen prognos för ${rub.toLowerCase()} ännu.</p></section>`;
+    const tmp = l.map(x => x.temp).filter(isFinite), by = Math.max(...l.map(x => +x.by || 0)), mm = l.reduce((s, x) => s + (+x.mm || 0), 0), sol = solned(new Date(`${dt}T12:00`).getTime());
+    return `<section class="vdag"><h2>${rub} <small>${esc(dagTxt(new Date(`${dt}T12:00`).getTime()))}</small></h2>
+    <p class="vsum">${tmp.length ? `Mellan ${Math.round(Math.min(...tmp))}° och ${Math.round(Math.max(...tmp))}°.` : ''} Byar upp till ${Math.round(by)} m/s. ${mm >= .1 ? `Nederbörd sammanlagt ${mm.toFixed(1).replace('.', ',')} mm.` : 'Ingen nederbörd väntas.'}${sol ? ` Solen går ner ${kl(sol)}.` : ''}</p>
+    <table class="vtab"><thead><tr><th>Tid</th><th>Väder</th><th class="h">Temp</th><th>Vind, m/s</th><th>Byar</th><th>Nederbörd</th></tr></thead><tbody>${l.map(x => `<tr class="${x.t <= nu && nu < x.t + TIM ? 'vnu' : ''}"><td>${kl(x.t)}</td><td>${SYM[x.sym] || ''}</td><td class="h">${isFinite(x.temp) ? Math.round(x.temp) + '°' : ''}</td><td>${isFinite(x.rikt) ? `<i class="pil" style="--r:${x.rikt}deg" title="Från ${VADER[Math.round(x.rikt / 45) % 8]}">↓</i> ` : ''}${isFinite(x.v) ? Math.round(x.v) : ''}</td><td><span class="vstap" style="--w:${(+x.by || 0) / maxBy * 100}%">${isFinite(x.by) ? Math.round(x.by) : ''}</span></td><td><span class="vstap regn" style="--w:${(+x.mm || 0) / maxMm * 100}%">${+x.mm >= .1 ? (+x.mm).toFixed(1).replace('.', ',') + ' mm' : ''}</span></td></tr>`).join('')}</tbody></table></section>`;
+  };
+  return `<div class="inre"><header class="topp2"><h1>Väder</h1><span class="tips">${live.smhi?.ok ? `Från SMHI, hämtat ${klDag(live.smhi.ok)}` : ''}</span><button class="btn" data-hamta>Hämta nu</button></header>
+  ${varn.map(v => `<div class="varn ljus"><b>${esc(v.nsv)} från SMHI</b><p>${esc(v.hand)}, från ${klDag(v.fran)}${v.till ? ` till ${klDag(v.till)}` : ''}</p></div>`).join('')}
+  ${d.length ? `<div class="vdagar">${dagar.map(dag).join('')}</div><p class="tips">Pilen visar vart vinden blåser. Prognosen gäller festivalområdet i centrala Västerås.</p>` : `<p class="ing">${vaderText()}</p>`}</div>`;
+}
+
+/* ---------- Dagrapport och statistik ----------
+   Underlag för utvärdering: ärenden per typ, plats och timme, svarstider, avvikelser och loggboken.
+   Ett festivaldygn räknas från 06.00, som i schemat. */
+let rpDag = '';
+const median = l => { const s = l.filter(x => x != null && isFinite(x)).sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
+/* Första åtgärden: det första som loggas i ärendet efter att det öppnades */
+const forstaAtg = a => { const l = a.logg.find(x => x.text !== 'Ärendet öppnat' && ms(x.tid) >= ms(a.oppnad)); return l ? Math.max(0, Math.round((ms(l.tid) - ms(a.oppnad)) / MIN)) : null; };
+const minTxt = m => m == null ? '–' : langd(Math.round(m));
+function rapportData() {
+  const dagar = schDagar(), val = rpDag === 'alla' || dagar.includes(rpDag) ? rpDag : dagar.includes(dagAv(Date.now())) ? dagAv(Date.now()) : 'alla';
+  const inom = t => val === 'alla' || (!isNaN(t) && dagAv(t) === val);
+  const ar = S.arenden.filter(a => inom(ms(a.oppnad))).sort((a, b) => a.nr - b.nr), lg = S.logg.filter(l => inom(ms(l.tid))).sort((a, b) => ms(a.tid) - ms(b.tid));
+  const rakna = f => { const m = new Map(); ar.forEach(a => { const k = f(a) || 'Ej angivet'; m.set(k, (m.get(k) || 0) + 1); }); return [...m].sort((a, b) => b[1] - a[1]); };
+  const tim = new Map(); ar.forEach(a => { const h = new Date(ms(a.oppnad)).getHours(); tim.set(h, (tim.get(h) || 0) + 1); });
+  const ordn = h => (h - DAGBRYT + 24) % 24, hs = [...tim.keys()].sort((a, b) => ordn(a) - ordn(b)), timmar = hs.length ? Array.from({ length: ordn(hs.at(-1)) - ordn(hs[0]) + 1 }, (_, i) => { const h = (hs[0] + i) % 24; return [`${p2(h)}–${p2((h + 1) % 24)}`, tim.get(h) || 0]; }) : [];
+  const fa = ar.map(forstaAtg), avs = ar.filter(a => a.stat === 'Avslutat');
+  return { dagar, val, ar, lg, typer: rakna(a => a.typ), platser: rakna(a => a.plats.trim()), timmar, fa, medFa: median(fa), medOppet: median(avs.map(oppetI)), avs,
+    hog: ar.filter(a => a.prio === 'Hög'), lange: ar.filter(a => oppetI(a) > 60), sena: ar.filter((a, i) => fa[i] == null || fa[i] > 5), oppna: ar.filter(a => a.stat !== 'Avslutat'),
+    rubrik: val === 'alla' ? 'Hela festivalen' : dagNamn(val), utrop: lg.filter(l => /^Utrop uppläst/.test(l.text)).length };
+}
+const staplar = (l, max = Math.max(1, ...l.map(x => x[1]))) => l.length ? `<div class="rpstaplar">${l.map(([n, v]) => `<div class="rpstap"><span>${esc(n)}</span><i style="--w:${v / max * 100}%"></i><b>${v}</b></div>`).join('')}</div>` : '<p class="ing">Inga ärenden.</p>';
+const arLank = a => `<a href="#arende/${a.id}">${a.nr}. ${esc(a.typ)}${a.plats ? ', ' + esc(a.plats) : ''}</a>`;
+function vRapport() {
+  const r = rapportData(), tal = (v, t, s = '') => `<div class="rptal"><b>${v}</b><span>${t}</span>${s ? `<small>${s}</small>` : ''}</div>`;
+  const avv = [['Hög prioritet', r.hog], ['Öppna längre än en timme', r.lange], ['Första åtgärden efter mer än fem minuter eller saknas', r.sena], ['Fortfarande öppna', r.oppna]];
+  return `<div class="inre rapport"><header class="topp2"><h1>Rapport</h1><label class="rpval">Period<select id="rpdag">${opt({ ...Object.fromEntries(r.dagar.map(d => [d, dagNamn(d)])), alla: 'Hela festivalen' }, r.val)}</select></label><button class="btn" data-rpexcel>Excel</button><button class="btn" data-rppdf>PDF</button></header>${arFlikar('rapport')}
+  ${S.ovning ? '<p class="exrad">Rapporten gäller övningen.</p>' : S.exempel ? '<p class="exrad">Rapporten bygger på exempeldata.</p>' : ''}
+  <div class="rptalrad">${tal(r.ar.length, r.ar.length === 1 ? 'ärende' : 'ärenden', `${r.avs.length} avslutade, ${r.oppna.length} öppna`)}${tal(r.hog.length, 'med hög prioritet')}${tal(minTxt(r.medFa), 'till första åtgärd', 'median')}${tal(minTxt(r.medOppet), 'öppet', 'median för avslutade')}${tal(r.lg.length, r.lg.length === 1 ? 'post i loggboken' : 'poster i loggboken', r.utrop ? `varav ${r.utrop} utrop` : '')}</div>
+  <div class="rptre"><section><h2>Per typ</h2>${staplar(r.typer)}</section><section><h2>Per plats</h2>${staplar(r.platser.slice(0, 12))}${r.platser.length > 12 ? `<p class="tips">Och ${r.platser.length - 12} platser till.</p>` : ''}</section><section><h2>Per timme</h2>${staplar(r.timmar)}</section></div>
+  <h2 class="rprub">Avvikelser</h2><div class="rpavv">${avv.map(([t, l]) => `<section><h3>${t} <small>${l.length}</small></h3>${l.length ? `<ul>${l.map(a => `<li>${arLank(a)}</li>`).join('')}</ul>` : '<p class="tips">Inga.</p>'}</section>`).join('')}</div>
+  <h2 class="rprub">Loggboken</h2><ul class="logg">${r.lg.map(l => `<li><time>${klDag(ms(l.tid))}${l.av ? `<small class="av">${esc(l.av)}</small>` : ''}</time><span>${esc(l.text)}</span></li>`).join('') || '<li class="ltom">Inget i loggboken för perioden.</li>'}</ul></div>`;
+}
+function rapportExcel() {
+  const r = rapportData(), D = t => t ? { d: ms(t) } : '', titel = `${S.inst.namn}, ${r.rubrik.toLowerCase()}`;
+  xlsxBok(`rapport-${r.val === 'alla' ? 'hela-festivalen' : r.val}`, [
+    { namn: 'Sammanfattning', rader: [['Uppgift', 'Värde'], ['Rapport', titel], ['Utskriven', D(iso())], ['Ärenden', r.ar.length], ['Avslutade', r.avs.length], ['Öppna', r.oppna.length], ['Hög prioritet', r.hog.length], ['Minuter till första åtgärd, median', r.medFa ?? ''], ['Minuter öppet, median för avslutade', r.medOppet ?? ''], ['Poster i loggboken', r.lg.length], ['Utrop', r.utrop], ...(S.ovning ? [['Anmärkning', 'Övning']] : S.exempel ? [['Anmärkning', 'Exempeldata']] : [])], bredd: [36, 40] },
+    { namn: 'Ärenden', rader: [['Nr', 'Typ', 'Plats', 'Prioritet', 'Status', 'Öppnat', 'Minuter till första åtgärd', 'Minuter öppet'], ...r.ar.map((a, i) => [a.nr, a.typ, a.plats, a.prio, a.stat, D(a.oppnad), r.fa[i] ?? '', oppetI(a)])], bredd: [6, 26, 28, 10, 10, 17, 14, 12] },
+    { namn: 'Per typ', rader: [['Typ', 'Antal'], ...r.typer], bredd: [32, 8] },
+    { namn: 'Per plats', rader: [['Plats', 'Antal'], ...r.platser], bredd: [32, 8] },
+    { namn: 'Per timme', rader: [['Timme', 'Antal'], ...r.timmar], bredd: [12, 8] },
+    { namn: 'Loggbok', rader: [['Tid', 'Av', 'Händelse'], ...r.lg.map(l => [D(l.tid), l.av || '', l.text])], bredd: [17, 8, 80] }]);
+}
+/* Skriv ut via webbläsaren, som exporten av ärenden */
+function skrivUt(html, titel) {
+  let u = document.getElementById('utskrift'); if (!u) { u = document.createElement('div'); u.id = 'utskrift'; document.body.append(u); }
+  u.innerHTML = html; const t0 = document.title; document.title = titel; document.body.classList.add('skriv');
+  const klar = () => { document.body.classList.remove('skriv'); u.innerHTML = ''; document.title = t0; removeEventListener('afterprint', klar); };
+  addEventListener('afterprint', klar); toast('Välj Spara som PDF i utskriftsrutan.'); setTimeout(() => { print(); setTimeout(() => { if (document.body.classList.contains('skriv') && !matchMedia('print').matches) klar(); }, 1500); }, 60);
+}
+function rapportPdf() {
+  const r = rapportData(), tid = t => lok(t).replace('T', ' ').replace(':', '.'), tab = (k, l) => `<table class="usum"><thead><tr><th>${k}</th><th>Antal</th></tr></thead><tbody>${l.map(([n, v]) => `<tr><td>${esc(n)}</td><td>${v}</td></tr>`).join('') || '<tr><td colspan="2">Inga ärenden.</td></tr>'}</tbody></table>`;
+  skrivUt(`<h1>Rapport, ${esc(S.inst.namn)}</h1><p>${esc(r.rubrik)}. Utskriven ${tid(Date.now())}.${S.ovning ? ' Övning.' : S.exempel ? ' Exempeldata.' : ''}</p>
+  <p>${r.ar.length} ärenden, ${r.avs.length} avslutade och ${r.oppna.length} öppna. ${r.hog.length} med hög prioritet. Tid till första åtgärd, median: ${minTxt(r.medFa)}. Tid öppet, median för avslutade: ${minTxt(r.medOppet)}. ${r.lg.length} poster i loggboken.</p>
+  <h2>Per typ</h2>${tab('Typ', r.typer)}<h2>Per plats</h2>${tab('Plats', r.platser)}<h2>Per timme</h2>${tab('Timme', r.timmar)}
+  <h2>Ärenden</h2><table class="usum"><thead><tr><th>Nr</th><th>Typ</th><th>Plats</th><th>Prioritet</th><th>Status</th><th>Öppnat</th><th>Första åtgärd</th><th>Öppet</th></tr></thead><tbody>${r.ar.map((a, i) => `<tr><td>${a.nr}</td><td>${esc(a.typ)}</td><td>${esc(a.plats)}</td><td>${esc(a.prio)}</td><td>${esc(a.stat)}</td><td>${tid(a.oppnad)}</td><td>${minTxt(r.fa[i])}</td><td>${langd(oppetI(a))}</td></tr>`).join('')}</tbody></table>
+  <h2>Loggboken</h2><table class="usum"><thead><tr><th>Tid</th><th>Av</th><th>Händelse</th></tr></thead><tbody>${r.lg.map(l => `<tr><td>${tid(l.tid)}</td><td>${esc(l.av || '')}</td><td>${esc(l.text)}</td></tr>`).join('')}</tbody></table>`, `rapport-${r.val === 'alla' ? 'hela-festivalen' : r.val}`);
+}
+$('#sida').addEventListener('change', e => { if (e.target.id === 'rpdag') { rpDag = e.target.value; rita(); } });
+$('#sida').addEventListener('click', e => { const b = e.target.closest?.('button'); if (!b) return; const f = 'rpexcel' in b.dataset ? rapportExcel : 'rppdf' in b.dataset ? rapportPdf : null; if (f) try { f(); } catch (x) { console.error(x); toast('Exporten misslyckades. Försök igen.'); } });
+
+/* ---------- Övningsläge ----------
+   Ett scenario med händelser som kommer in vid bestämda tider. Operatören tar emot dem som vanliga ärenden.
+   Under övningen ligger de riktiga uppgifterna orörda i en egen kopia, och inget sparas till fil.
+   Svarstider och val av rutin mäts och visas när övningen är slut.
+   Tempo: i följd (standard) skickar första händelsen direkt och nästa när föregående ärende är avslutat.
+   Efter tid skickar varje händelse vid sin minut. */
+const VERKLIG = 'sambandsskarm-verklig-v3';
+let ovVerklig = null, ovAndra = '';
+function GRUNDSCEN() {
+  const r = (min, kanal, fran, plats, text, rutin) => ({ id: 'i' + id(), min, kanal, fran, plats, text, rutin });
+  return [
+    { id: 'skvall', namn: 'Kvällspass, grundövning', injekt: [
+      r(1, 'Radio', 'Publikvärd entré 2', 'Framför stora scenen', 'En man har ramlat och blöder från huvudet. Han är vaken men yr.', 'sjuk'),
+      r(5, 'Telefon', 'Besökare', 'Vid matvagnarna', 'Jag hittar inte min dotter. Hon är sju år och har gul jacka.', 'saknad'),
+      r(10, 'Radio', 'Ordningsvakt', 'Vid serveringen', 'Bråk vid serveringen, två personer slåss och fler samlas runt.', 'brak'),
+      r(16, 'Radio', 'Publikvärd', 'Framför stora scenen', 'Det trycker på mot staketet längst fram, folk börjar klättra.', 'trangsel'),
+      r(23, 'Radio', 'Väktare', 'Bakom scenen', 'Det luktar bränt och ryker från ett elskåp.', 'brand'),
+      r(29, 'Telefon', 'Personal i entrén', 'Entré 1', 'En ryggsäck står lämnad vid entrén. Ingen vet vems den är.', 'foremal'),
+      r(36, 'Polisen', 'Polisens insatschef', '', 'SMHI varnar för åska i området inom en timme.', 'vader')] },
+    { id: 'skort', namn: 'Snabbövning', injekt: [
+      r(1, 'Radio', 'Ordningsvakt', 'Vid toaletterna', 'En kraftigt berusad person ligger på marken och svarar knappt.', 'berus'),
+      r(4, 'Telefon', 'Besökare', 'Parkeringen', 'En bil står parkerad i utryckningsvägen.', 'trafik'),
+      r(8, 'Radio', 'Tekniker', 'Lilla scenen', 'Strömmen har gått på lilla scenen.', 'teknik')] }
+  ];
+}
+/* I följd: nästa händelse kommer när föregående ärende är avslutat */
+const arendeFor = i => i?.arende && S.arenden.find(a => a.id === i.arende), klarTid = i => { const a = arendeFor(i); return a?.stat === 'Avslutat' ? a.upd : ''; };
+const forraKlar = o => { const s = o.injekt.filter(i => i.visad).at(-1); return !s || !!klarTid(s); };
+function nastaNu() { const n = S.ovning?.injekt.find(i => !i.visad); if (n) { n.visad = iso(); spara(); pip(); ovningRad(); } }
+const ovMin = () => S.ovning ? Math.floor((Date.now() - ms(S.ovning.start)) / MIN) : 0;
+const sek = (a, b) => a && b ? Math.max(0, Math.round((ms(b) - ms(a)) / 1000)) : null;
+const sekTxt = s => s == null ? '–' : s < 60 ? `${s} s` : `${Math.floor(s / 60)} min ${p2(s % 60)} s`;
+
+function startaOvning(sid) {
+  const sc = S.scenarier.find(x => x.id === sid); if (!sc?.injekt.length) return toast('Scenariot har inga händelser.');
+  sparaNu(); ovVerklig = structuredClone(S);
+  if (LAGRING) try { localStorage.setItem(VERKLIG, JSON.stringify(packa(S))); } catch { ovVerklig = null; return toast('Övningen kunde inte starta eftersom lagringen är full. Spara en kopia till fil och töm gamla ärenden.'); }
+  S = { ...structuredClone(S), arenden: [], utkast: [], logg: [], nr: 1, hall: S.hall.map(h => ({ ...h, klar: '' })),
+    ovning: { namn: sc.namn, tempo: sc.tempo === 'tid' ? 'tid' : 'foljd', start: iso(), slut: '', aktiv: '', injekt: [...sc.injekt].sort((a, b) => a.min - b.min).map(i => ({ ...i, visad: '', mottagen: '', arende: '', skapad: '' })) } };
+  spara(); ga(''); toast('Övningen har startat. De riktiga uppgifterna ligger sparade och kommer tillbaka när övningen är slut.');
+}
+function avslutaOvning() { if (!S.ovning) return; S.ovning.slut ||= iso(); S.ovning.injekt.forEach(i => { if (!i.visad) i.ejvisad = true; }); spara(); ga('ovning/resultat'); }
+function aterga() {
+  const v = ovVerklig || (LAGRING ? stada(lasJ(VERKLIG)) : null); if (!v) return toast('De riktiga uppgifterna hittades inte. Läs in din senaste sparade fil under Inställningar.');
+  S = v; ovVerklig = null; try { localStorage.removeItem(VERKLIG); } catch { } spara(); ga('installningar'); toast('Övningen är avslutad och de riktiga uppgifterna är tillbaka.');
+}
+/* Kopplar ärendet som skapas till händelsen som operatören just tog emot */
+function ovningKoppla(a) { const o = S.ovning; if (!o?.aktiv) return; const i = o.injekt.find(x => x.id === o.aktiv); if (i) { i.arende = a.id; i.skapad = iso(); } o.aktiv = ''; }
+function taEmot(iid) {
+  const i = S.ovning?.injekt.find(x => x.id === iid); if (!i) return; i.mottagen = iso(); S.ovning.aktiv = i.id;
+  ny = { plats: i.plats || '', besk: i.text.slice(0, 200), anm: ANMALT.includes(i.kanal) && i.kanal ? i.kanal : 'Radio' }; spara(); ga('nytt');
+}
+
+/* Ljud när en händelse kommer in */
+function pip() { try { const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.12, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .5); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .5); } catch { } }
+function ovningTick() {
+  const o = S?.ovning; if (!o || o.slut) return ovningRad(); let ny_ = false;
+  if (o.tempo === 'tid') o.injekt.forEach(i => { if (!i.visad && ovMin() >= i.min) { i.visad = iso(); ny_ = true; } });
+  else if (forraKlar(o)) { const n = o.injekt.find(i => !i.visad); if (n) { n.visad = iso(); ny_ = true; } }
+  if (ny_) { spara(); pip(); } ovningRad();
+}
+/* Rad under menyn och rutor för inkommande händelser */
+function ovningRad() {
+  const r = $('#rad'); if (!r?.firstChild) return; let b = $('.ovbar', r); const o = S.ovning;
+  if (!o) { b?.remove(); $('#inkommande')?.remove(); return; }
+  if (!b) { b = document.createElement('p'); b.className = 'ovbar'; r.insertBefore(b, r.children[1] || null); }
+  const v = o.injekt.filter(i => i.visad).length, allaKlara = o.injekt.every(i => klarTid(i)), txt = o.slut ? `Övningen är slut. <a class="btn liten" href="#ovning/resultat">Visa resultatet</a> <button class="btn liten" data-ovnater>Återgå till riktiga uppgifter</button>` : allaKlara ? `Alla ${o.injekt.length} händelser är klara. <button class="btn liten" data-ovnslut>Avsluta och visa resultatet</button>` : `${ovMin()} min, ${v} av ${o.injekt.length} händelser har kommit in${o.tempo === 'tid' ? '' : ', nästa kommer när ärendet är avslutat'}. ${v < o.injekt.length ? '<button class="btn liten" data-ovnnasta>Nästa händelse nu</button>' : ''}<button class="btn liten" data-ovnslut>Avsluta övningen</button>`;
+  const h = `<b>Övning</b> <span>${esc(o.namn)}.</span> ${txt}`; if (b.dataset.h !== h) { b.innerHTML = h; b.dataset.h = h; }
+  let k = $('#inkommande'); const vant = o.slut ? [] : o.injekt.filter(i => i.visad && !i.mottagen);
+  if (!vant.length) { k?.remove(); return; } if (!k) { k = document.createElement('div'); k.id = 'inkommande'; document.body.append(k); }
+  const hk = vant.map(i => `<div class="inkort" role="alert"><b>Inkommande, ${esc(i.kanal.toLowerCase())}</b><p>${i.fran ? `<span>${esc(i.fran)}${i.plats ? `, ${esc(i.plats)}` : ''}:</span> ` : ''}${esc(i.text)}</p><button class="btn pri" data-ovnta="${i.id}">Ta emot</button> <small>väntat ${sekTxt(sek(i.visad, iso()))}</small></div>`).join('');
+  k.innerHTML = hk;
+}
+setInterval(ovningTick, 1000);
+
+/* ---------- Resultat och scenarier ---------- */
+function ovningResultat() {
+  const o = S.ovning, rad = o.injekt.map(i => { const a = S.arenden.find(x => x.id === i.arende); return { i, a, svar: sek(i.visad, i.mottagen), till: sek(i.mottagen, i.skapad), klar: sek(i.visad, klarTid(i)), ratt: a ? a.rutin === i.rutin || a.guide?.vag.some(v => v[0] === i.rutin) || a.guide?.r === i.rutin : null }; });
+  return { o, rad, medSvar: median(rad.map(x => x.svar)), medTill: median(rad.map(x => x.till)), medKlar: median(rad.map(x => x.klar)), mottagna: rad.filter(x => x.i.mottagen).length, ratt: rad.filter(x => x.ratt).length };
+}
+const rutNamn = rid => rutin(rid)?.namn || '–';
+function vOvning(i) {
+  if (i === 'resultat') {
+    if (!S.ovning) return `<div class="inre"><h1>Ingen övning</h1><p class="ing">Det finns inget övningsresultat. Starta en övning under Inställningar.</p></div>`;
+    const r = ovningResultat();
+    return `<div class="inre"><header class="topp2"><h1>Resultat av övningen</h1>${r.o.slut ? '' : '<button class="btn" data-ovnslut>Avsluta övningen</button>'}<button class="btn" data-ovnexcel>Excel</button>${r.o.slut ? '<button class="btn pri" data-ovnater>Återgå till riktiga uppgifter</button>' : ''}</header>
+    <p class="ing">${esc(r.o.namn)}. Startad ${klDag(ms(r.o.start))}${r.o.slut ? `, avslutad ${klDag(ms(r.o.slut))}` : ', pågår'}. Ladda ner resultatet innan du återgår, eftersom övningens ärenden försvinner då.</p>
+    <div class="rptalrad"><div class="rptal"><b>${r.mottagna} av ${r.rad.length}</b><span>händelser mottagna</span></div><div class="rptal"><b>${sekTxt(r.medSvar)}</b><span>till svar</span><small>median, från att händelsen kom in</small></div><div class="rptal"><b>${sekTxt(r.medTill)}</b><span>till ärende</span><small>median, från svar till öppnat ärende</small></div><div class="rptal"><b>${sekTxt(r.medKlar)}</b><span>till avslutat</span><small>median, från att händelsen kom in</small></div><div class="rptal"><b>${r.ratt} av ${r.rad.filter(x => x.a).length}</b><span>rätt rutin</span></div></div>
+    <div class="tw"><table class="ovtab"><thead><tr><th>${r.o.tempo === 'tid' ? 'Min' : 'Nr'}</th><th>Händelse</th><th>Svar</th><th>Till ärende</th><th>Till avslutat</th><th>Förväntad rutin</th><th>Vald rutin</th><th>Status</th></tr></thead><tbody>${r.rad.map((x, n) => `<tr><td>${r.o.tempo === 'tid' ? x.i.min : n + 1}</td><td>${esc(x.i.text)}</td><td>${x.i.mottagen ? sekTxt(x.svar) : x.i.visad ? '<b class="ovej">Inte mottagen</b>' : 'Kom aldrig in'}</td><td>${sekTxt(x.till)}</td><td>${x.a ? (x.klar != null ? sekTxt(x.klar) : 'Inte avslutat') : '–'}</td><td>${esc(rutNamn(x.i.rutin))}</td><td>${x.a ? `<a href="#arende/${x.a.id}">${esc(rutNamn(x.a.rutin))}</a> ${x.ratt ? '✓' : '<b class="ovej">Annan</b>'}` : '–'}</td><td>${x.a ? esc(x.a.stat) : '–'}</td></tr>`).join('')}</tbody></table></div></div>`;
+  }
+  const sc = S.scenarier.find(x => x.id === i); if (!sc) return vInst();
+  const rut = Object.fromEntries(S.rutiner.map(r => [r.id, r.namn])), tid = sc.tempo === 'tid';
+  return `<div class="inre"><header class="topp2"><h1>Scenario</h1><a class="btn" href="#installningar">Tillbaka</a><button class="btn pri" data-ovnstart="${sc.id}" ${S.ovning ? 'disabled' : ''}>Starta övningen</button></header>
+  <div class="rutn ovhuv"><label class="b3">Namn<input data-ovs="namn" value="${esc(sc.namn)}" maxlength="80"></label><label class="b3">Tempo<select data-ovs="tempo">${opt({ foljd: 'I följd: nästa när ärendet är avslutat', tid: 'Efter tid: vid bestämda minuter' }, tid ? 'tid' : 'foljd')}</select></label></div>
+  <p class="ing">${tid ? 'Varje rad kommer in som ett samtal eller anrop när så många minuter har gått sedan övningen startade.' : 'Första raden kommer in direkt när övningen startar. Nästa kommer så fort operatören har avslutat ärendet för den förra.'} Operatören ser vem det är och vad som sägs, men inte vilken rutin som förväntas.</p>
+  <div class="tw"><table class="ovred"><thead><tr><th>${tid ? 'Minut' : 'Ordning'}</th><th>Kommer in via</th><th>Från</th><th>Plats</th><th>Vad som sägs</th><th>Förväntad rutin</th><th></th></tr></thead><tbody>${[...sc.injekt].sort((a, b) => a.min - b.min).map(j => `<tr data-ovi="${j.id}"><td><input data-ovf="min" type="number" min="0" max="600" value="${esc(j.min)}" aria-label="${tid ? 'Minut' : 'Ordning'}"></td><td><select data-ovf="kanal" aria-label="Kommer in via">${opt(ANMALT.slice(1), j.kanal)}</select></td><td><input data-ovf="fran" value="${esc(j.fran)}" maxlength="60" aria-label="Från"></td><td><input data-ovf="plats" value="${esc(j.plats)}" maxlength="80" aria-label="Plats"></td><td><input data-ovf="text" value="${esc(j.text)}" maxlength="300" aria-label="Vad som sägs"></td><td><select data-ovf="rutin" aria-label="Förväntad rutin">${opt(rut, j.rutin)}</select></td><td><button class="btn liten" data-ovnrbort="${j.id}">Ta bort</button></td></tr>`).join('')}</tbody></table></div>
+  <p class="lagg"><button class="btn" data-ovnrad="${sc.id}">Lägg till händelse</button> <button class="btn" data-ovnsbort="${sc.id}">Ta bort scenariot</button></p></div>`;
+}
+function ovningExcel() {
+  const r = ovningResultat(), D = t => t ? { d: ms(t) } : '';
+  xlsxBok(`ovning-${stampel()}`, [
+    { namn: 'Händelser', rader: [['Minut', 'Kom in via', 'Från', 'Plats', 'Händelse', 'Kom in', 'Mottagen', 'Sekunder till svar', 'Sekunder till ärende', 'Sekunder till avslutat', 'Förväntad rutin', 'Vald rutin', 'Rätt rutin', 'Ärende', 'Status'], ...r.rad.map(x => [x.i.min, x.i.kanal, x.i.fran, x.i.plats, x.i.text, D(x.i.visad), D(x.i.mottagen), x.svar ?? '', x.till ?? '', x.klar ?? '', rutNamn(x.i.rutin), x.a ? rutNamn(x.a.rutin) : '', x.a ? (x.ratt ? 'Ja' : 'Nej') : '', x.a ? x.a.nr : '', x.a ? x.a.stat : ''])], bredd: [7, 10, 20, 20, 50, 17, 17, 10, 10, 10, 24, 24, 8, 7, 10] },
+    { namn: 'Ärenden', rader: [['Nr', 'Typ', 'Plats', 'Prioritet', 'Status', 'Öppnat', 'Åtgärder och anteckningar'], ...S.arenden.map(a => [a.nr, a.typ, a.plats, a.prio, a.stat, D(a.oppnad), a.logg.map(l => `${kl(ms(l.tid))} ${l.text}${l.not ? ` (${l.not})` : ''}`).join('\n')])], bredd: [6, 24, 24, 10, 10, 17, 90] }]);
+}
+const ovningBlock = () => block('Övning', 'Träna operatörerna med ett scenario där händelser kommer in vid bestämda tider. De riktiga uppgifterna sparas undan under övningen och kommer tillbaka efteråt.', S.ovning
+  ? `<p>${S.ovning.slut ? 'En övning är avslutad men inte stängd.' : 'En övning pågår.'} <a class="btn" href="#ovning/resultat">Visa resultatet</a></p>`
+  : `<div class="rutn"><label class="b4">Scenario<select id="ovval">${opt(Object.fromEntries(S.scenarier.map(s => [s.id, `${s.namn}, ${s.injekt.length} händelser${s.tempo === 'tid' ? ', efter tid' : ', i följd'}`])), S.scenarier[0]?.id)}</select></label></div><p class="lagg"><button class="btn pri" data-ovnstart ${S.scenarier.length ? '' : 'disabled'}>Starta övningen</button> <button class="btn" data-ovnandra ${S.scenarier.length ? '' : 'disabled'}>Ändra scenariot</button> <button class="btn" data-ovnny>Nytt scenario</button></p>`);
+
+addEventListener('click', e => {
+  const b = e.target.closest?.('button'); if (!b) return; const d = b.dataset;
+  if ('ovnta' in d) return taEmot(d.ovnta);
+  if ('ovnslut' in d) return avslutaOvning();
+  if ('ovnnasta' in d) return nastaNu();
+  if ('ovnater' in d) return aterga();
+  if ('ovnexcel' in d) { try { ovningExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } return; }
+  if ('ovnstart' in d) return startaOvning(d.ovnstart || $('#ovval')?.value);
+  if ('ovnandra' in d) return ga('ovning/' + $('#ovval').value);
+  if ('ovnny' in d) { const s = { id: 's' + id(), namn: 'Nytt scenario', injekt: [] }; S.scenarier.push(s); spara(); return ga('ovning/' + s.id); }
+  const sc = S.scenarier.find(x => x.id === vag()[1]);
+  if ('ovnrad' in d && sc) { const m = Math.max(0, ...sc.injekt.map(x => +x.min || 0)); sc.injekt.push({ id: 'i' + id(), min: sc.injekt.length ? m + (sc.tempo === 'tid' ? 5 : 1) : 1, kanal: 'Radio', fran: '', plats: '', text: '', rutin: S.rutiner[0]?.id || '' }); spara(); rita(); return alla$('[data-ovf="text"]').at(-1)?.focus(); }
+  if ('ovnrbort' in d && sc) { sc.injekt = sc.injekt.filter(x => x.id !== d.ovnrbort); spara(); return rita(); }
+  if ('ovnsbort' in d && sc) { const u = angerbart('Scenariot är borttaget.', 'scenarier'); S.scenarier = S.scenarier.filter(x => x !== sc); spara(); ga('installningar'); return u(); }
+});
+$('#sida').addEventListener('change', e => {
+  const t = e.target, sc = S.scenarier.find(x => x.id === vag()[1]); if (!sc || vag()[0] !== 'ovning') return;
+  if (t.dataset.ovs === 'namn') { sc.namn = t.value.trim() || 'Scenario'; return spara(); }
+  if (t.dataset.ovs === 'tempo') { sc.tempo = t.value; spara(); return rita(); }
+  const f = t.dataset.ovf, j = f && sc.injekt.find(x => x.id === t.closest('[data-ovi]')?.dataset.ovi); if (!j) return;
+  j[f] = f === 'min' ? Math.max(0, Math.min(600, hel(t.value))) : t.value.trim(); spara(); if (f === 'min') rita();
+});
+
 
 /* ---------- Ärenden och guide: logik ---------- */
 const oppna = () => S.arenden.filter(a => a.stat !== 'Avslutat');
@@ -1713,7 +2070,7 @@ const notis = (a, k) => a.logg.findLast(l => l.k === k);
 /* Bockar av en åtgärd. Samma klockslag visas i guiden och sparas i ärendet. */
 const bocka = (a, k, t) => { a.guide.gjort[k] = logga(a, `Klart: ${rent(t)}`, k); if (a.stat === 'Ny') a.stat = 'Pågår'; };
 const blank = (rid, plats = '', besk = '', anm = '') => ({ id: id(), nr: 0, rutin: rid, typ: rutin(rid).namn, plats, besk, anm, prio: 'Medel', stat: 'Ny', oppnad: iso(), upd: iso(), folj: '', res: {}, logg: [], guide: null });
-function skapa(rid, plats, besk, anm) { const a = blank(rid, plats, besk, anm); a.nr = S.nr++; logga(a, 'Ärendet öppnat'); S.arenden.push(a); starta(a, rid); return a; }
+function skapa(rid, plats, besk, anm) { const a = blank(rid, plats, besk, anm); a.nr = S.nr++; logga(a, 'Ärendet öppnat'); S.arenden.push(a); starta(a, rid); ovningKoppla(a); return a; }
 /* En rutin som öppnas under Rutiner ligger som utkast tills den sparas i ett ärende */
 const paborjad = a => a && (a.guide.vag.length || Object.keys(a.guide.gjort).length || a.logg.some(l => l.egen));
 function utkast(rid) { let a = S.utkast.find(x => x.rutin === rid); if (!paborjad(a)) { S.utkast = S.utkast.filter(x => x !== a); a = blank(rid, a?.plats, a?.besk); starta(a, rid); S.utkast.push(a); } return a; }
@@ -1760,7 +2117,7 @@ addEventListener('scroll', e => { if (e.target?.matches?.('#rad nav, #duk, .trad
 /* Menyn byggs en gång och uppdateras på plats. Byts länkarna ut mitt i ett klick tappar webbläsaren klicket. */
 function ritaRad() {
   const r = $('#rad'); if (!r.firstChild) r.innerHTML = `<header class="rad"><b class="ur"></b><nav>${FLIKAR.map(([h, t]) => `<a href="#${h || 'oversikt'}" data-h="${h}">${t}${h === 'arenden' ? '<em></em>' : ''}</a>`).join('')}</nav><button class="filst" data-filval hidden></button><button class="opknapp" data-op></button><a class="nytt" href="#nytt">Nytt ärende</a></header><p class="opfel" hidden>Inget operatörspass är startat, så loggen visar inte vem som gör vad. <button class="btn liten" data-op>Starta pass</button></p><p class="fel" hidden>Det gick inte att spara, webbläsarens lagring är full. Spara till fil under Inställningar.</p><p class="natfel" hidden>Ingen nätanslutning. Allt du gör sparas på den här datorn. Väder och VMA uppdateras när nätet är tillbaka.</p>${LAGRING ? '' : '<p class="fh">Förhandsvisning. Du kan prova allt, men inget sparas här. Öppna sidan via er länk när ni ska använda den.</p>'}`;
-  const n = oppna().length, nu = vag()[0], akt = { arende: 'arenden', rutin: 'rutiner', redigera: 'rutiner' }[nu] ?? nu, em = $('em', r);
+  const n = oppna().length, nu = vag()[0], akt = { arende: 'arenden', rutin: 'rutiner', redigera: 'rutiner', logg: 'arenden', rapport: 'arenden', utrop: 'rutiner', vader: '', ovning: 'installningar' }[nu] ?? nu, em = $('em', r);
   $('.ur', r).textContent = kl(Date.now()); em.textContent = n; em.hidden = !n; em.className = oppna().some(forsenad) ? 'sen' : ''; $('.fel', r).hidden = !sparFel; const op = $('.opknapp', r); op.innerHTML = S.op?.ini ? `<span class="lang">Operatör </span>${esc(S.op.ini)}` : 'Starta pass'; op.title = S.op?.ini ? `Operatör ${S.op.ini}. Klicka för att byta eller avsluta pass.` : ''; op.classList.toggle('utan', !S.op?.ini); op.hidden = !S.op?.ini && LAGRING; /* utan pass finns knappen i den gula raden */ $('.opfel', r).hidden = !!S.op?.ini || !LAGRING; visaFil();
   alla$('nav a', r).forEach(a => a.dataset.h === akt ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const nv = $('nav', r), ak = $('nav a[aria-current]', r); if (ak && nv.scrollWidth > nv.clientWidth) { const v = ak.offsetLeft - nv.offsetLeft; if (v < nv.scrollLeft) nv.scrollLeft = v; else if (v + ak.offsetWidth > nv.scrollLeft + nv.clientWidth) nv.scrollLeft = v + ak.offsetWidth - nv.clientWidth; } kanter();
@@ -1778,7 +2135,7 @@ function vOversikt() {
   const v = (data('smhi') || []).find(x => x.t > nu - TIM), maxby = Math.max(...(data('smhi') || []).filter(x => x.t > nu - TIM).slice(0, 6).map(x => x.by));
   const ar = sorterade(), hp = S.hall.filter(h => !h.klar && ms(h.tid) < nu + 14 * TIM).sort((a, b) => ms(a.tid) - ms(b.tid));
   return `<section class="band" data-l="${S.lage}"><button class="lage" data-lage><b>${LAGEN[S.lage]}</b><span>${esc(S.lageText || S.inst.namn + (dag >= 1 && dag <= +S.inst.dagar ? `, dag ${dag} av ${S.inst.dagar}` : ''))}</span></button>${S.exempel ? '<a class="exempel" href="#installningar">Exempeldata visas</a>' : ''}
-  <p class="vad">${v && farsk('smhi') ? `<b>${Math.round(v.temp)}°</b><span>${SYM[v.sym] || ''}, vind från ${VADER[Math.round(v.rikt / 45) % 8]} ${Math.round(v.v)} m/s<br>Prognos för byar, sex timmar: högst ${Math.round(maxby)} m/s</span>` : `<span>${vaderText()}</span>`}</p></section>
+  <a class="vad" href="#vader" title="Prognos för i dag och i morgon">${v && farsk('smhi') ? `<b>${Math.round(v.temp)}°</b><span>${SYM[v.sym] || ''}, vind från ${VADER[Math.round(v.rikt / 45) % 8]} ${Math.round(v.v)} m/s<br>Prognos för byar, sex timmar: högst ${Math.round(maxby)} m/s</span>` : `<span>${vaderText()}</span>`}<small class="vprog">Prognos ›</small></a></section>
   <div class="larm" role="status">${larm()}</div>
   <section class="falt prog"><header><h2>Schema</h2><span>Färgen visar artistanalysen, röd väntas dra mest publik</span>${tlNav()}<a class="knapp" href="#schema">Ändra schema</a></header><div class="tidram">${tidslinje(nu)}</div></section>
   <div class="tre"><section class="falt arenden"><header><h2>Öppna ärenden</h2><span>${ar.length || ''}</span><a class="knapp mer" href="#arenden" hidden></a><a class="knapp" href="#arenden">Alla ärenden</a></header><div class="fit lista">${ar.map(arRad).join('') || '<p class="tom">Inga öppna ärenden. Tryck på Nytt ärende när något kommer in.</p>'}</div></section>
@@ -1828,7 +2185,7 @@ function passa() {
 }
 
 /* ---------- Nytt ärende ---------- */
-const vNytt = () => `<div class="nyar"><h1>Nytt ärende</h1><div class="falten"><label>Var är det?<input id="nplats" value="${esc(ny.plats)}" maxlength="80" autocomplete="off" list="platslista"></label><label>Vad säger den som ringer?<input id="nbesk" value="${esc(ny.besk)}" maxlength="200" autocomplete="off"></label><label>Kom in via<select id="nanm">${opt(ANMALT.slice(1), ny.anm)}</select></label></div><datalist id="platslista">${[...new Set([...S.scener.map(s => s.namn), ...Object.values(S.inst.platser).filter(Boolean), ...S.arenden.map(a => a.plats)])].filter(Boolean).map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+const vNytt = () => `<div class="nyar"><h1>Nytt ärende</h1><div class="falten"><label>Var är det?<input id="nplats" value="${esc(ny.plats)}" maxlength="80" autocomplete="off" list="platslista"></label><label>Vad säger den som ringer?<input id="nbesk" value="${esc(ny.besk)}" maxlength="200" autocomplete="off"></label><label>Kom in via<select id="nanm">${opt(ANMALT.slice(1), ny.anm)}</select></label></div>${platsval()}<datalist id="platslista">${[...new Set([...S.scener.map(s => s.namn), ...Object.values(S.inst.platser).filter(Boolean), ...S.arenden.map(a => a.plats)])].filter(Boolean).map(p => `<option value="${esc(p)}">`).join('')}</datalist>
   <h2>Vad har hänt?</h2><div class="val">${S.rutiner.map(r => `<button data-skapa="${r.id}" class="${r.akut ? 'akut' : ''}">${ikonFor(r)}<span>${esc(r.namn)}</span></button>`).join('')}</div><p class="tips">Valet öppnar ärendet och startar guiden. Du kan fylla i plats och beskrivning efteråt. Skriv inte namn, personnummer eller uppgifter om någons hälsa.</p></div>`;
 
 /* ---------- Guide ---------- */
@@ -1867,12 +2224,12 @@ function urval() {
 }
 function vArenden() {
   const q = sok, l = urval();
-  return `<div class="inre"><header class="topp2"><h1>Ärenden</h1><a class="btn pri" href="#nytt">Nytt ärende</a></header><div class="filter">${[['oppna', 'Öppna'], ['slut', 'Avslutade'], ['alla', 'Alla']].map(([k, n]) => `<button data-filter="${k}" aria-pressed="${filter === k}">${n} ${k === 'oppna' ? oppna().length : k === 'slut' ? S.arenden.length - oppna().length : S.arenden.length}</button>`).join('')}<input id="sok" type="search" placeholder="Sök plats, typ eller åtgärd" aria-label="Sök" value="${esc(sok)}"></div><p class="exp"><span>Exportera ${l.length === 1 ? 'ärendet' : `de ${l.length} ärendena`} i listan</span><button class="btn" data-exp="excel" ${l.length ? '' : 'disabled'}>Excel</button><button class="btn" data-exp="pdf" ${l.length ? '' : 'disabled'}>PDF</button></p><div class="arlista">${l.map(arRad).join('') || `<p>${q ? 'Inget ärende matchar sökningen.' : 'Inga ärenden här.'}</p>`}</div></div>`;
+  return `<div class="inre"><header class="topp2"><h1>Ärenden</h1><a class="btn pri" href="#nytt">Nytt ärende</a></header>${arFlikar('arenden')}<div class="filter">${[['oppna', 'Öppna'], ['slut', 'Avslutade'], ['alla', 'Alla']].map(([k, n]) => `<button data-filter="${k}" aria-pressed="${filter === k}">${n} ${k === 'oppna' ? oppna().length : k === 'slut' ? S.arenden.length - oppna().length : S.arenden.length}</button>`).join('')}<input id="sok" type="search" placeholder="Sök plats, typ eller åtgärd" aria-label="Sök" value="${esc(sok)}"></div><p class="exp"><span>Exportera ${l.length === 1 ? 'ärendet' : `de ${l.length} ärendena`} i listan</span><button class="btn" data-exp="excel" ${l.length ? '' : 'disabled'}>Excel</button><button class="btn" data-exp="pdf" ${l.length ? '' : 'disabled'}>PDF</button></p><div class="arlista">${l.map(arRad).join('') || `<p>${q ? 'Inget ärende matchar sökningen.' : 'Inga ärenden här.'}</p>`}</div></div>`;
 }
 
 /* ---------- Rutiner ---------- */
 const vRutiner = () => { const f = S.rutiner.filter(r => r.fast).length, n = S.rutiner.length;
-  return `<div class="inre"><header class="topp2"><h1>Rutiner</h1><button class="btn" data-nyrutin>Lägg till rutin</button></header><p class="ing">Öppna en rutin och börja direkt. Det du bockar av och antecknar kan du sedan spara i ett nytt eller ett öppet ärende, med klockslagen kvar.</p><p class="rstatus">${f === n ? `Alla ${n} rutiner är fastställda.` : `${f ? `${f} av ${n} rutiner är fastställda, övriga` : `Alla ${n} rutiner`} är utkast tills någon hos er har granskat och fastställt dem under Ändra.`}</p><ul class="rlista">${S.rutiner.map(r => { const u = S.utkast.find(x => x.rutin === r.id); return `<li><a class="rlank" href="#rutin/${r.id}">${ikonFor(r)}<span><b>${esc(r.namn)}</b>${paborjad(u) ? `<small class="pab">Påbörjad ${klDag(ms(u.oppnad))}, inte sparad i ett ärende</small>` : ''}</span>${r.fast ? `<em class="rfast" title="Fastställd av ${esc(r.fast)}">Fastställd</em>` : ''}</a><a class="rand" href="#redigera/${r.id}" aria-label="Ändra ${esc(r.namn)}">Ändra</a></li>`; }).join('')}</ul></div>`; };
+  return `<div class="inre"><header class="topp2"><h1>Rutiner</h1><button class="btn" data-nyrutin>Lägg till rutin</button></header>${rutFlikar('rutiner')}<p class="ing">Öppna en rutin och börja direkt. Det du bockar av och antecknar kan du sedan spara i ett nytt eller ett öppet ärende, med klockslagen kvar.</p><p class="rstatus">${f === n ? `Alla ${n} rutiner är fastställda.` : `${f ? `${f} av ${n} rutiner är fastställda, övriga` : `Alla ${n} rutiner`} är utkast tills någon hos er har granskat och fastställt dem under Ändra.`}</p><ul class="rlista">${S.rutiner.map(r => { const u = S.utkast.find(x => x.rutin === r.id); return `<li><a class="rlank" href="#rutin/${r.id}">${ikonFor(r)}<span><b>${esc(r.namn)}</b>${paborjad(u) ? `<small class="pab">Påbörjad ${klDag(ms(u.oppnad))}, inte sparad i ett ärende</small>` : ''}</span>${r.fast ? `<em class="rfast" title="Fastställd av ${esc(r.fast)}">Fastställd</em>` : ''}</a><a class="rand" href="#redigera/${r.id}" aria-label="Ändra ${esc(r.namn)}">Ändra</a></li>`; }).join('')}</ul></div>`; };
 function vRutin(i) {
   if (!rutin(i)) return vRutiner(); const a = utkast(i), o = sorterade();
   return `<div class="duo"><div class="vanster">${guide(a.guide, a, true)}</div><div class="hoger"><header><h1>Inte sparat i ett ärende</h1></header><p>Avprickade åtgärder, anteckningar och klockslag följer med när du sparar.</p>
@@ -1891,11 +2248,11 @@ function tabell(k) {
   return `<div class="tw"><table><thead><tr>${t.kol.map(c => `<th>${c[1]}</th>`).join('')}${(t.efter || []).map(x => `<th>${x}</th>`).join('')}<th></th></tr></thead><tbody>${r.map(x => `<tr data-t="${k}" data-id="${x.id}" class="${x.klar ? 'arklar' : ''}">${t.kol.map(c => `<td>${typeof c[2] === 'function' ? `<select data-f="${c[0]}" aria-label="${c[1]}">${opt(c[2](), x[c[0]])}</select>` : `<input data-f="${c[0]}" aria-label="${c[1]}" type="${c[2]}" ${c[2] === 'number' ? 'min="0"' : ''} value="${esc(x[c[0]])}" ${c[3] ? `style="min-width:${c[3]}rem"` : ''}>`}</td>`).join('')}${t.cell ? t.cell(x) : ''}<td>${t.knapp ? t.knapp(x) : ''} <button class="btn liten" data-bort>Ta bort</button></td></tr>`).join('') || '<tr><td colspan="9">Inget inlagt ännu.</td></tr>'}</tbody></table></div><button class="btn lagg" data-ny="${k}">${t.ny}</button>`;
 }
 const block = (rub, txt, inne, i = '') => `<section class="block" ${i ? `id="${i}"` : ''}><h2>${rub}</h2>${txt ? `<p>${txt}</p>` : ''}${inne}</section>`;
-const vInst = () => `<div class="inre"><h1>Inställningar</h1>${S.exempel ? '<p class="exrad">Exempeldata visas. <button class="btn liten" data-tom>Töm och börja med egna uppgifter</button></p>' : ''}<div class="tva"><div>${driftBlock()}${block('Festivalen', '', `<div class="rutn"><label class="b4">Namn<input data-i="namn" value="${esc(S.inst.namn)}"></label><label class="b2">Antal dagar<input data-i="dagar" type="number" min="1" value="${esc(S.inst.dagar)}"></label><label class="b3">Första dagen<input data-i="start" type="date" value="${esc(S.inst.start)}"></label><label class="b3">Påminn om ärende utan uppföljning efter, minuter<input data-i="paminn" type="number" min="1" value="${esc(S.inst.paminn)}"></label></div>`)}${block('Scener', 'Scenerna visas i den här ordningen i schemat och på översikten. Tar du bort en scen försvinner också dess spelningar.', tabell('scener'), 'scener')}${block('Platser och avstånd i rutinerna', 'Guiden skriver ut uppgifterna i åtgärderna. Det som saknas markeras med gult.', `<div class="rutn">${PLATSER.map(p => `<label class="b3">${p[0].toUpperCase() + p.slice(1)}<input data-pl="${p}" value="${esc(S.inst.platser[p])}"></label>`).join('')}</div>`)}</div><div>${block('Säkerhetskopia', 'Uppgifterna finns bara i den här webbläsaren på den här datorn. Spara en fil före varje kväll. Filen innehåller även era rutiner.', '<p><button class="btn pri" data-export>Spara till fil</button> <button class="btn" data-import>Läs in från fil</button></p><input type="file" id="fil" accept=".json" hidden>')}${LAGRING && localStorage.getItem('sambandsskarm-raddad') ? block('Räddad kopia', 'Vid ett tillfälle gick sparade uppgifter inte att läsa. De finns kvar i den här kopian.', '<p><button class="btn" data-raddad>Ladda ner kopian</button></p>') : ''}${block('Börja om', 'Rutiner, roller i organisationen, platser och festivalens namn finns kvar när du tömmer. Namnen i arbetspassen töms.', '<p><button class="btn" data-tom>Töm allt</button> <button class="btn" data-ex>Läs in exempeldata</button></p>')}${block('Öppna data', '', `${Object.entries(KALLA).map(([k, q]) => `<p>${q.namn}: ${live[k]?.ok ? `hämtat ${klDag(live[k].ok)}${farsk(k) ? '' : ', för gammalt'}` : 'inte hämtat'}${live[k]?.fel ? ', senaste försöket misslyckades' : ''}</p>`).join('')}<p class="lagg"><button class="btn" data-hamta>Hämta nu</button></p>`)}<p class="tips">Version ${VERSION}</p></div></div></div>`;
+const vInst = () => `<div class="inre"><h1>Inställningar</h1>${S.exempel ? '<p class="exrad">Exempeldata visas. <button class="btn liten" data-tom>Töm och börja med egna uppgifter</button></p>' : ''}<div class="tva"><div>${driftBlock()}${block('Festivalen', '', `<div class="rutn"><label class="b4">Namn<input data-i="namn" value="${esc(S.inst.namn)}"></label><label class="b2">Antal dagar<input data-i="dagar" type="number" min="1" value="${esc(S.inst.dagar)}"></label><label class="b3">Första dagen<input data-i="start" type="date" value="${esc(S.inst.start)}"></label><label class="b3">Påminn om ärende utan uppföljning efter, minuter<input data-i="paminn" type="number" min="1" value="${esc(S.inst.paminn)}"></label></div>`)}${block('Scener', 'Scenerna visas i den här ordningen i schemat och på översikten. Tar du bort en scen försvinner också dess spelningar.', tabell('scener'), 'scener')}${block('Platser för snabbval', 'Visas som knappar när ett nytt ärende skapas, tillsammans med scenerna och platserna nedan. En plats per rad.', `<textarea data-snabbpl rows="5" aria-label="Platser för snabbval, en per rad" placeholder="Entré 1&#10;Entré 2&#10;Serveringen">${esc((S.inst.snabbplatser || []).join('\n'))}</textarea>`)}${ovningBlock()}${block('Platser och avstånd i rutinerna', 'Guiden skriver ut uppgifterna i åtgärderna. Det som saknas markeras med gult.', `<div class="rutn">${PLATSER.map(p => `<label class="b3">${p[0].toUpperCase() + p.slice(1)}<input data-pl="${p}" value="${esc(S.inst.platser[p])}"></label>`).join('')}</div>`)}</div><div>${block('Säkerhetskopia', 'Uppgifterna finns bara i den här webbläsaren på den här datorn. Spara en fil före varje kväll. Filen innehåller även era rutiner.', '<p><button class="btn pri" data-export>Spara till fil</button> <button class="btn" data-import>Läs in från fil</button></p><input type="file" id="fil" accept=".json" hidden>')}${LAGRING && localStorage.getItem('sambandsskarm-raddad') ? block('Räddad kopia', 'Vid ett tillfälle gick sparade uppgifter inte att läsa. De finns kvar i den här kopian.', '<p><button class="btn" data-raddad>Ladda ner kopian</button></p>') : ''}${block('Börja om', 'Rutiner, roller i organisationen, platser och festivalens namn finns kvar när du tömmer. Namnen i arbetspassen töms.', '<p><button class="btn" data-tom>Töm allt</button> <button class="btn" data-ex>Läs in exempeldata</button></p>')}${block('Öppna data', '', `${Object.entries(KALLA).map(([k, q]) => `<p>${q.namn}: ${live[k]?.ok ? `hämtat ${klDag(live[k].ok)}${farsk(k) ? '' : ', för gammalt'}` : 'inte hämtat'}${live[k]?.fel ? ', senaste försöket misslyckades' : ''}</p>`).join('')}<p class="lagg"><button class="btn" data-hamta>Hämta nu</button></p>`)}<p class="tips">Version ${VERSION}</p></div></div></div>`;
 function vLage() { $('.dlg')?.remove(); const d = document.createElement('dialog'); d.className = 'dlg'; d.innerHTML = `<div><h2>Läge och meddelande</h2><div class="statusval">${LAGEN.map((l, i) => `<button type="button" data-l="${i}" aria-pressed="${S.lage === i}">${l}</button>`).join('')}</div><label>Förklaring till läget<input id="lageText" value="${esc(S.lageText)}" maxlength="90"></label><label>Meddelande från staben<input id="medd" value="${esc(S.medd)}" maxlength="160"></label><p><button class="btn pri" data-ok>Spara</button> <button class="btn" data-nej>Avbryt</button></p></div>`; document.body.append(d); let l = S.lage; d.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') d.close('ok'); }; d.onclick = e => { if (e.target.closest('[data-ok]')) return d.close('ok'); if (e.target.closest('[data-nej]')) return d.close(''); const b = e.target.closest('[data-l]'); if (b) { l = +b.dataset.l; alla$('[data-l]', d).forEach(x => x.setAttribute('aria-pressed', x === b)); } }; d.onclose = () => { if (d.returnValue === 'ok') { S.lage = l; S.lageText = $('#lageText', d).value.trim(); const m = $('#medd', d).value.trim(); if (m !== S.medd) { S.medd = m; S.meddTid = m ? iso() : ''; } spara(); rita(); } d.remove(); }; d.showModal(); }
 
 /* ---------- Rita ---------- */
-const VY = { '': vOversikt, nytt: vNytt, arende: vArende, arenden: vArenden, rutiner: vRutiner, rutin: vRutin, redigera: vRedigera, schema: vSchema, org: vOrg, installningar: vInst };
+const VY = { '': vOversikt, nytt: vNytt, arende: vArende, arenden: vArenden, rutiner: vRutiner, rutin: vRutin, redigera: vRedigera, schema: vSchema, logg: vLogg, rapport: vRapport, utrop: vUtrop, vader: vVader, ovning: vOvning, org: vOrg, installningar: vInst };
 let forra = '', nere = false, vantar = false;
 function rita(tyst) {
   const [v, i] = vag(), f = document.activeElement, skriver = f && $('#sida').contains(f) && /INPUT|TEXTAREA|SELECT/.test(f.tagName);
@@ -1905,7 +2262,7 @@ function rita(tyst) {
   const fk = samma && f && $('#sida').contains(f) ? (f.id ? '#' + f.id : [...f.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('')) : '', rid = f?.closest?.('[data-id]')?.dataset.id;
   matt(); const delad = form === 'bred' && innerWidth >= 1500 && ['nytt', 'arende', 'rutin'].includes(v) && (v !== 'arende' || arende(i)); document.body.classList.toggle('dela', delad);
   try { $('#sida').innerHTML = delad ? `<div class="delad"><div class="dvanster">${vOversikt()}</div><div class="dhoger"><a class="dstang" href="#oversikt">Stäng</a>${VY[v](i)}</div></div>` : (VY[v] || vOversikt)(i); if (delad && v === 'arende') $(`.dvanster a.ar[href="#arende/${CSS.escape(i)}"]`)?.classList.add('aktiv'); } catch (f) { console.error(f); $('#sida').innerHTML = '<div class="inre"><h1>Sidan gick inte att visa</h1><p class="ing">Dina uppgifter är kvar. Gå till översikten, eller spara en fil under Inställningar.</p></div>'; return; } document.title = `${oppna().length ? `(${oppna().length}) ` : ''}${FLIKAR.find(x => x[0] === v)?.[1] || (v === 'arende' ? 'Ärende ' + (arende(i)?.nr ?? '') : 'Sambandscentral')}`;
-  kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') orgEfter(); if (!v) passa(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
+  ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') orgEfter(); if (!v) passa(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
   else { $('#sida').scrollTop = 0; if (v === 'nytt') $('#nplats').focus(); if (v === 'schema' && i) $('#' + CSS.escape(i))?.scrollIntoView(); }
   forra = nyckel;
 }
@@ -1974,7 +2331,7 @@ $('#sida').addEventListener('input', e => { if (vag()[0] === 'redigera') edSkriv
 $('#sida').addEventListener('keydown', e => { if (vag()[0] === 'redigera') edTangent(e); });
 $('#sida').addEventListener('pointerdown', edPek);
 addEventListener('storage', e => { if (e.key === NYCKEL || e.key === LIVE) { las(); const f = document.activeElement; rita(/INPUT|TEXTAREA|SELECT/.test(f?.tagName)); } });
-addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]')) return; if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (/^[1-9]$/.test(e.key)) $(`[data-svar="${e.key - 1}"]`)?.click(); else if (e.key === 'n') { e.preventDefault(); ga('nytt'); } else if (e.key === 'Escape') ga(''); });
+addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]')) return; if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (/^[1-9]$/.test(e.key)) $(`[data-svar="${e.key - 1}"]`)?.click(); else if (e.key === 'n') { e.preventDefault(); ga('nytt'); } else if (e.key === 'l') { e.preventDefault(); ga('logg'); setTimeout(() => $('#lgtext')?.focus()); } else if (e.key === 'u') { e.preventDefault(); ga('utrop'); } else if (e.key === 'Escape') ga(''); });
 const vaken = () => { if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen')?.catch(() => { }); };
 document.addEventListener('visibilitychange', vaken); vaken();
 rita(); document.fonts?.ready.then(() => { rita(true); ritaFlode(); }); hamta();

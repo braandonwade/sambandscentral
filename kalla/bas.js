@@ -23,8 +23,8 @@ const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 
 function tomt() {
   return { v: 3, rv: 11, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
-    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' } },
-    scener: [], spel: [], hall: [], arenden: [], utkast: [], resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
+    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
+    scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 function exempel() {
   const s = tomt(), b = Math.round(Date.now() / (15 * MIN)) * 15 * MIN, t = m => lok(b + m * MIN), n = m => new Date(Date.now() + m * MIN).toISOString();
@@ -66,8 +66,12 @@ function stada(x) {
   }
   const rv = x.rv || 1, s = { ...t, ...x, rv: 11 }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
   if (!Array.isArray(x.org)) s.org = grundOrg(Array.isArray(s.resurser) ? s.resurser.filter(r => r && typeof r.namn === 'string') : []);
-  for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
+  for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'logg', 'utrop', 'scenarier', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
   s.spel.forEach(g => { if (!(g.klass in KLASS)) g.klass = ''; });
+  s.inst.snabbplatser = Array.isArray(s.inst.snabbplatser) ? s.inst.snabbplatser.map(String).filter(Boolean) : [];
+  s.logg.forEach(l => { l.text = String(l.text ?? ''); l.tid = String(l.tid || iso()); }); s.utrop.forEach(u => { for (const k of ['titel', 'sv', 'en']) u[k] = String(u[k] ?? ''); });
+  s.scenarier.forEach(c => { c.namn = String(c.namn || 'Scenario'); c.injekt = (Array.isArray(c.injekt) ? c.injekt : []).filter(j => j && typeof j === 'object').map(j => ({ ...j, id: arId(j.id) ? j.id : 'i' + id(), min: hel(j.min), text: String(j.text ?? '') })); });
+  s.ovning = s.ovning && typeof s.ovning === 'object' && Array.isArray(s.ovning.injekt) ? s.ovning : null;
   if (Array.isArray(x.org) && x.org.length && x.org.every(n => !n || !('alias' in n))) { const g = grundOrg(); x.org.forEach(n => { const m = n && g.find(q => q.roll === n.roll); if (m) { n.alias = m.alias; n.extern = m.extern; } }); } // äldre organisation: lägg till andra namn som rutinerna använder
   s.op = s.op && typeof s.op === 'object' ? { ini: String(s.op.ini || '').slice(0, 6), sedan: String(s.op.sedan || '') } : { ini: '', sedan: '' }; s.pass = Array.isArray(s.pass) ? s.pass.filter(p => p && p.ini).map(p => ({ ini: String(p.ini).slice(0, 6), fran: String(p.fran || ''), till: String(p.till || '') })) : [];
   s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; n.fx = isFinite(n.fx) && n.fx !== null ? Math.max(0, +n.fx) : null; n.fy = isFinite(n.fy) && n.fy !== null ? Math.max(0, +n.fy) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; n.pass = (Array.isArray(n.pass) ? n.pass : []).filter(p => p && typeof p === 'object').map(p => ({ id: arId(p.id) ? p.id : id(), namn: String(p.namn ?? ''), tel: String(p.tel ?? ''), a: String(p.a ?? ''), e: String(p.e ?? '') })); });
@@ -122,7 +126,7 @@ addEventListener('pagehide', sparaNu); addEventListener('beforeunload', sparaNu)
 /* ---------- Öppna data ---------- */
 const KALLA = {
   smhi: { namn: 'SMHI', var: 10, hamta: async () => {
-    const r = await hjson(`https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${(+S.inst.lon).toFixed(4)}/lat/${(+S.inst.lat).toFixed(4)}/data.json?timeseries=30`);
+    const r = await hjson(`https://opendata-download-metfcst.smhi.se/api/category/snow1g/version/1/geotype/point/lon/${(+S.inst.lon).toFixed(4)}/lat/${(+S.inst.lat).toFixed(4)}/data.json?timeseries=60`);
     return r.timeSeries.map(x => ({ t: ms(x.time), temp: x.data.air_temperature, v: x.data.wind_speed, by: x.data.wind_speed_of_gust, rikt: x.data.wind_from_direction, mm: x.data.precipitation_amount_mean, sym: x.data.symbol_code }));
   } },
   varn: { namn: 'Varningar', var: 5, hamta: async () => {
