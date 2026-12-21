@@ -14,7 +14,7 @@
 if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 20.43'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 21.17'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -187,134 +187,34 @@ dialog{margin:auto;border:0;padding:1.6rem;width:min(42rem,94vw);color:var(--ink
 .omeny{position:relative}.omenyl{position:absolute;right:0;top:calc(100% + .3rem);z-index:20;background:#fff;border:2px solid var(--navy);display:flex;flex-direction:column;min-width:17rem;box-shadow:0 .5rem 1.2rem rgba(0,38,90,.18)}
 .omenyl button{background:none;border:0;text-align:left;padding:.6rem .9rem;font-weight:500}.omenyl button:hover{background:var(--ice)}
 .olarmen{display:flex;flex-direction:column;gap:.5rem;margin:0 0 1.2rem;max-width:80rem}
-.olarm{background:var(--gul);padding:.6rem .9rem}.olarm ul{margin:.2rem 0 0 1.1rem}.olarm a,.oinfo a{font-weight:600}
 .oinfo{background:var(--ice);padding:.5rem .9rem;font-size:.98rem}
-.ow{position:relative}
-.oboxi{position:relative}
-.oknapp{position:absolute;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--navy);background:#fff;font-weight:700;line-height:1;opacity:0;z-index:3;padding:0}
-.oboxi:hover>.oknapp,.oknapp:focus-visible{opacity:1}.oknapp:hover{background:var(--gul)}
-.oover{left:50%;top:-.75rem;transform:translateX(-50%)}.ostodk{right:-.75rem;top:50%;transform:translateY(-50%);border-style:dashed}.oplus{right:.6rem;bottom:-.75rem}
-.ow.medstab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start}
-.obox{display:flex;flex-direction:column;align-items:center;align-self:stretch}
-.ostreck{flex:1;border-left:2px solid var(--ice2);min-height:0}
-.trad ul.ostab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0 0 0 1.6rem;gap:0}
-.trad ul.ostab::before{display:none}
-.trad ul.ostab>li{padding:0 0 .5rem;align-items:flex-start}
-.trad ul.ostab>li::before{right:auto;left:-1.6rem;top:1.5rem;width:1.6rem;height:0;border:0;border-top:2px dashed var(--b3);border-radius:0;display:block}
-.trad ul.ostab>li::after{left:-1.6rem;right:auto;top:0;bottom:0;width:0;height:auto;border:0;border-left:2px dashed var(--b3);border-radius:0;display:block}
-.trad ul.ostab>li:first-child::after{top:1.5rem}.trad ul.ostab>li:last-child::after{bottom:auto;height:1.5rem}.trad ul.ostab>li:only-child::after{display:none}
 .ochkar{display:flex;flex-direction:column;gap:.2rem;align-self:end;margin-bottom:.9rem}.ochkar .ochk{margin:0}
-.ofall{position:absolute;left:50%;bottom:-.7rem;transform:translateX(-50%);min-width:1.6rem;height:1.3rem;padding:0 .35rem;border:1.5px solid var(--navy);border-radius:.65rem;background:#fff;font-size:.8rem;font-weight:700;line-height:1;z-index:2;display:flex;align-items:center;justify-content:center}
-.ofall:hover{background:var(--ice)}
-.lodrat .ofall,.ostab .ofall{left:auto;right:2.6rem;transform:none}
-.oruta.ext{border-style:dashed;background:#f6fbfd}.oruta.ext.vald{background:var(--navy)}
-.oruta.dim{opacity:.35}.oruta.traff{background:var(--gul);color:var(--ink)}
-.oruta .olucka{margin-top:.2rem;font-size:.85rem;font-weight:600;background:var(--gul);color:var(--ink);padding:0 .3rem;align-self:flex-start}
 .onamn{font-size:1.05rem!important;font-weight:700!important;padding:.15rem .3rem!important;margin-bottom:.15rem}
-.trad.passad{overflow:auto}.trad.passad .tradin{transform-origin:0 0}
 .orgsida.skarm .orgvanster{padding:1rem 1.5rem}
-.onu{background:#fff;padding:.5rem .7rem;margin-bottom:.9rem}.onu a{font-weight:600}
 .orut{margin:-.4rem 0 .8rem}
 .ochk{display:flex;align-items:center;gap:.5rem;align-self:end;margin-bottom:1.2rem}
-.olucktxt{background:var(--gul);padding:.3rem .6rem;font-weight:600;margin:.3rem 0}
-.otid{margin:.5rem 0 .3rem}.otdag{display:grid;grid-template-columns:6.5rem 1fr;align-items:center;gap:.4rem;margin-bottom:.25rem;font-size:.85rem}
-.otbar{position:relative;height:1.35rem;background:#fff;border:1px solid var(--ice2)}
-.otbar i{position:absolute;top:0;bottom:0}.otm{border-left:1px dashed var(--ice2)}
-.otp{background:var(--b3);color:#fff;overflow:hidden;border-right:1px solid #fff}.otp.nu2{background:var(--navy)}.otp b{font-size:.72rem;font-weight:600;padding-left:.2rem;white-space:nowrap;line-height:1.35rem}
-.otl{background:repeating-linear-gradient(45deg,var(--gulk) 0 4px,var(--gul) 4px 8px)}
-.otskala{display:flex;justify-content:space-between;margin-left:6.9rem;font-size:.75rem;opacity:.7}
-.pknapp{grid-column:1/-1;display:flex;align-items:center;gap:.4rem;margin-top:.3rem}.pknapp .nuetk{margin-left:auto}
-@media print{@page{size:A4 landscape;margin:10mm}body{height:auto;overflow:visible;display:block}#rad,.orgpanel,.otopp>:not(h1),.ohj,.oinfo,.oknapp,.ofall,.toast{display:none!important}#sida{overflow:visible}.orgsida,.orgsida.medpanel{display:block}.orgvanster{overflow:visible;padding:0}.trad{overflow:visible}.tradin{transform:none!important}.trad.passad{height:auto!important}.oruta{break-inside:avoid}.oruta.vald{background:#fff;color:var(--ink)}}
-.trad{overflow:auto;padding-bottom:1rem}
-.trad ul{display:flex;justify-content:center;position:relative;padding-top:1.4rem}
-.tradin>ul{padding-top:0;gap:2.5rem;justify-content:flex-start;width:max-content}
-.trad li{list-style:none;position:relative;display:flex;flex-direction:column;align-items:center;padding:1.4rem .35rem 0}
-.tradin>ul>li{padding-top:0}
-.trad li::before,.trad li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:1.4rem;border-top:2px solid var(--ice2)}
-.trad li::after{right:auto;left:50%;border-left:2px solid var(--ice2)}
-.trad li:first-child::before,.trad li:last-child::after{border:0}
-.trad li:last-child::before{border-right:2px solid var(--ice2)}
-.trad li:only-child::before{display:none}.trad li:only-child::after{border-top:0}
-.tradin>ul>li::before,.tradin>ul>li::after,.ofri>ul>li::before,.ofri>ul>li::after{display:none}
-.trad ul ul::before{content:'';position:absolute;top:0;left:50%;height:1.4rem;border-left:2px solid var(--ice2)}
-.oruta{display:flex;flex-direction:column;gap:.05rem;width:14.5rem;padding:.45rem .7rem .5rem;background:#fff;border:2px solid var(--navy);border-radius:.2rem;text-decoration:none;line-height:1.25}
-.oruta:hover{background:var(--ice)}.oruta.vald{background:var(--navy);color:#fff}
-.oruta strong{font-size:1.05rem;letter-spacing:-.01em}
-.oruta b{font-weight:600}.oruta span{font-size:.95rem}.oruta em{font-style:normal;font-size:.95rem;opacity:.75}
-.oruta em.ledig{opacity:1;background:var(--gul);color:var(--ink);padding:0 .3rem;align-self:flex-start}
-.oruta .kan{opacity:.8}
-.oruta .nw{white-space:nowrap;font-size:inherit}.oruta i{font-style:normal}.oruta i.v1{color:#8a5a00}.oruta i.v2{color:var(--rod);font-weight:600}
-.oruta.vald i.v1,.oruta.vald i.v2{color:var(--gul)}
+@media print{@page{size:A4 landscape;margin:10mm}body{height:auto;overflow:visible;display:block}#rad,.orgpanel,.otopp>:not(h1),.ohj,.oinfo,.oknapp,.ofall,.toast{display:none!important}#sida{overflow:visible}.orgsida,.orgsida.medpanel{display:block}.orgvanster{overflow:visible;padding:0}}
 .orgpanel{background:var(--ice);padding:1.6rem 1.5rem 3rem;overflow:auto}
 .orgpanel header{display:flex;align-items:baseline;gap:1rem;margin-bottom:1rem}.orgpanel header .btn{margin-left:auto}
 .orgpanel h2{font-size:1.4rem;letter-spacing:-.015em}.orgpanel h3{font-size:1.15rem;margin:1.2rem 0 .2rem}
 .orgpanel label{margin-bottom:.7rem}.orgpanel textarea{resize:vertical;line-height:1.3}
 .orgpanel .par{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .orgpanel.tomp p{margin-bottom:.7rem;max-width:40ch}
-.pass{display:flex;flex-direction:column;gap:.6rem;margin:.5rem 0}
-.prad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.2rem .6rem;background:#fff;padding:.6rem .7rem;border-left:.3rem solid transparent}
-.prad.pnu{border-left-color:var(--navy)}
-.prad label{margin:0;font-size:.9rem;min-width:0}.prad input{font-size:.98rem;padding:.3rem .45rem;min-width:0;width:100%}
-.nuetk{font-weight:700;font-size:.9rem}
 .orgknapp{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.5rem}
 .tips{font-size:.95rem;opacity:.8}
-.trad li.harlod{align-items:flex-start}
-.trad li.harlod::before{right:calc(50% + .7rem);width:calc(50% - .7rem)}.trad li.harlod::after{left:calc(50% - .7rem);width:calc(50% + .7rem)}
-.trad ul.lodrat{flex-direction:column;align-items:flex-start;padding:.6rem 0 0;margin-left:1.4rem}
-.trad ul.lodrat::before{left:-.7rem;top:0;height:.6rem;border-left:2px solid var(--ice2)}
-.trad ul.lodrat>li{padding:.4rem 0 0;align-items:flex-start}
-.trad ul.lodrat>li::before{right:auto;left:-.7rem;top:1.5rem;width:.7rem;height:0;border:0;border-top:2px solid var(--ice2);border-radius:0}
-.trad ul.lodrat>li::after{left:-.7rem;top:0;bottom:0;width:0;height:auto;border:0;border-left:2px solid var(--ice2);border-radius:0}
-.trad ul.lodrat>li:last-child::after{bottom:auto;height:1.5rem}
 .halv .orgsida.medpanel{grid-template-columns:minmax(0,1fr) 24rem}
 .smal .orgsida,.smal .orgsida.medpanel{grid-template-columns:1fr}.smal .orgvanster{padding:1rem}
 
-.oruta{cursor:grab;user-select:none;-webkit-user-drag:none}.drarorg,.drarorg *{cursor:grabbing!important;user-select:none}
-.oruta.drar{opacity:.35}
-.ospoke{position:fixed;z-index:60;pointer-events:none;box-shadow:0 .6rem 1.4rem rgba(0,38,90,.25);background:#fff;color:var(--ink)}
-.oruta.mal-under{background:var(--gul);color:var(--ink);outline:3px dashed var(--navy);outline-offset:3px}
-.oruta.mal-fore,.oruta.mal-efter,.oruta.mal-ovan,.oruta.mal-nedan{background:var(--ice)}
-.oruta.mal-fore{box-shadow:-.7rem 0 0 var(--org)}.oruta.mal-efter{box-shadow:.7rem 0 0 var(--org)}
-.oruta.mal-ovan{box-shadow:0 -.6rem 0 var(--org)}.oruta.mal-nedan{box-shadow:0 .6rem 0 var(--org)}
-.ospoke{transform:scale(.85);transform-origin:0 0;opacity:.92}
-.trad.mal-rot{outline:2px dashed var(--ice2);outline-offset:.4rem}
 
-/* En kolumn med roller utan underroller, bredvid roller som har egna underroller */
-.trad li.klump{align-items:flex-start}
-.trad li.klump::before{right:auto;left:0;width:1.05rem}.trad li.klump::after{left:1.05rem;width:calc(100% - 1.05rem)}
-.trad li.klump:first-child::before{border:0}.trad li.klump:last-child::after{border-top:0;width:0}
-.trad li.klump:last-child::before{border-right:2px solid var(--ice2)}
-.trad li.klump>ul.lodrat{margin-left:1.4rem;padding-top:0}
-.trad li.klump>ul.lodrat::before{display:none}
-.drarorg .oknapp{display:none}
 
-.tradin{position:relative;min-width:100%;padding-top:20px}
-.tradin>ul{width:max-content}
-.ofri{position:absolute;z-index:1}.ofri>ul{padding-top:0;display:block}.ofri>ul>li{padding:0}
-.ofri>ul>li>.ow a.oruta{cursor:move;border-style:double;border-width:4px;padding:.35rem .6rem .4rem}
 .olinjer{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:4}
 .olin{fill:none;stroke:var(--b3);stroke-width:2;stroke-dasharray:7 5}.otmp{stroke:var(--org)}
-.oram{fill:none;stroke:var(--b3);stroke-width:1.5;stroke-dasharray:7 5}.oramt{font-size:12px;fill:var(--b3);font-weight:600}
+.oram{fill:none;stroke:var(--b3);stroke-width:1.5;stroke-dasharray:7 5}.oramt{font-size:.9rem;fill:var(--b3);font-weight:600}
 .ohand{fill:#fff;stroke:var(--navy);stroke-width:2;pointer-events:all;cursor:grab}.ohand:hover{fill:var(--gul)}
 .onyl{pointer-events:all;cursor:crosshair;opacity:0;transition:opacity .15s}.onyl circle{fill:#fff;stroke:var(--navy);stroke-width:2}.onyl path{stroke:var(--navy);stroke-width:2}
-.tradin:hover .onyl{opacity:1}.onyl:hover circle{fill:var(--gul)}
 .ostodl{background:#fff;padding:.5rem .8rem;margin:.2rem 0 1rem}.ostodl h3{margin-top:0}.ostodl ul{margin:.3rem 0 .6rem 1.1rem}.ostodl li{margin-bottom:.25rem}
 @media print{.ohand,.onyl{display:none}}
-.trad li:only-child::after{border:0;border-left:2px solid var(--ice2);border-radius:0}
 
-/* Roller på linjen och linjer som går att släppa på */
-.olr{display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr);width:100%}
-.olstam{background:var(--ice2);position:relative}.olstam::before{content:'';position:absolute;left:-10px;right:-10px;top:0;bottom:0}
-.oll,.olh{display:flex;flex-direction:column;gap:.5rem;padding:.6rem 0}.oll{align-items:flex-end}.olh{align-items:flex-start}
-.trad ul.olu{display:block;padding:0;position:relative}.trad ul.olu::before{display:none}
-.trad ul.olu>li{padding:0}.trad ul.olu>li::before,.trad ul.olu>li::after{display:none}
-.oll .olu{margin-right:1.4rem}.olh .olu{margin-left:1.4rem}
-.oll .olu::after,.olh .olu::after{content:'';position:absolute;top:1.5rem;width:1.4rem;border-top:2px dashed var(--b3)}
-.oll .olu::after{right:-1.4rem}.olh .olu::after{left:-1.4rem}
-.ostam{position:absolute;top:100%;left:50%;width:24px;margin-left:-12px;height:1.5rem;z-index:1}
-.drarorg .ostam,.drarorg .olstam::before{background:rgba(255,236,147,.45)}
-.ostam.mal-stam,.olstam.mal-stam::before{background:var(--gul)!important;outline:2px dashed var(--navy)}
-.ofri.flytt{opacity:.85}
 
 .runrad{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.2rem 0 1.2rem}
 .runimp{background:var(--ice);padding:1rem 1.2rem}.runimp .rutn{margin:.6rem 0}
@@ -466,12 +366,6 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 .olista tr.vald td{background:var(--ice)}.olista .ledig{font-style:normal;background:var(--gul);padding:0 .3rem}.olista .otomt{opacity:.6}
 .olista td:last-child{white-space:nowrap;font-weight:600}
 
-/* Zoom i organisationsträdet */
-.tradram{position:relative}
-.ozoom{position:absolute;top:.4rem;right:.4rem;z-index:6;display:flex;box-shadow:0 .2rem .6rem rgba(0,38,90,.15)}
-.ozoom .btn{padding:.25rem .7rem;font-size:1.05rem;border-radius:0}.ozoom .btn+.btn{margin-left:-.12rem}.ozoom .ozv{min-width:4.6rem;font-size:.95rem}.ozoom .ozv[aria-pressed=true]{background:var(--ice)}
-@media print{.ozoom{display:none}}
-.trad.passad{cursor:grab}.trad.panorera{cursor:grabbing;user-select:none}
 
 /* Flikar inom en sida: Ärenden, Loggbok, Rapport och Rutiner, Utrop */
 .underflik{display:flex;gap:0;border-bottom:2px solid var(--navy);margin:0 0 1.2rem;flex-wrap:wrap}
@@ -582,6 +476,125 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .hp2.blink:hover{animation-play-state:paused}
 .hsnart{background:var(--gulk);color:var(--ink);font-weight:700;padding:.05rem .5rem;border-radius:.2rem;animation:hblink 1s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){.hp2.blink,.hsnart{animation:none;outline:.2rem solid #fff}}
+
+/* ---------- Organisationsträdet: lagkort ---------- */
+.tradram{position:relative}.trad{overflow:auto;position:relative;cursor:grab}.trad.panorera{cursor:grabbing;user-select:none}
+.tradin{--lin:#8fbdd8;--kort:#e6f3fa;--lag:15.5rem;position:relative;display:flex;align-items:flex-start;padding:1.2rem 0 0 1.2rem;width:max-content;transform-origin:0 0}
+.tradin.bred{gap:3rem}.tradin.stapel{flex-direction:column;gap:4.5rem}
+.trad ul{list-style:none;display:flex;justify-content:center;position:relative;flex:none}
+.tradin>ul{gap:2.5rem;width:max-content}
+.trad li{list-style:none;position:relative;display:flex;flex-direction:column;align-items:center;flex:none}
+/* Linjer mellan nivåerna */
+.trad li>ul{padding-top:1.4rem}
+.trad li>ul::before{content:'';position:absolute;top:0;left:50%;height:1.4rem;border-left:2px solid var(--lin);margin-left:-1px}
+.trad li>ul>li{padding:1.4rem .4rem 0}
+.trad li>ul>li::before,.trad li>ul>li::after{content:'';position:absolute;top:0;height:1.4rem}
+.trad li>ul>li::before{left:0;right:50%;border-top:2px solid var(--lin)}
+.trad li>ul>li::after{left:50%;right:0;border-top:2px solid var(--lin);border-left:2px solid var(--lin);margin-left:-1px}
+.trad li>ul>li:first-child::before{border-top:0}.trad li>ul>li:last-child::after{border-top:0}
+/* Rutan */
+.oruta{display:flex;flex-direction:column;justify-content:center;gap:.05rem;position:relative;width:var(--lag,15.5rem);min-height:2.7rem;padding:.55rem .85rem;background:var(--kort,#e6f3fa);color:var(--ink);border-radius:.55rem;text-decoration:none;line-height:1.25;cursor:grab;user-select:none;-webkit-user-drag:none}
+.oruta:hover{background:#cfe8f5}
+.oruta strong{font-size:1.08rem;letter-spacing:-.01em;overflow-wrap:break-word}
+.oruta b{font-weight:600}.oruta span{font-size:.98rem}.oruta .nw{white-space:nowrap;font-size:inherit}.oruta .sr{position:absolute}
+.oruta em{font-style:normal;font-size:.95rem}.oruta em.ledig{background:var(--gul);color:var(--ink);padding:0 .3rem;align-self:flex-start}
+.oruta.tomro{padding-right:2.4rem}.otom{position:absolute;right:.85rem;top:50%;width:1rem;height:1rem;margin-top:-.5rem;border-radius:50%;border:2px dashed #5b8fb0}
+.oruta.ledare{background:var(--b3);color:#fff}.oruta.ledare strong{padding-right:2.1rem}.oruta.ledare:hover{background:var(--b2)}
+.oruta.ledare.topp{background:var(--navy)}
+.oruta.ext{background:#eceff4}.oruta.ext:hover{background:#dde3ec}.oruta.ext.ledare{background:#53667f}
+.oruta.vald,.oruta.vald:hover{background:var(--navy);color:#fff;box-shadow:inset 0 0 0 3px var(--gulk)}.oruta.vald .otom{border-color:#fff}
+.oruta.dim{opacity:.35}.oruta.traff{background:var(--gul);color:var(--ink)}
+/* Raderna i ett kort */
+.trad ul.lodrat{flex-direction:column;justify-content:flex-start;width:var(--lag);padding:0;background:var(--kort);border-radius:.55rem}
+.trad ul.lodrat:has(>li>.ow .ext){background:#eceff4}
+.trad ul.lodrat>li{padding:0;align-items:stretch}.trad ul.lodrat>li+li{border-top:1px solid #bcd9e9}
+.trad ul.lodrat>li::before,.trad ul.lodrat>li::after{display:none}
+.trad ul.lodrat .oruta{border-radius:0}.trad ul.lodrat>li:first-child .oruta{border-radius:.55rem .55rem 0 0}.trad ul.lodrat>li:last-child .oruta{border-radius:0 0 .55rem .55rem}.trad ul.lodrat>li:only-child .oruta{border-radius:.55rem}
+.trad ul.lodrat .oruta strong{font-size:1.02rem;font-weight:600}
+.trad li:not(.lagk):not(.klump)>ul.lodrat{margin-top:1.4rem}.trad li:not(.lagk)>ul.lodrat::before{top:-1.4rem}
+.trad li.lagk>ul.lodrat::before,.trad li.klump>ul.lodrat::before{display:none}
+.trad li.lagk>.ow .oruta{border-radius:.55rem .55rem 0 0}
+.trad li.lagk>ul.lodrat,.trad li.lagk>ul.lodrat>li:first-child .oruta{border-top-left-radius:0;border-top-right-radius:0}
+/* Stödfunktioner vid sidan om */
+.ow,.oboxi{position:relative}.ow{flex:none}
+.ow.medstab{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start}
+.obox{display:flex;flex-direction:column;align-items:center;align-self:stretch}
+.ostreck{flex:1;border-left:2px solid var(--lin);min-height:0}
+.trad ul.ostab{flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:0 0 0 1.6rem;gap:.5rem}
+.trad ul.ostab::before{display:none}.trad ul.ostab>li{padding:0;align-items:flex-start}
+.trad ul.ostab>li::before{content:'';position:absolute;display:block;left:-1.6rem;right:auto;top:1.35rem;width:1.6rem;height:0;border:0;border-top:2px dashed var(--b3)}
+.trad ul.ostab>li::after{content:'';position:absolute;display:block;left:-1.6rem;right:auto;top:-.5rem;bottom:0;width:0;height:auto;margin:0;border:0;border-left:2px dashed var(--b3)}
+.trad ul.ostab>li:first-child::after{top:1.35rem}.trad ul.ostab>li:last-child::after{bottom:auto;height:1.85rem}.trad ul.ostab>li:only-child::after{display:none}
+/* Roller på linjen, och linjer som går att släppa på */
+.olr{display:grid;grid-template-columns:minmax(0,1fr) 2px minmax(0,1fr);width:100%}
+.olstam{background:var(--lin);position:relative}.olstam::before{content:'';position:absolute;left:-10px;right:-10px;top:0;bottom:0}
+.oll,.olh{display:flex;flex-direction:column;gap:.5rem;padding:.6rem 0}.oll{align-items:flex-end}.olh{align-items:flex-start}
+.trad ul.olu{display:block;padding:0;position:relative}.trad ul.olu::before{display:none}
+.trad ul.olu>li{padding:0}.trad ul.olu>li::before,.trad ul.olu>li::after{display:none}
+.oll .olu{margin-right:1.4rem}.olh .olu{margin-left:1.4rem}
+.oll .olu::after,.olh .olu::after{content:'';position:absolute;top:1.35rem;width:1.4rem;border-top:2px dashed var(--b3)}
+.oll .olu::after{right:-1.4rem}.olh .olu::after{left:-1.4rem}
+.ostam{position:absolute;top:100%;left:50%;width:24px;margin-left:-12px;height:1.4rem;z-index:1}
+li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4rem;pointer-events:none}.drarroll li.lagk>.ow .ostam{pointer-events:auto}
+/* Knappar på rutan */
+.oknapp{position:absolute;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--navy);background:#fff;color:var(--navy);font-weight:700;line-height:1;opacity:0;z-index:3;padding:0}
+.oboxi:hover{z-index:4}.oboxi:hover>.oknapp,.oknapp:focus-visible{opacity:1}.oknapp:hover{background:var(--gul)}
+.oover{left:50%;top:-.75rem;transform:translateX(-50%)}.ostodk{right:-.75rem;top:50%;transform:translateY(-50%);border-style:dashed}.oplus{left:50%;bottom:-.75rem;transform:translateX(-50%)}
+.ofall{position:absolute;right:.6rem;top:.65rem;min-width:1.7rem;height:1.4rem;padding:0 .35rem;border:0;border-radius:.7rem;background:rgba(255,255,255,.92);color:var(--navy);font-size:.9rem;font-weight:700;line-height:1;z-index:2;display:flex;align-items:center;justify-content:center}
+.ofall:hover{background:var(--gul)}
+/* Flytta med musen */
+.drarorg,.drarorg *{cursor:grabbing!important;user-select:none}.drarorg .oknapp{display:none}
+.oruta.drar{opacity:.35}
+.ospoke{position:fixed;z-index:60;pointer-events:none;box-shadow:0 .6rem 1.4rem rgba(0,38,90,.25);background:#fff;color:var(--ink);transform:scale(.85);transform-origin:0 0;opacity:.94}
+.ospoke[data-h]:not([data-h=""])::after{content:attr(data-h);margin:.4rem -.85rem -.55rem;padding:.3rem .85rem;background:var(--gul);font-weight:600;border-radius:0 0 .55rem .55rem}
+.oruta.mal-under{background:var(--gul);color:var(--ink);outline:3px dashed var(--navy);outline-offset:-3px}
+.oruta.mal-fore,.oruta.mal-efter,.oruta.mal-ovan,.oruta.mal-nedan{z-index:2}
+.oruta.mal-fore{box-shadow:-.5rem 0 0 var(--org)}.oruta.mal-efter{box-shadow:.5rem 0 0 var(--org)}
+.oruta.mal-ovan{box-shadow:0 -.45rem 0 var(--org)}.oruta.mal-nedan{box-shadow:0 .45rem 0 var(--org)}
+.ozon{position:absolute;left:calc(100% - 1px);top:0;bottom:0;width:4.6rem;z-index:8;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--navy);border:2px dashed var(--b3);border-radius:.55rem;font-weight:700}
+.ozon.van{left:auto;right:calc(100% - 1px)}.ozon.inne{left:auto;right:0}.ozon.pa{background:var(--gul);border-color:var(--navy)}
+.otoppzon{display:none;position:absolute;left:0;right:0;bottom:calc(100% + .15rem);height:2.7rem;z-index:15;align-items:center;justify-content:center;background:#fff;border:2px dashed var(--b3);border-radius:.55rem;font-weight:600}
+.drarroll .otoppzon{display:flex}.otoppzon.pa{background:var(--gul);border-color:var(--navy)}
+.trad.mal-fri{box-shadow:inset 0 0 0 2px var(--ice2)}
+.drarroll .ostam,.drarroll .olstam::before{background:rgba(255,216,74,.45)}
+.ostam.mal-stam,.olstam.mal-stam::before{background:var(--gulk)!important;outline:2px dashed var(--navy)}
+/* Fritt placerade roller */
+.ofri{position:absolute;z-index:1}.ofri>ul>li>.ow a.oruta{cursor:move}.ofri.flytt{opacity:.85;z-index:9}.ofri.flytt,.ofri.flytt *{pointer-events:none}
+.ostt{display:none;font-size:.95rem;margin-top:.3rem}
+/* Smal skärm: stödfunktionen hänger under rollen, till höger om linjen, så att trädet blir smalare */
+.tradin.stapel{--lag:14.8rem}
+.stapel .ow.medstab{display:flex;flex-direction:column;align-items:center}.stapel .ospace,.stapel .ostreck{display:none}
+.stapel .ow.medstab>.obox{z-index:1;position:relative;align-self:center}
+.stapel .ow.medstab::after{content:'';position:absolute;left:50%;top:1rem;bottom:0;margin-left:-1px;border-left:2px solid var(--lin)}.stapel .ow.medstab:only-child::after{bottom:1.3rem}
+.trad .stapel ul.ostab{padding:.6rem 0 0;margin-left:calc(var(--lag) + 2.8rem)}.stapel li>.olr>.olh{padding-top:.5rem}
+.trad .stapel ul.ostab>li::before{left:-1.4rem;width:1.4rem}.trad .stapel ul.ostab>li::after{display:none}
+/* Allt under vartannat, för små fönster */
+.tradin.kolumn{display:block;padding:.6rem .2rem 0 0}.tradin.kolumn>ul,.tradin.kolumn>.ofri{margin-bottom:1.4rem}
+.kolumn ul,.kolumn>ul{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:.5rem}
+.trad .kolumn li,.trad .kolumn li>ul>li{padding:0;align-items:flex-start}
+.trad .kolumn li>ul:not(.lodrat),.trad .kolumn li>.ow>ul.ostab,.trad .kolumn li>.olr{padding:.5rem 0 0 .8rem;margin-left:.5rem;border-left:2px solid var(--lin)}
+.trad .kolumn li>.ow>ul.ostab{border-left:2px dashed var(--b3)}
+.trad .kolumn li>ul::before,.trad .kolumn li>ul>li::before,.trad .kolumn li>ul>li::after,.trad .kolumn ul.ostab>li::before,.trad .kolumn ul.ostab>li::after,.kolumn .olu::after{display:none!important}
+.trad .kolumn li:not(.lagk):not(.klump)>ul.lodrat{margin:.5rem 0 0 1.4rem}.trad .kolumn ul.lodrat{gap:0}
+.trad .kolumn ul.lodrat>li{align-items:stretch}
+.kolumn .ow.medstab{display:block}.kolumn .ospace,.kolumn .ostreck,.kolumn .olstam{display:none}.kolumn .obox{align-items:flex-start}
+.kolumn .olr{display:flex;flex-direction:column-reverse;gap:.5rem}.kolumn .oll,.kolumn .olh{padding:0;align-items:flex-start}.kolumn .olr>:empty{display:none}.kolumn .olu{margin:0!important}
+.kolumn .ostam{left:.5rem;margin-left:0;height:.6rem;width:8rem}
+.kolumn .ofri{position:static}.kolumn .ostt{display:block}
+.smal .trad{overflow:visible}
+/* Verktygsrad och panel */
+.ozoom{display:flex}.ozoom .btn{border-radius:0}.ozoom .btn+.btn{margin-left:-.12rem}.ozoom .btn:first-child{border-radius:.2rem 0 0 .2rem}.ozoom .btn:last-child{border-radius:0 .2rem .2rem 0}.otopp .ozoom .ozv{min-width:4.6rem;padding-inline:.4rem}.otopp .ozoom .ozv[aria-pressed=true]{background:var(--ice);color:var(--navy)}
+.halv .otopp h1{font-size:1.7rem}.halv .otopp .osok input{width:9.4rem}.halv .otopp .btn{padding-inline:.6rem}.halv .otopp .ozoom .ozv{min-width:3.9rem}
+.smal .otopp h1,.smal .osok{flex:1 0 100%}.smal .osok input{width:100%}
+.smal .orgpanel{position:fixed;inset:0;z-index:40;padding:1rem 1rem 5rem}
+@media print{.ozoom,.otoppzon{display:none!important}.trad{overflow:visible;height:auto!important}.tradin{transform:none!important;zoom:var(--skriv,1);margin:0!important}.oruta,.oruta *,.trad ul.lodrat,.otom{print-color-adjust:exact;-webkit-print-color-adjust:exact}.oruta.vald{box-shadow:none}}
+.tradin:hover .onyl{opacity:1}.onyl:hover circle{fill:var(--gul)}
+/* Brett träd skrivs ut på liggande sida, annars stående */
+@page orgl{size:A4 landscape;margin:10mm}@page orgs{size:A4 portrait;margin:10mm}
+@media print{.orgsida{page:orgs}.orgsida:has(.tradin.bred){page:orgl}}
+.oinfo a{font-weight:600}
+.ovem{display:grid;grid-template-columns:3fr 2fr;gap:.7rem;background:#fff;padding:.7rem .8rem .1rem;margin:.2rem 0 .9rem}
+.orgpanel .par{align-items:start}.orgpanel .par select,.orgpanel .par input:not([type=checkbox]){height:2.6rem;width:100%}
 </style>
 </head>
 <body>
@@ -589,7 +602,7 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-21 20.43';
+const VERSION = '2026-12-21 21.17';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -837,9 +850,9 @@ function exempel() {
   const h = (namn, m, ansv) => s.hall.push({ id: id(), namn, tid: t(m), ansv, klar: '' });
   h('Kontrollera utryckningsvägar', -15, 'Väktare'); h('Flytta ordningsvakter till Mimerscenen', 15, 'Vaktchef'); h('Avstämning med Polisen', 45, 'Säkerhetschef');
   h('Stoppa insläpp vid full publik', 60, 'Publikvärdar'); h('Byt batterier i radio', 90, 'Operatör'); h('Skiftbyte ordningsvakter', 150, 'Vaktchef'); h('Serveringen stänger', 225, 'Arrangör');
-  s.org = grundOrg(); const p = (roll, namn, tel, a, e, kanal) => { const x = s.org.find(q => q.roll === roll); if (kanal) x.kanal = kanal; x.pass.push({ id: id(), namn, tel, a: a == null ? '' : t(a), e: e == null ? '' : t(e) }); };
-  p('Arrangör', 'Maria Holm', '070-100 10 01', null, null); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02', -360, 60, 'Ledning 1'); p('Säkerhetschef', 'Sara Berg', '070-100 10 03', 60, 600); p('Operatörer', 'Ali Nordin', '070-100 10 04', -240, 120, 'Samband 1');
-  p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05', null, null, 'Ordning 1'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06', null, null, 'Värdar 1'); p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07', null, null, 'Sjukvård 1'); p('Scen', 'Kim Strand', '070-100 10 08', null, null); s.org.find(q => q.roll === 'Polisens insatschef').kanal = 'Polis 1';
+  s.org = grundOrg(); const p = (roll, namn, tel, kanal) => { const x = s.org.find(q => q.roll === roll); if (kanal) x.kanal = kanal; x.namn = namn; x.tel = tel; };
+  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02', 'Ledning 1'); p('Operatörer', 'Ali Nordin', '070-100 10 04', 'Samband 1');
+  p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05', 'Ordning 1'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06', 'Värdar 1'); p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07', 'Sjukvård 1'); p('Scen', 'Kim Strand', '070-100 10 08'); s.org.find(q => q.roll === 'Polisens insatschef').kanal = 'Polis 1';
   const a = (rutin, typ, plats, besk, anm, prio, stat, o, u, folj, res, steg, logg) => s.arenden.push({ id: id(), nr: s.nr++, rutin, typ, plats, besk, anm, prio, stat, oppnad: n(o), upd: n(u), folj: folj == null ? '' : n(folj), res, logg: logg.map(([m, text]) => ({ tid: n(m), text })), guide: steg && { r: rutin, s: steg, vag: [], gjort: {} } });
   a('teknik', 'El eller teknik', 'Stora torget', 'Elverk 2 stannar', 'Telefon', 'Medel', 'Väntar', -48, -24, -9, {}, 'atgard', [[-48, 'Ärendet öppnat'], [-24, 'Site meddelad, tekniker väntar på reservdel']]);
   a('sjuk', 'Sjuk eller skadad', 'Mimerscenen, höger sida', 'Person har ramlat', 'Radio', 'Hög', 'Pågår', -6, -4, 3, {}, 'allvarlig', [[-6, 'Ärendet öppnat'], [-4, 'Röda korset meddelat']]);
@@ -855,6 +868,11 @@ const GAMMAL_BRAK = 1704008085;
 const GAMMAL_BRAND = 1812872793;
 const arId = v => typeof v === 'string' && /^\w+$/.test(v);
 /* Ser till att en inläst fil eller äldre data har rätt form */
+/* Tidigare hade varje roll arbetspass. Alla namn som fanns där följer med, så att inget försvinner. */
+function namnFranPass(n) {
+  const v = Array.isArray(n.pass) ? n.pass.filter(Boolean) : [], alla = k => [...new Set(v.map(x => String(x[k] || '').trim()).filter(Boolean))].join(', '); delete n.pass;
+  if (!n.namn && !n.tel) { n.namn = alla('namn'); n.tel = alla('tel'); }
+}
 function stada(x) {
   if (!x || typeof x !== 'object' || !Array.isArray(x.spel) || !Array.isArray(x.arenden)) return null;
   /* En rutin som inte är ändrad sparas bara med sitt id och hämtas från koden */
@@ -876,7 +894,7 @@ function stada(x) {
   s.hall.forEach(h => { h.pam = h.pam === '' || h.pam == null || !(+h.pam >= 0) ? '' : Math.round(+h.pam); });
   s.aska = s.aska && [0, 1, 2, 3, 4].includes(+s.aska.niva) ? { niva: +s.aska.niva, tid: String(s.aska.tid || '') } : { niva: 0, tid: '' }; s.inst.vind = +s.inst.vind > 0 ? +s.inst.vind : '';
   s.op = s.op && typeof s.op === 'object' ? { ini: String(s.op.ini || '').slice(0, 6), sedan: String(s.op.sedan || '') } : { ini: '', sedan: '' }; s.pass = Array.isArray(s.pass) ? s.pass.filter(p => p && p.ini).map(p => ({ ini: String(p.ini).slice(0, 6), fran: String(p.fran || ''), till: String(p.till || '') })) : [];
-  s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; n.fx = isFinite(n.fx) && n.fx !== null ? Math.max(0, +n.fx) : null; n.fy = isFinite(n.fy) && n.fy !== null ? Math.max(0, +n.fy) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; n.pass = (Array.isArray(n.pass) ? n.pass : []).filter(p => p && typeof p === 'object').map(p => ({ id: arId(p.id) ? p.id : id(), namn: String(p.namn ?? ''), tel: String(p.tel ?? ''), a: String(p.a ?? ''), e: String(p.e ?? '') })); });
+  s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res', 'namn', 'tel']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; delete n.fx; delete n.fy; for (const k of ['bx', 'by', 'sx', 'sy']) n[k] = isFinite(n[k]) && n[k] !== null ? Math.max(0, +n[k]) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; namnFranPass(n); });
   s.rutiner.forEach(r => { r.steg = (Array.isArray(r.steg) ? r.steg : []).filter(n => n && arId(n.id)); r.steg.forEach(n => { for (const k of ['g', 'r', 'a']) n[k] = Array.isArray(n[k]) ? n[k] : []; n.g = n.g.map(t => String(t ?? '')); n.r = n.r.filter(t => typeof t === 'string'); n.a = n.a.filter(Array.isArray); n.gi = n.g.map((_, i) => arId(n.gi?.[i]) ? n.gi[i] : String(i)); }); }); s.rutiner = s.rutiner.filter(r => r.steg.length); if (!s.rutiner.length) s.rutiner = t.rutiner;
   /* Nya rutiner ersätter de gamla om ingen har ändrat dem, annars läggs de bredvid */
   const ersatt = (rid, gammal, namn, ikon) => { const i = s.rutiner.findIndex(q => q.id === rid), m = t.rutiner.find(q => q.id === rid); if (i < 0 || avtryck(s.rutiner[i]) !== gammal) s.rutiner.push({ ...m, id: rid + '2', namn, ikon }); else s.rutiner[i] = { ...m, ikon: s.rutiner[i].ikon }; };
@@ -886,7 +904,7 @@ function stada(x) {
   if (rv < 6) ersatt('saknad', GAMMAL_SAKNAD, 'Någon saknas, nytt förslag', 'search');
   if (rv === 6) ersatt('saknad', SAKNAD_6, 'Någon saknas, nytt förslag', 'search');
   if (rv < 11 && (q => !q || avtryck(q) !== avtryck(t.rutiner.find(m => m.id === 'vader')))(s.rutiner.find(q => q.id === 'vader'))) ersatt('vader', GAMMAL_VADER, 'Åska, vind, skyfall eller värme, nytt förslag', 'cloud-lightning');
-  if (rv < 8 && Array.isArray(s.org) && s.org.length && [GAMLA_GRUND, GAMLA_GRUND.replace('|Kommunikatör', '')].includes(s.org.map(n => n?.roll).join('|')) && (s.exempel || !s.org.some(n => n?.pass?.some(p => p?.namn || p?.tel)))) s.org = grundOrg(s.resurser || []); // orörd grundorganisation: byt till festivalens organisation
+  if (rv < 8 && Array.isArray(s.org) && s.org.length && [GAMLA_GRUND, GAMLA_GRUND.replace('|Kommunikatör', '')].includes(s.org.map(n => n?.roll).join('|')) && (s.exempel || !s.org.some(n => n?.namn || n?.tel))) s.org = grundOrg(s.resurser || []); // orörd grundorganisation: byt till festivalens organisation
   if (rv < 9 && Array.isArray(s.org)) { const sak = s.org.find(n => n?.roll === 'Säkerhetschef'); if (sak) s.org.forEach(n => { if (n && n.under === sak.id && !('sida' in n) && ['Biträdande säkerhetschef', 'Stabschef trygghets- och ledningscentral', 'Tjänsteman i beredskap'].includes(n.roll)) n.sida = true; }); } // stödfunktioner som i säkerhetsorganisationen
   if (rv < 10 && Array.isArray(s.org)) s.org.forEach(n => { if (n && !n.fri && /^(stabschef )?trygghets- och ledningscentral$/i.test(String(n.roll).trim())) { n.fri = true; n.under = ''; n.sida = false; n.stod = []; } }); // trygghets- och ledningscentralen stöttar hela organisationen
   if (rv < 7 && !s.inst.platser['farliga platser i området']) s.inst.platser['farliga platser i området'] = 'Svartån';
@@ -1133,9 +1151,9 @@ function edPek(e) {
 }
 
 /* ---------- Organisation ---------- */
-/* Varje roll har en plats i trädet (under), ansvar, mandat, talgrupp och arbetspass.
-   Ett pass utan tider gäller hela festivalen. Alias är andra namn som rutinerna kan använda för rollen. */
-const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', res: '', extern: false, sida: false, linje: false, fri: false, fx: null, fy: null, stod: [], ihop: false, pass: [], ...x });
+/* Varje roll har en plats i trädet (under), ansvar, mandat, talgrupp och vem som har rollen.
+   Alias är andra namn som rutinerna kan använda för rollen. */
+const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', res: '', extern: false, sida: false, linje: false, fri: false, bx: null, by: null, sx: null, sy: null, stod: [], ihop: false, namn: '', tel: '', ...x });
 /* Grundorganisationen följer festivalorganisationen och säkerhetsorganisationen för Västerås Cityfestival */
 const GAMLA_GRUND = 'Festivalledning|Säkerhetschef|Operatör|Ordningsvakter|Väktare|Publikvärdar|Sjukvård|Fältande socialsekreterare|Scenansvarig|Teknik|Kommunikatör|Samverkan|Polisens insatschef|Räddningstjänsten|TiB';
 function grundOrg(resurser = []) {
@@ -1168,10 +1186,7 @@ function grundOrg(resurser = []) {
 }
 const orgRoll = i => S.org.find(n => n.id === i);
 const barnTill = i => S.org.filter(n => (n.under || '') === (i || '') && n.id !== i);
-const passNu = (p, t = Date.now()) => (!p.a || ms(p.a) <= t) && (!p.e || t < ms(p.e));
-const harNamn = p => !!(p.namn || p.tel);
-const bemannad = n => n.pass.filter(p => passNu(p) && harNamn(p));
-const nastaPass = n => n.pass.filter(p => p.a && ms(p.a) > Date.now() && harNamn(p)).sort((a, b) => ms(a.a) - ms(b.a))[0];
+const harNamn = n => !!(n.namn || n.tel);
 const under = i => { const u = new Set([i]); let c = 1; while (c) { c = 0; S.org.forEach(n => { if (!u.has(n.id) && u.has(n.under)) { u.add(n.id); c = 1; } }); } return u; };
 const rotter = () => S.org.filter(n => !n.fri && (!n.under || !orgRoll(n.under) || n.under === n.id));
 const friRoller = () => S.org.filter(n => n.fri);
@@ -1189,44 +1204,28 @@ const rollerI = w => { const t = String(w).trim().toLowerCase(), exakt = S.org.f
 const ansvariga = () => { const m = new Map(); S.rutiner.forEach(r => r.steg.forEach(n => n.g.forEach(t => { const w = t.split('|')[1]?.trim(); if (w) { if (!m.has(w)) m.set(w, new Set()); m.get(w).add(r.namn); } }))); return m; };
 const rutinerFor = (n, namn = namnFor(n)) => { const s = new Set(); ansvariga().forEach((r, w) => { if (namn.includes(w.toLowerCase()) || namn.some(x => ordI(x, w))) r.forEach(q => s.add(q)); }); return [...s]; };
 const saknasIRutiner = () => { const s = new Set(); ansvariga().forEach((_, w) => delar(w).forEach(d => { if (!rollerI(d).length) s.add(d[0].toUpperCase() + d.slice(1)); })); return [...s].sort(); };
-const vemText = n => { const b = bemannad(n); return b.map(p => [p.namn, p.tel].filter(Boolean).join(' ')).concat(n.kanal ? [n.kanal] : []).join(', '); };
+const vemText = n => [[n.namn, n.tel].filter(Boolean).join(' '), n.kanal].filter(Boolean).join(', ');
 /* Den som har en roll just nu, till åtgärder i rutinerna */
 const vemNu = w => { const r = rollerI(w); if (r.length === 1 && namnFor(r[0]).includes(String(w).trim().toLowerCase())) return vemText(r[0]); return r.map(n => { const v = vemText(n); return v ? `${n.roll} ${v}` : ''; }).filter(Boolean).join('; '); };
 
-/* Luckor i bemanningen, räknat mellan rollens första och sista pass */
-const KVART = 15 * MIN;
-function luckor(n) {
-  const p = n.pass.filter(harNamn); if (!p.length || p.some(x => !x.a && !x.e)) return [];
-  const iv = p.map(x => [ms(x.a), ms(x.e)]), lo = Math.min(...iv.map(x => x[0]).filter(isFinite)), hi = Math.max(...iv.map(x => x[1]).filter(isFinite));
-  if (!isFinite(lo) || !isFinite(hi)) return [];
-  const s = iv.map(([a, e]) => [isFinite(a) ? a : lo, isFinite(e) ? e : hi]).filter(([a, e]) => e > a).sort((x, y) => x[0] - y[0]), ut = []; let t = lo;
-  for (const [a, e] of s) { if (a - t >= KVART) ut.push([t, a]); t = Math.max(t, e); }
-  return ut;
-}
 const dagTxt = t => new Date(t).toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' });
-const spann = ([a, e]) => new Date(a).toDateString() === new Date(e).toDateString() ? `${dagTxt(a)} ${kl(a)}–${kl(e)}` : `${dagTxt(a)} ${kl(a)} till ${dagTxt(e)} ${kl(e)}`;
-function festDagar(n) {
-  const d = new Set(); if (S.inst.start) for (let i = 0; i < Math.max(1, hel(S.inst.dagar)); i++) d.add(new Date(`${S.inst.start}T00:00`).getTime() + i * 864e5);
-  (n ? n.pass : S.org.flatMap(x => x.pass)).forEach(p => [p.a, p.e].forEach(t => { if (t) { const x = new Date(ms(t)); x.setHours(0, 0, 0, 0); if (!(t === p.e && ms(t) === x.getTime())) d.add(x.getTime()); } }));
-  return [...d].filter(isFinite).sort((a, b) => a - b);
-}
-
 /* ---------- Visning ---------- */
 let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 'trad', oVisaM = false, oHjalp = false, oVisadVald = '', oZoom = null; /* oZoom null = anpassa efter skärmen */
-const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, ...n.pass.flatMap(p => [p.namn, p.tel])].some(x => String(x || '').toLowerCase().includes(q)); };
+const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, n.namn, n.tel].some(x => String(x || '').toLowerCase().includes(q)); };
 function ruta(n, vald) {
-  const b = bemannad(n), q = nastaPass(n), l = luckor(n).filter(x => x[1] > Date.now());
-  const vem = b.length ? b.map(p => `<span class="vem"><b>${esc(p.namn || 'Namn saknas')}</b>${p.tel ? ` <span class="nw">${esc(p.tel)}</span>` : ''}</span>`).join('') : q ? `<em class="ledig">Ingen nu. ${kl(ms(q.a))}: ${esc(q.namn || q.tel)}</em>` : n.pass.length ? '<em class="ledig">Ingen bemannad nu</em>' : barnTill(n.id).length || ext(n) ? '' : '<em>Inget namn ifyllt</em>';
+  const vem = harNamn(n) ? `<span class="vem"><b>${esc(n.namn || 'Namn saknas')}</b>${n.tel ? ` <span class="nw">${esc(n.tel)}</span>` : ''}</span>` : '';
   const rad = n.kanal ? `<span class="kan">${esc(n.kanal)}</span>` : '';
-  const kl_ = `oruta ${n.id === vald ? 'vald' : ''} ${ext(n) ? 'ext' : ''} ${oSok ? (traff(n) ? 'traff' : 'dim') : ''}`;
+  const led = barnTill(n.id).length > 0, tomt = !led && !ext(n) && !harNamn(n) ? '<i class="otom" title="Inget namn ifyllt"></i><span class="sr">Inget namn ifyllt</span>' : '';
+  const kl_ = `oruta ${led ? 'ledare' : ''} ${n.under || n.fri ? '' : 'topp'} ${tomt ? 'tomro' : ''} ${n.id === vald ? 'vald' : ''} ${ext(n) ? 'ext' : ''} ${oSok ? (traff(n) ? 'traff' : 'dim') : ''}`;
   if (oByter === n.id) return `<div class="${kl_}"><input id="onamn" class="onamn" value="${esc(n.roll)}" maxlength="60" aria-label="Rollens namn" autocomplete="off">${vem}${rad}</div>`;
-  return `<a class="${kl_}" href="#org/${n.id}" aria-current="${n.id === vald}"><strong>${esc(n.roll || 'Ny roll')}</strong>${vem}${rad}${l.length ? `<span class="olucka">Lucka ${spann(l[0])}</span>` : ''}</a>`;
+  return `<a class="${kl_}" href="#org/${n.id}" aria-current="${n.id === vald}"><strong>${esc(n.roll || 'Ny roll')}</strong>${tomt}${vem}${rad}</a>`;
 }
 function gren(n, vald, sett, visa) {
   if (sett.has(n.id)) return ''; sett.add(n.id);
   const alla = barnTill(n.id).filter(x => !sett.has(x.id)), ihop = n.ihop && !visa.has(n.id), stod = ihop ? [] : alla.filter(x => x.sida), pa = ihop ? [] : alla.filter(x => x.linje && !x.sida), b = alla.filter(x => !x.sida && !x.linje);
-  const blad = x => !barnTill(x.id).length || (x.ihop && !visa.has(x.id)), lod = !ihop && b.length > 1 && b.every(blad);
-  const klump = !ihop && !lod && b.length >= 4 && b.filter(blad).length >= 2, forst = klump && b.find(blad);
+  /* Roller utan egna underroller blir rader i ett kort. Hänger inget annat på rollen sitter kortet ihop med den. */
+  const blad = x => !barnTill(x.id).length || (x.ihop && !visa.has(x.id)), lod = !ihop && b.length > 0 && b.every(blad), kort = lod && !stod.length && !pa.length;
+  const klump = !ihop && !lod && b.length >= 3 && b.filter(blad).length >= 2, forst = klump && b.find(blad);
   const fall = alla.length && !oSkarm ? `<button class="ofall" data-ofall="${n.id}" aria-expanded="${!ihop}" aria-label="${ihop ? 'Visa' : 'Dölj'} rollerna under ${esc(n.roll)}">${ihop ? `+${under(n.id).size - 1}` : '−'}</button>` : ihop ? `<span class="ofall">+${under(n.id).size - 1}</span>` : '';
   const knappar = oSkarm ? '' : `<button class="oknapp oover" data-oover="${n.id}" aria-label="Lägg till roll över ${esc(n.roll)}" title="Lägg till roll över">+</button><button class="oknapp ostodk" data-ostod="${n.id}" aria-label="Lägg till stödfunktion vid sidan om ${esc(n.roll)}" title="Lägg till stödfunktion vid sidan om">+</button><button class="oknapp oplus" data-oplus="${n.id}" aria-label="Lägg till roll under ${esc(n.roll)}" title="Lägg till roll under">+</button>`;
   const lista = b.length && !ihop ? `<ul class="${lod ? 'lodrat' : ''}">${b.map(x => klump && blad(x) ? (x === forst ? `<li class="klump"><ul class="lodrat">${b.filter(blad).map(y => gren(y, vald, sett, visa)).join('')}</ul></li>` : '') : gren(x, vald, sett, visa)).join('')}</ul>` : '';
@@ -1234,13 +1233,11 @@ function gren(n, vald, sett, visa) {
   /* Roller på linjen hänger på linjen under rollen, växelvis till vänster och höger */
   const pal = pa.map(x => `<ul class="olu">${gren(x, vald, sett, visa)}</ul>`), olr = pa.length ? `<div class="olr"><div class="oll">${pal.filter((_, i) => i % 2).join('')}</div><div class="olstam" data-stam="${n.id}" title="Linjen under ${esc(n.roll)}"></div><div class="olh">${pal.filter((_, i) => !(i % 2)).join('')}</div></div>` : '';
   const stam = (lista || olr) && !oSkarm ? `<i class="ostam" data-stam="${n.id}" title="Linjen under ${esc(n.roll)}"></i>` : '';
-  return `<li class="${lod ? 'harlod' : ''}"><div class="ow ${sidan ? 'medstab' : ''}">${sidan ? '<span class="ospace"></span>' : ''}<div class="obox"><div class="oboxi">${ruta(n, vald)}${fall}${knappar}${stam}</div>${sidan && (lista || olr) ? '<i class="ostreck"></i>' : ''}</div>${sidan}</div>${olr}${lista}</li>`;
+  return `<li class="${kort ? 'lagk' : ''}"><div class="ow ${sidan ? 'medstab' : ''}">${sidan ? '<span class="ospace"></span>' : ''}<div class="obox"><div class="oboxi">${ruta(n, vald)}${fall}${knappar}${stam}</div>${sidan && (lista || olr) ? '<i class="ostreck"></i>' : ''}</div>${sidan}</div>${olr}${lista}</li>`;
 }
 function orgLarm() {
-  const nu = Date.now(), l = S.org.filter(n => !ext(n)).flatMap(n => luckor(n).filter(x => x[1] > nu).map(x => ({ n, x }))).sort((a, b) => a.x[0] - b.x[0]);
-  const tom = S.org.filter(n => !ext(n) && !barnTill(n.id).length && !n.pass.some(harNamn)), sak = saknasIRutiner();
+  const tom = S.org.filter(n => !ext(n) && !barnTill(n.id).length && !harNamn(n)), sak = saknasIRutiner();
   let h = '';
-  if (l.length) h += `<div class="olarm"><b>Luckor i bemanningen</b><ul>${l.slice(0, 6).map(({ n, x }) => `<li><a href="#org/${n.id}">${esc(n.roll)}</a> saknas ${spann(x)}</li>`).join('')}${l.length > 6 ? `<li>och ${l.length - 6} till</li>` : ''}</ul></div>`;
   if (!oSkarm && tom.length) h += `<div class="oinfo"><b>${tom.length === 1 ? 'En roll saknar' : `${tom.length} roller saknar`} namn</b> ${tom.slice(0, 3).map(n => `<a href="#org/${n.id}">${esc(n.roll)}</a>`).join(', ')}${tom.length > 3 ? ` och ${tom.length - 3} till` : ''}</div>`;
   if (!oSkarm && sak.length) h += `<div class="oinfo"><b>Rutinerna nämner roller som inte finns i trädet</b> ${sak.map(esc).join(', ')}. Lägg till rollen, eller skriv namnet under Kallas också på en befintlig roll.</div>`;
   return h ? `<div class="olarmen">${h}</div>` : '';
@@ -1249,72 +1246,88 @@ function vOrg(i) {
   const n = oSkarm ? null : orgRoll(i), sett = new Set(), visa = new Set();
   if (oSok) S.org.filter(traff).forEach(x => anor(x).forEach(a => visa.add(a.id)));
   const antal = oSok ? S.org.filter(traff).length : 0;
-  const fria = friRoller().map(x => `<div class="ofri" data-fri="${x.id}" style="left:${x.fx ?? 0}px;top:${x.fy ?? 0}px;${x.fx == null ? 'visibility:hidden' : ''}"><ul>${gren(x, i, sett, visa)}</ul></div>`).join('');
-  const zoom = oSkarm ? '' : `<div class="ozoom" role="group" aria-label="Zoom"><button class="btn" data-ozoom="-1" aria-label="Zooma ut">−</button><button class="btn ozv" data-ozoom="0" title="Anpassa till skärmen">${Math.round(oSkala * 100)} %</button><button class="btn" data-ozoom="1" aria-label="Zooma in">+</button></div>`;
-  const trad = S.org.length ? `<div class="tradram">${zoom}<div class="trad ${oPassa || oSkarm || oZoom != null ? 'passad' : ''}"><div class="tradin"><ul>${rotter().map(x => gren(x, i, sett, visa)).join('')}</ul>${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
+  const fria = friRoller().map(x => `<div class="ofri" data-fri="${x.id}"><ul>${gren(x, i, sett, visa)}</ul><p class="ostt">Stöttar ${x.stod.filter(malRoll).length ? x.stod.filter(malRoll).map(k => esc(malNamn(k))).join(', ') : 'hela organisationen'}</p></div>`).join('');
+  const zoom = oSkarm || oVy !== 'trad' ? '' : `<div class="ozoom" role="group" aria-label="Zoom"><button class="btn" data-ozoom="-1" aria-label="Zooma ut">−</button><button class="btn ozv" data-ozoom="0" title="Anpassa till skärmen">${Math.round(oSkala * 100)} %</button><button class="btn" data-ozoom="1" aria-label="Zooma in">+</button></div>`;
+  /* Externa parter ritas för sig, så att de kan ligga under trädet när skärmen är smal */
+  const egna_ = rotter().filter(x => !ext(x)), huvud = egna_.length ? egna_ : rotter(), sido = egna_.length ? rotter().filter(ext) : [];
+  const trad = S.org.length ? `<div class="tradram"><div class="otoppzon">Släpp här för att lägga rollen högst upp</div><div class="trad"><div class="tradin ${oLay}"><ul class="ohuvud">${huvud.map(x => gren(x, i, sett, visa)).join('')}</ul>${sido.length ? `<ul class="osido">${sido.map(x => gren(x, i, sett, visa)).join('')}</ul>` : ''}${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
   const verktyg = oSkarm ? `<button class="btn liten" data-oskarm>Avsluta skärmläge</button>` : `<label class="osok"><span class="sr">Sök roll eller person</span><input id="osok" type="search" value="${esc(oSok)}" placeholder="Sök roll eller person" autocomplete="off"></label>${oSok ? `<span class="tips">${antal === 1 ? 'En träff' : `${antal} träffar`}</span>` : ''}
-    <button class="btn" data-onytt>Lägg till roll</button><span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button></span>
+    ${zoom}<button class="btn" data-onytt>Lägg till roll</button><span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button></span>
     <div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>
-    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och pass till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla arbetspass</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
-  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy === 'lista' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion vid sidan om. Släpp en roll eller en linjes fäste på en linje för att hänga den på linjen. En roll med fri placering kan du dra vart du vill. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, eller vid kanten för att lägga den bredvid.</p>'}${orgLarm()}${oVy === 'lista' && !oSkarm ? orgLista(i) : trad}</div>${n ? orgPanel(n) : ''}</div>`;
+    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och namn till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla namn och telefonnummer</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
+  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy === 'lista' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn och tryck på backsteg för att ta bort den markerade rollen. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, vid kanten för att lägga den bredvid, på rutan Stöd för att göra den till stödfunktion eller på en linje för att hänga den på linjen. Släpp på en tom yta för att placera den fritt, eller på raden överst för att lägga den högst upp.</p>'}${orgLarm()}${oVy === 'lista' && !oSkarm ? orgLista(i) : trad}</div>${n ? orgPanel(n) : ''}</div>`;
 }
 /* Listan: en rad per roll i trädets ordning, med vem som har rollen nu. Lättare att läsa på halv skärm. */
 function orgLista(i) {
   const rader = [], sett = new Set(), q = oSok.trim();
   const ga_ = (n, niv) => { if (sett.has(n.id)) return; sett.add(n.id); if (!q || traff(n)) rader.push([n, niv]); barnTill(n.id).forEach(x => ga_(x, niv + 1)); };
   [...rotter(), ...friRoller()].forEach(n => ga_(n, 0)); S.org.forEach(n => ga_(n, 0));
-  const vem = n => { const b = bemannad(n), x = nastaPass(n); return b.length ? b.map(p => `<b>${esc(p.namn || 'Namn saknas')}</b>${p.tel ? ` <span class="nw">${esc(p.tel)}</span>` : ''}`).join('<br>') : x ? `<em class="ledig">Ingen nu. ${kl(ms(x.a))}: ${esc(x.namn || x.tel)}</em>` : n.pass.length ? '<em class="ledig">Ingen bemannad nu</em>' : '<span class="otomt">Inget namn ifyllt</span>'; };
-  return `<table class="olista"><thead><tr><th>Roll</th><th>Har rollen nu</th><th>Talgrupp</th></tr></thead><tbody>${rader.map(([n, niv]) => `<tr class="${n.id === i ? 'vald' : ''} ${niv ? '' : 'otop'} ${ext(n) ? 'oext' : ''}"><td style="padding-left:${.5 + Math.min(niv, 5) * 1.3}rem"><a href="#org/${n.id}">${esc(n.roll || 'Ny roll')}</a></td><td>${vem(n)}</td><td>${esc(n.kanal)}</td></tr>`).join('') || '<tr><td colspan="3">Inga träffar.</td></tr>'}</tbody></table>`;
-}
-function passTidslinje(n) {
-  const p = n.pass.filter(x => harNamn(x) && (x.a || x.e)); if (!p.length) return '';
-  const dagar = festDagar(n), l = luckor(n), seg = (a, e, d) => { const s = Math.max(a, d), t = Math.min(e, d + 864e5); return t > s ? [(s - d) / 864e5 * 100, (t - s) / 864e5 * 100] : null; };
-  return `<div class="otid">${dagar.map(d => `<div class="otdag"><span>${dagTxt(d)}</span><div class="otbar">${[6, 12, 18].map(h => `<i class="otm" style="left:${h / 24 * 100}%"></i>`).join('')}${l.map(([a, e]) => { const s = seg(a, e, d); return s ? `<i class="otl" style="left:${s[0]}%;width:${s[1]}%" title="Lucka ${spann([a, e])}"></i>` : ''; }).join('')}${p.map(x => { const s = seg(ms(x.a) || d, ms(x.e) || d + 864e5, d); return s ? `<i class="otp ${passNu(x) ? 'nu2' : ''}" style="left:${s[0]}%;width:${s[1]}%" title="${esc(x.namn)} ${kl(ms(x.a))}–${kl(ms(x.e))}"><b>${esc(x.namn || x.tel)}</b></i>` : ''; }).join('')}</div></div>`).join('')}<div class="otskala"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div></div>`;
+  const vem = n => harNamn(n) ? `<b>${esc(n.namn || 'Namn saknas')}</b>${n.tel ? ` <span class="nw">${esc(n.tel)}</span>` : ''}` : '<span class="otomt">Inget namn ifyllt</span>';
+  return `<table class="olista"><thead><tr><th>Roll</th><th>Har rollen</th><th>Talgrupp</th></tr></thead><tbody>${rader.map(([n, niv]) => `<tr class="${n.id === i ? 'vald' : ''} ${niv ? '' : 'otop'} ${ext(n) ? 'oext' : ''}"><td style="padding-left:${.5 + Math.min(niv, 5) * 1.3}rem"><a href="#org/${n.id}">${esc(n.roll || 'Ny roll')}</a></td><td>${vem(n)}</td><td>${esc(n.kanal)}</td></tr>`).join('') || '<tr><td colspan="3">Inga träffar.</td></tr>'}</tbody></table>`;
 }
 function orgPanel(n) {
   const ej = under(n.id), forald = { '': 'Högst upp', ...Object.fromEntries(S.org.filter(x => !ej.has(x.id)).map(x => [x.id, x.roll || 'Ny roll'])) };
-  const pass = [...n.pass].sort((a, b) => (ms(a.a) || 0) - (ms(b.a) || 0)), b = bemannad(n), rut = rutinerFor(n), l = luckor(n);
+  const rut = rutinerFor(n);
   return `<aside class="orgpanel" aria-label="Ändra ${esc(n.roll)}"><header><h2>${esc(n.roll || 'Ny roll')}</h2><a class="btn liten" href="#org">Stäng</a></header>
-  ${b.length ? `<p class="onu">Har rollen nu: ${b.map(p => `<b>${esc(p.namn)}</b>${p.tel ? ` <a href="tel:${esc(p.tel.replace(/[^\d+]/g, ''))}">${esc(p.tel)}</a>` : ''}`).join(', ')}</p>` : ''}
   <label>Roll<input data-o="roll" value="${esc(n.roll)}" maxlength="60" autocomplete="off"></label>
+  <div class="ovem"><label>Vem har rollen<input data-o="namn" value="${esc(n.namn)}" maxlength="120" autocomplete="off" placeholder="Namn"></label><label>Telefon<input data-o="tel" value="${esc(n.tel)}" maxlength="60" autocomplete="off" inputmode="tel"></label></div>
   <label>Kallas också<input data-o="alias" value="${esc(n.alias)}" maxlength="120" autocomplete="off" placeholder="Till exempel Vaktchef, Arrangör"></label>
   <p class="tips orut">${rut.length ? `Nämns i rutinerna ${rut.map(esc).join(', ')}.` : 'Nämns inte i någon rutin.'} Skriv flera namn med komma emellan.</p>
-  <div class="par"><label>Under<select data-o="under">${opt(forald, n.under && orgRoll(n.under) ? n.under : '')}</select></label><label>Talgrupp eller anropssignal<input data-o="kanal" value="${esc(n.kanal)}" maxlength="40" autocomplete="off"></label></div>
+  <div class="par"><label>Under<select data-o="under">${opt(forald, n.under && orgRoll(n.under) ? n.under : '')}</select></label><label>Talgrupp<input data-o="kanal" value="${esc(n.kanal)}" maxlength="40" autocomplete="off"></label></div>
   <label>Ansvar<textarea data-o="ansvar" rows="3" maxlength="400">${esc(n.ansvar)}</textarea></label>
   <label>Får besluta om<textarea data-o="beslut" rows="2" maxlength="300">${esc(n.beslut)}</textarea></label>
   <div class="par"><div class="ochkar"><label class="ochk"><input type="checkbox" data-o="extern" ${n.extern ? 'checked' : ''}> Extern samverkanspart</label></div></div>
-  <label>Placering<select data-o="plac">${opt({ under: 'Under rollen ovanför', sida: 'Stödfunktion vid sidan om', linje: 'På linjen under rollen ovanför', fri: 'Fri placering' }, n.fri ? 'fri' : n.sida ? 'sida' : n.linje ? 'linje' : 'under')}</select></label>
-  ${n.fri ? `<div class="ostodl"><h3>Stöttar</h3><p class="tips">Dra rutan dit du vill ha den. Dra i en linjes fäste för att koppla den till en annan roll, eller i det runda plustecknet under rutan för att lägga till en koppling.</p><ul>${n.stod.filter(malRoll).length ? n.stod.filter(malRoll).map(id => `<li>${esc(malNamn(id)[0].toUpperCase() + malNamn(id).slice(1))} <button class="btn liten" data-ostodbort="${esc(id)}" aria-label="Ta bort kopplingen till ${esc(malNamn(id))}">Ta bort</button></li>`).join('') : '<li>Hela organisationen</li>'}</ul><label>Lägg till koppling<select data-o="stodny">${opt({ '': 'Välj roll eller linje', ...Object.fromEntries(S.org.filter(x => !under(n.id).has(x.id)).flatMap(x => [[x.id, x.roll], ['~' + x.id, `Linjen under ${x.roll}`]]).filter(([k]) => !n.stod.includes(k))) }, '')}</select></label></div>` : ''}
-  <h3>Arbetspass</h3>${l.length ? `<p class="olucktxt">Lucka ${l.map(spann).join(', ')}</p>` : ''}${passTidslinje(n)}<p class="tips">Lämna tiderna tomma om samma person har rollen hela festivalen.</p>
-  <div class="pass">${pass.map(p => `<div class="prad ${passNu(p) && harNamn(p) ? 'pnu' : ''}" data-pid="${p.id}"><label>Namn<input data-p="namn" data-pp="${p.id}" value="${esc(p.namn)}" maxlength="60" autocomplete="off"></label><label>Telefon<input data-p="tel" data-pp="${p.id}" value="${esc(p.tel)}" maxlength="30" autocomplete="off" inputmode="tel"></label><label>Från<input data-p="a" data-pp="${p.id}" type="datetime-local" value="${esc(p.a)}"></label><label>Till<input data-p="e" data-pp="${p.id}" type="datetime-local" value="${esc(p.e)}"></label><p class="pknapp"><button class="btn liten" data-pkop="${p.id}" ${p.a || p.e ? '' : 'disabled'}>Kopiera till nästa dag</button> <button class="btn liten" data-pbort="${p.id}" aria-label="Ta bort passet">Ta bort</button>${passNu(p) && harNamn(p) ? '<span class="nuetk">Har rollen nu</span>' : ''}</p></div>`).join('') || '<p>Inga pass inlagda.</p>'}</div>
-  <p><button class="btn" data-pny>Lägg till pass</button></p>
-  <p class="orgknapp"><button class="btn" data-oover="${n.id}">Lägg till roll över</button> <button class="btn" data-ounder>Lägg till roll under</button> <button class="btn" data-ostod="${n.id}">Lägg till stödfunktion</button> <button class="btn liten" data-obort>Ta bort rollen</button></p></aside>`;
+  ${n.fri ? `<div class="ostodl"><h3>Stöttar</h3><p class="tips">Dra rutan dit du vill ha den, eller släpp den på en roll för att lägga den i trädet. Dra i en linjes fäste för att koppla den till en annan roll, eller i det runda plustecknet under rutan för att lägga till en koppling.</p><ul>${n.stod.filter(malRoll).length ? n.stod.filter(malRoll).map(id => `<li>${esc(malNamn(id)[0].toUpperCase() + malNamn(id).slice(1))} <button class="btn liten" data-ostodbort="${esc(id)}" aria-label="Ta bort kopplingen till ${esc(malNamn(id))}">Ta bort</button></li>`).join('') : '<li>Hela organisationen</li>'}</ul><label>Lägg till koppling<select data-o="stodny">${opt({ '': 'Välj roll eller linje', ...Object.fromEntries(S.org.filter(x => !under(n.id).has(x.id)).flatMap(x => [[x.id, x.roll], ['~' + x.id, `Linjen under ${x.roll}`]]).filter(([k]) => !n.stod.includes(k))) }, '')}</select></label></div>` : ''}
+  <p class="orgknapp"><button class="btn" data-oover="${n.id}">Lägg till roll över</button> <button class="btn" data-ounder>Lägg till roll under</button> <button class="btn" data-ostod="${n.id}">Lägg till stödfunktion</button> <button class="btn liten" data-obort title="Går också med backstegstangenten">Ta bort rollen</button></p></aside>`;
 }
 
-/* Skalar trädet så att det ryms. I skärmläget får det också växa. */
+/* Anpassar trädet efter skärmen. Tre sätt att lägga ut det:
+   bred: allt på en rad. stapel: externa parter och fria roller under trädet. kolumn: allt under vartannat med indrag, för små fönster. */
+let oLay = 'bred', oRull = [0, 0];
+const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+const friPlats = n => oLay === 'stapel' ? ['sx', 'sy'] : ['bx', 'by']; /* sparas i rem och för sig för varje utlägg */
+function orgLagg(u, lay) {
+  oLay = lay; u.className = 'tradin ' + lay; u.style.cssText = ''; const rem = remPx(), uls = [...u.children].filter(x => x.matches('ul')), hu = uls[0], si = uls[1];
+  let W = Math.max(...uls.map(x => x.offsetLeft + x.offsetWidth)), H = Math.max(...uls.map(x => x.offsetTop + x.offsetHeight));
+  const fria = friRoller().map(n => [n, $(`[data-fri="${n.id}"]`, u)]).filter(x => x[1]);
+  if (lay === 'kolumn') { fria.forEach(([, d]) => { d.style.left = d.style.top = ''; W = Math.max(W, d.offsetLeft + d.offsetWidth); H = Math.max(H, d.offsetTop + d.offsetHeight); }); return [W + 4, H + rem]; }
+  /* Fria roller som inte har dragits någonstans får en plats bredvid eller under trädet */
+  const bredd = hu.offsetLeft + hu.offsetWidth, x0 = lay === 'bred' ? W + 4 * rem : si ? si.offsetLeft + si.offsetWidth + 2 * rem : hu.offsetLeft, y0 = lay === 'bred' ? hu.offsetTop : hu.offsetTop + hu.offsetHeight + 4.5 * rem;
+  let x = x0, y = y0, rad = 0;
+  fria.forEach(([n, d]) => { const [a, b] = friPlats(n), w = d.offsetWidth, h = d.offsetHeight; let l, t;
+    if (n[a] != null && n[b] != null) { l = n[a] * rem; t = n[b] * rem; }
+    else if (lay === 'bred') { l = x; t = y; y += h + 1.5 * rem; }
+    else { if (x > x0 && x + w > bredd) { x = x0; y += rad + 1.5 * rem; rad = 0; } l = x; t = y; x += w + 2 * rem; rad = Math.max(rad, h); }
+    d.style.left = l + 'px'; d.style.top = t + 'px'; W = Math.max(W, l + w); H = Math.max(H, t + h); });
+  return [W + 1.6 * rem, H + 2 * rem];
+}
 function orgEfter() {
   if (oByter) setTimeout(() => { const f = $('#onamn'); if (f && document.activeElement !== f) { f.focus(); f.select(); } });
   const t = $('.trad'), u = $('.tradin'); if (!u) return;
-  u.style.transform = ''; t.style.height = ''; oSkala = 1;
-  /* Fritt placerade roller utan plats hamnar till höger om trädet */
-  const tr = u.firstElementChild; let y = 0, ny = false;
-  friRoller().forEach(n => { const d = $(`[data-fri="${n.id}"]`); if (!d) return; if (n.fx == null) { n.fx = tr.offsetWidth + 80; n.fy = y; ny = true; d.style.left = n.fx + 'px'; d.style.top = n.fy + 'px'; d.style.visibility = ''; } y = Math.max(y, n.fy + d.offsetHeight + 24); });
-  if (ny) spara();
-  const W = Math.max(tr.offsetLeft + tr.offsetWidth, ...friRoller().map(n => { const d = $(`[data-fri="${n.id}"]`); return d ? n.fx + d.offsetWidth + 40 : 0; })), H = Math.max(tr.offsetTop + tr.offsetHeight, ...friRoller().map(n => { const d = $(`[data-fri="${n.id}"]`); return d ? n.fy + d.offsetHeight + 24 : 0; }));
+  const rull = [...oRull], fore = oLay; u.style.transform = ''; t.style.height = ''; oSkala = 1;
+  /* Bredden räknas utan panelen till höger, så att trädet inte ändrar form när man klickar på en roll */
+  const v_ = $('.orgvanster'), st = getComputedStyle(v_), w = $('.orgsida').clientWidth - parseFloat(st.paddingLeft) - parseFloat(st.paddingRight), h = Math.max(240, innerHeight - t.getBoundingClientRect().top - 14), smal = form === 'smal';
+  const skala = ([W, H]) => oSkarm ? Math.min(1.8, w / W, h / H) : Math.max(Math.min(1, 11.5 / remPx()), Math.min(1.25, w / W, Math.max(h / H, .85)));
+  /* Bred eller stapel: det som ger störst text när allt ska synas. Kolumn bara i små fönster. På större skärmar får trädet scrollas i sidled i stället för att texten blir för liten. */
+  const ryms = ([W, H]) => Math.min(oSkarm ? 1.8 : 1.25, w / W, h / H), litet = ([W]) => w / W * remPx() < 11.5;
+  const a = orgLagg(u, 'bred'), b = orgLagg(u, 'stapel'); let m = b;
+  if (!oSkarm && (smal || litet(b) && w < 800)) m = orgLagg(u, 'kolumn'); else if (!litet(a) && ryms(a) >= ryms(b) * .95) m = orgLagg(u, 'bred');
+  const [W, H] = m, kol = oLay === 'kolumn';
   u.style.width = W + 'px'; u.style.height = H + 'px';
-  if (t.classList.contains('passad')) { const w = t.clientWidth, h = Math.max(240, innerHeight - t.getBoundingClientRect().top - 12); oSkala = oZoom != null && !oSkarm ? oZoom : Math.max(oSkarm ? .3 : .6, Math.min(oSkarm ? 1.8 : 1, w / W, h / H)); u.style.transform = `scale(${oSkala})`; t.style.height = Math.min(H * oSkala + 20, h) + 'px'; }
-  /* Under 60 % blir texten oläslig. Då får trädet scrollas i stället för att krympa mer. */
+  oSkala = oZoom != null && !oSkarm ? oZoom : oSkarm ? Math.max(.3, skala(m)) : !oPassa ? 1 : kol ? Math.min(1, Math.max(.7, w / W)) : skala(m);
+  u.style.transform = `scale(${oSkala})`; if (!smal || oSkarm) t.style.height = h + 'px';
   u.style.marginRight = W * (oSkala - 1) + 'px'; u.style.marginBottom = H * (oSkala - 1) + 'px';
-  orgLinjer();
-  const v = $('.oruta.vald', t), id_ = vag()[1] || ''; if (v && oVisadVald !== id_) { const tb = t.getBoundingClientRect(), vb = v.getBoundingClientRect(); if (vb.left < tb.left || vb.right > tb.right) t.scrollLeft += vb.left - tb.left - (tb.width - vb.width) / 2; if (vb.top < tb.top || vb.bottom > tb.bottom) t.scrollTop += vb.top - tb.top - (tb.height - vb.height) / 2; }
+  u.style.setProperty('--skriv', oLay === 'bred' ? Math.min(1, 1020 / W, 600 / H) : Math.min(1, 690 / W, 920 / H));
+  orgLinjer(); if (fore === oLay) { t.scrollLeft = rull[0]; t.scrollTop = rull[1]; }
+  const v = $('.oruta.vald', t), id_ = vag()[1] || ''; if (v && !smal && oVisadVald !== id_) { const tb = t.getBoundingClientRect(), vb = v.getBoundingClientRect(); if (vb.left < tb.left || vb.right > tb.right) t.scrollLeft += vb.left - tb.left - (tb.width - vb.width) / 2; if (vb.top < tb.top || vb.bottom > tb.bottom) t.scrollTop += vb.top - tb.top - (tb.height - vb.height) / 2; }
   oVisadVald = id_; kanter(); const zv = $('.ozv'); if (zv) { zv.textContent = Math.round(oSkala * 100) + ' %'; zv.title = oZoom == null ? 'Anpassad till skärmen' : 'Klicka för att anpassa till skärmen'; zv.setAttribute('aria-pressed', oZoom == null); }
 }
+addEventListener('scroll', e => { if (e.target?.matches?.('.trad')) oRull = [e.target.scrollLeft, e.target.scrollTop]; }, true);
 let oSkala = 1;
 /* Zoom: knapparna, eller Ctrl/⌘ och scrollhjulet (nypa på styrplattan). Mitten av det som syns ligger kvar. */
 function orgZooma(k, fx = .5, fy = .5) {
   const t = $('.trad'); if (!t) return; const cx = (t.scrollLeft + t.clientWidth * fx) / oSkala, cy = (t.scrollTop + t.clientHeight * fy) / oSkala;
   oZoom = k === 0 ? null : Math.round(Math.min(1.8, Math.max(.3, (oZoom ?? oSkala) * (k === 1 ? 1.1 : k === -1 ? 1 / 1.1 : k))) * 1000) / 1000; /* k: 1 eller -1 från knapparna, annars en faktor */
-  if (oZoom != null) t.classList.add('passad'); else if (!oPassa) t.classList.remove('passad');
   orgEfter(); t.scrollLeft = cx * oSkala - t.clientWidth * fx; t.scrollTop = cy * oSkala - t.clientHeight * fy; kanter();
 }
 /* Dra i en tom yta för att flytta vyn när trädet är större än rutan */
@@ -1329,19 +1342,21 @@ $('#sida').addEventListener('wheel', e => { const t = e.target.closest?.('.trad'
   if (!oHjul.v) oHjul.v = requestAnimationFrame(() => { const h = oHjul; oHjul = null; if (Math.abs(h.f - 1) > .001) orgZooma(h.f, h.x, h.y); }); }, { passive: false });
 /* Streckade linjer från fritt placerade roller till de roller de stöttar. Utan kopplingar stöttar rollen hela organisationen. */
 function orgLinjer(tmp) {
-  const u = $('.tradin'), svg = $('.olinjer'); if (!u || !svg) return;
+  const u = $('.tradin'), svg = $('.olinjer'); if (!u || !svg) return; if (oLay === 'kolumn') { svg.innerHTML = ''; return; }
   const T = u.getBoundingClientRect(), pos = el => { const r = el.getBoundingClientRect(); return { x: (r.left - T.left) / oSkala, y: (r.top - T.top) / oSkala, w: r.width / oSkala, h: r.height / oSkala }; };
   const boxFor = id => { const a = u.querySelector(`a.oruta[href="#org/${id}"], div.oruta:has(#onamn)`); return a && (a.getAttribute('href') === '#org/' + id || oByter === id) ? a : u.querySelector(`a.oruta[href="#org/${id}"]`); };
   /* Linjen går till rollens överkant via mellanrummet ovanför den, så att den inte korsar andra rutor */
-  const vag_ = (a, b) => { const fr = a.x + a.w / 2 < b.x + b.w / 2, sx = fr ? a.x + a.w : a.x, sy = a.y + Math.min(24, a.h / 2), ux = sx + (fr ? 18 : -18), tx = b.x + b.w / 2 + 22, cy = b.y - 13; return { d: `M${sx} ${sy}H${ux}V${cy}H${tx}V${b.y}`, tx, ty: cy, sx, sy, hx: tx }; };
+  const kant = (() => { const r = [...u.querySelectorAll(':scope>.ohuvud a.oruta, :scope>.ohuvud div.oruta')].map(pos); return { x: Math.max(0, ...r.map(q => q.x + q.w)) + 12, y: Math.max(0, ...r.map(q => q.y + q.h)) + 16 }; })();
+  const vag_ = (a, b) => { if (a.y >= kant.y) { const mx = a.x + a.w / 2, tx = b.x + b.w / 2 + 22, cy = b.y - 13; return { d: `M${mx} ${a.y}V${kant.y}H${kant.x}V${cy}H${tx}V${b.y}`, hx: tx, ty: cy }; } const fr = a.x + a.w / 2 < b.x + b.w / 2, sx = fr ? a.x + a.w : a.x, sy = a.y + Math.min(24, a.h / 2), ux = sx + (fr ? 18 : -18), tx = b.x + b.w / 2 + 22, cy = b.y - 13; return { d: `M${sx} ${sy}H${ux}V${cy}H${tx}V${b.y}`, tx, ty: cy, sx, sy, hx: tx }; };
   let h = ''; const handt = !oSkarm;
   friRoller().forEach(n => {
     const el = boxFor(n.id); if (!el) return; const a = pos(el), malEl = k => String(k)[0] === '~' ? u.querySelector(`.olstam[data-stam="${k.slice(1)}"], .ostam[data-stam="${k.slice(1)}"]`) : boxFor(k), mal = n.stod.filter(k => malRoll(k) && !under(n.id).has(malRoll(k).id) && malEl(k));
-    if (!mal.length) { const r = [...u.querySelectorAll(':scope>ul a.oruta, :scope>ul div.oruta')].map(pos); if (!r.length) return;
+    if (!mal.length) { const r = [...u.querySelectorAll(oLay === 'stapel' ? ':scope>.ohuvud .oruta' : ':scope>ul .oruta')].map(pos); if (!r.length) return;
       const x0 = Math.min(...r.map(q => q.x)) - 16, y0 = Math.min(...r.map(q => q.y)) - 16, x1 = Math.max(...r.map(q => q.x + q.w)) + 16, y1 = Math.max(...r.map(q => q.y + q.h)) + 30;
       h += `<rect class="oram" x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" rx="8"/><text class="oramt" x="${x0 + 10}" y="${y1 - 9}">Stöttas av ${esc(n.roll)}</text>`;
       const hog = a.x + a.w / 2 > (x0 + x1) / 2, sx = hog ? a.x : a.x + a.w, sy = a.y + Math.min(24, a.h / 2), inne = a.x < x1 && a.x + a.w > x0 && a.y < y1 && a.y + a.h > y0;
-      if (!inne) { const tx = hog ? x1 : x0, ty = Math.min(Math.max(sy, y0 + 20), y1 - 20); h += `<path class="olin" d="M${sx} ${sy}H${(sx + tx) / 2}V${ty}H${tx}"/>`;
+      if (!inne && a.y >= y1) { const mx = Math.min(Math.max(a.x + a.w / 2, x0 + 20), x1 - 20), my = (a.y + y1) / 2; h += `<path class="olin" d="M${a.x + a.w / 2} ${a.y}V${my}H${mx}V${y1}"/>`; if (handt) h += `<circle class="ohand" data-fh="${n.id}|" cx="${mx}" cy="${y1 + 10}" r="7"><title>Dra till en roll för att koppla ${esc(n.roll)} till den</title></circle>`; }
+      else if (!inne) { const tx = hog ? x1 : x0, ty = Math.min(Math.max(sy, y0 + 20), y1 - 20); h += `<path class="olin" d="M${sx} ${sy}H${(sx + tx) / 2}V${ty}H${tx}"/>`;
         if (handt) h += `<circle class="ohand" data-fh="${n.id}|" cx="${tx + (hog ? 14 : -14)}" cy="${ty}" r="7"><title>Dra till en roll för att koppla ${esc(n.roll)} till den</title></circle>`; }
       else if (handt) h += `<circle class="ohand" data-fh="${n.id}|" cx="${a.x + a.w + 14}" cy="${sy}" r="7"><title>Dra till en roll för att koppla ${esc(n.roll)} till den</title></circle>`; }
     else mal.forEach(id => { const q = pos(malEl(id)), v = String(id)[0] === '~' ? (() => { const fr = a.x + a.w / 2 < q.x, sx = fr ? a.x + a.w : a.x, sy = a.y + Math.min(24, a.h / 2), tx = q.x + q.w / 2, ty = q.y + Math.min(q.h / 2, 14), ux = (sx + tx) / 2; return { d: `M${sx} ${sy}H${ux}V${ty}H${tx}`, hx: tx + (fr ? -16 : 16), ty }; })() : vag_(a, q); h += `<path class="olin" d="${v.d}"/>${handt ? `<circle class="ohand" data-fh="${n.id}|${id}" cx="${v.hx}" cy="${v.ty}" r="7"><title>Dra till en annan roll, eller släpp på tom yta för att ta bort kopplingen</title></circle>` : ''}`; });
@@ -1374,14 +1389,11 @@ function orgKlick(d) {
   if ('oexcel' in d) { oMeny = false; rita(); try { orgExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } return true; }
   if ('omall' in d) { oMeny = false; rita(); ladda(`organisation-${stampel()}.json`, JSON.stringify({ typ: 'sambandscentral-organisation', v: 1, org: S.org.map(x => ({ ...x, resNamn: S.resurser.find(r => r.id === x.res)?.namn || '' })) }, null, 1), 'application/json'); return true; }
   if ('olas' in d) { oMeny = false; $('#orgfil').click(); return true; }
-  if ('otom' in d) { oMeny = false; if (!S.org.some(x => x.pass.length)) { rita(); toast('Det finns inga arbetspass att tömma.'); return true; } const u = angerbart('Alla arbetspass är tömda.', 'org'); S.org.forEach(x => { x.pass = []; }); spara(); rita(); u(); return true; }
+  if ('otom' in d) { oMeny = false; if (!S.org.some(harNamn)) { rita(); toast('Det finns inga namn att tömma.'); return true; } const u = angerbart('Alla namn och telefonnummer är tömda.', 'org'); S.org.forEach(x => { x.namn = x.tel = ''; }); spara(); rita(); u(); return true; }
   if ('ogrund' in d) { oMeny = false; const u = angerbart('Grundorganisationen är återställd.', 'org'); S.org = grundOrg(S.resurser); spara(); ga('org'); u(); return true; }
   if (!n) return false;
   if ('ounder' in d) { nyUnder(n); return true; }
-  if ('obort' in d) { const r = rutinerFor(n), u = angerbart(`${n.roll || 'Rollen'} är borttagen.${r.length ? ` Rutinerna ${r.join(', ')} nämner rollen.` : ''}`, 'org'); S.org.forEach(x => { if (x.under === n.id) x.under = n.under; }); S.org = S.org.filter(x => x !== n); spara(); ga('org'); u(); return true; }
-  if ('pny' in d) { const sist = [...n.pass].sort((a, b) => (ms(a.e) || 0) - (ms(b.e) || 0)).at(-1), p = { id: id(), namn: '', tel: '', a: sist?.e || '', e: '' }; n.pass.push(p); spara(); rita(); $(`[data-pp="${p.id}"][data-p=namn]`)?.focus(); return true; }
-  if ('pkop' in d) { const p = n.pass.find(x => x.id === d.pkop), f = t => t ? lok(ms(t) + 864e5) : ''; if (p) { n.pass.push({ ...p, id: id(), a: f(p.a), e: f(p.e) }); spara(); rita(); toast(`Passet är kopierat till ${dagTxt(ms(f(p.a) || f(p.e)))}.`); } return true; }
-  if ('pbort' in d) { const u = angerbart('Passet är borttaget.', 'org'); n.pass = n.pass.filter(p => p.id !== d.pbort); spara(); rita(); u(); return true; }
+  if ('obort' in d) { const r = rutinerFor(n), u = angerbart(`${n.roll || 'Rollen'} är borttagen.${r.length ? ` ${r.length === 1 ? 'En rutin' : `${r.length} rutiner`} nämner rollen.` : ''}`, 'org'); S.org.forEach(x => { if (x.under === n.id) x.under = n.under; }); S.org = S.org.filter(x => x !== n); spara(); ga('org'); u(); return true; }
   return false;
 }
 const senare = () => nere ? (vantar = true) : setTimeout(() => rita());
@@ -1390,13 +1402,7 @@ function orgAndra(t) {
   if (t.id === 'orgfil') { const f = t.files[0]; t.value = ''; f?.text().then(x => { let j = null; try { j = JSON.parse(x); } catch { } const o = Array.isArray(j?.org) ? j.org : null; if (!o) return toast('Filen gick inte att läsa. Välj en fil som sparats från Organisation.'); const u = angerbart('Organisationen är inläst.', 'org'); S.org = stada({ ...S, org: o.map(n => ({ ...n, res: S.resurser.find(r => r.namn === n.resNamn)?.id || '' })) }).org; spara(); ga('org'); u(); }); return true; }
   const n = orgRoll(vag()[1]); if (!n) return false;
   if (d.o) { const fore = anvandaNamn(n); if (d.o === 'extern' || d.o === 'sida') n[d.o] = t.checked;
-    else if (d.o === 'plac') { const v = t.value; if ((v === 'sida' || v === 'linje') && !(n.under && orgRoll(n.under)) && !n.fri) { toast('Välj först vilken roll den ska ligga under.'); senare(); return true; }
-      if (n.fri && v !== 'fri') { const m = n.stod.map(malRoll).find(x => x && !under(n.id).has(x.id)); n.under = m ? m.id : ''; n.fri = false; if (!n.under && v !== 'under') { toast('Koppla först rollen till en annan roll.'); spara(); senare(); return true; } }
-      if (v === 'fri') { if (!n.fri) { if (n.under && orgRoll(n.under) && !n.stod.length) n.stod = [n.under]; n.under = ''; const tr = $('.tradin>ul'); n.fx = tr ? tr.offsetWidth + 64 : 0; n.fy = 0; } n.fri = true; n.sida = n.linje = false; }
-      else { n.sida = v === 'sida'; n.linje = v === 'linje'; } }
-    else if (d.o === 'fri') { n.fri = t.checked; if (n.fri) { if (n.under && orgRoll(n.under) && !n.stod.length) n.stod = [n.under]; n.under = ''; n.sida = false; const tr = $('.tradin>ul'); n.fx = tr ? tr.offsetWidth + 64 : 0; n.fy = 0; } else { const m = n.stod.map(orgRoll).find(x => x && !under(n.id).has(x.id)); n.under = m ? m.id : ''; } }
     else if (d.o === 'stodny') { if (t.value) n.stod = [...n.stod, t.value]; } else { const v = t.value.trim(); if (d.o === 'under' && under(n.id).has(v)) return true; n[d.o] = v; } spara(); if (d.o === 'roll' || d.o === 'alias') varnaNamn(n, fore); senare(); return true; }
-  if (d.p) { const p = n.pass.find(x => x.id === d.pp); if (!p) return true; p[d.p] = d.p === 'a' || d.p === 'e' ? t.value : t.value.trim(); if (p.a && p.e && ms(p.e) <= ms(p.a)) toast('Passet slutar före det börjar. Kontrollera tiderna.'); spara(); senare(); return true; }
   return false;
 }
 function sparaNamn(behall) {
@@ -1405,14 +1411,9 @@ function sparaNamn(behall) {
   senare();
 }
 function orgExcel() {
-  const D = t => t ? { d: ms(t) } : '', ov = n => orgRoll(n.under)?.roll || '';
-  const p = S.org.flatMap(n => (n.pass.length ? n.pass : [{}]).map(x => [n.roll, ov(n), x.namn || '', x.tel || '', n.kanal, D(x.a), D(x.e), x.a || x.e ? '' : (x.namn || x.tel ? 'Hela festivalen' : '')]));
-  const r = S.org.map(n => [n.roll, ov(n), n.sida ? 'Ja' : '', n.fri ? (n.stod.map(malNamn).filter(Boolean).join(', ') || 'Hela organisationen') : n.linje ? 'På linjen' : '', n.alias, n.ansvar, n.beslut, n.kanal, ext(n) ? 'Ja' : '']);
-  const l = S.org.flatMap(n => luckor(n).map(x => [n.roll, { d: x[0] }, { d: x[1] }]));
+  const ov = n => orgRoll(n.under)?.roll || '';
   xlsxBok(`organisation-${stampel()}`, [
-    { namn: 'Pass', rader: [['Roll', 'Under', 'Namn', 'Telefon', 'Talgrupp', 'Från', 'Till', 'Anmärkning'], ...p], bredd: [26, 22, 24, 16, 14, 17, 17, 16] },
-    { namn: 'Roller', rader: [['Roll', 'Under', 'Stödfunktion', 'Stöttar', 'Kallas också', 'Ansvar', 'Får besluta om', 'Talgrupp', 'Extern'], ...r], bredd: [26, 22, 12, 24, 22, 50, 40, 14, 8] },
-    { namn: 'Luckor', rader: [['Roll', 'Saknas från', 'Till'], ...l], bredd: [26, 17, 17] }]);
+    { namn: 'Roller', rader: [['Roll', 'Under', 'Namn', 'Telefon', 'Talgrupp', 'Stödfunktion', 'Stöttar', 'Kallas också', 'Ansvar', 'Får besluta om', 'Extern'], ...S.org.map(n => [n.roll, ov(n), n.namn, n.tel, n.kanal, n.sida ? 'Ja' : '', n.fri ? (n.stod.map(malNamn).filter(Boolean).join(', ') || 'Hela organisationen') : n.linje ? 'På linjen' : '', n.alias, n.ansvar, n.beslut, ext(n) ? 'Ja' : ''])], bredd: [30, 24, 24, 16, 14, 12, 24, 22, 50, 40, 8] }]);
 }
 
 /* ---------- Händelser: sök, byt namn, flytta med musen ---------- */
@@ -1422,37 +1423,62 @@ $('#sida').addEventListener('focusout', e => { if (e.target.id === 'onamn' && oB
 addEventListener('click', e => { if ((oMeny || oVisaM) && !e.target.closest?.('.omeny')) { oMeny = oVisaM = false; if (vag()[0] === 'org') rita(); } });
 addEventListener('resize', () => { if (vag()[0] === 'org') orgEfter(); });
 
+/* Backsteg eller Delete tar bort den markerade rollen, men inte när man skriver i ett fält */
+addEventListener('keydown', e => {
+  if (!['Backspace', 'Delete'].includes(e.key) || e.repeat || e.ctrlKey || e.metaKey || e.altKey || vag()[0] !== 'org' || oSkarm || oByter || odrag?.igang || $('dialog[open], .opruta') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || !orgRoll(vag()[1])) return;
+  e.preventDefault(); orgKlick({ obort: '' });
+});
+
 /* Mitt på en roll: lägg under. Vid kanten: lägg bredvid. På tom yta: högst upp. */
 let odrag = null, oTyst = false, oSenast = {};
 function orgFlytta(n, mal, var_) {
   if (mal && under(n.id).has(mal.id)) return false;
   const u = angerbart(`${n.roll || 'Rollen'} är flyttad.`, 'org');
-  S.org = S.org.filter(x => x !== n);
-  if (!mal) { n.under = ''; n.sida = false; n.linje = false; n.fri = false; S.org.push(n); }
-  else if (var_ === 'linje') { n.under = mal.id; n.linje = true; n.sida = false; n.fri = false; mal.ihop = false; S.org.push(n); }
-  else if (var_ === 'under') { n.under = mal.id; n.sida = false; n.linje = false; n.fri = false; mal.ihop = false; S.org.push(n); }
-  else { n.under = mal.under && orgRoll(mal.under) ? mal.under : ''; n.sida = !!(mal.sida && n.under); n.linje = !!(mal.linje && n.under); n.fri = false; S.org.splice(S.org.indexOf(mal) + (var_ === 'efter' ? 1 : 0), 0, n); }
+  S.org = S.org.filter(x => x !== n); n.fri = n.sida = n.linje = false; n.stod = []; n.bx = n.by = n.sx = n.sy = null;
+  if (!mal) { n.under = ''; S.org.push(n); }
+  else if (['under', 'sida', 'linje'].includes(var_)) { n.under = mal.id; n.sida = var_ === 'sida'; n.linje = var_ === 'linje'; mal.ihop = false; S.org.push(n); }
+  else { n.under = mal.under && orgRoll(mal.under) ? mal.under : ''; n.sida = !!(mal.sida && n.under); n.linje = !!(mal.linje && n.under); S.org.splice(S.org.indexOf(mal) + (var_ === 'efter' ? 1 : 0), 0, n); }
   spara(); rita(); u(); return true;
 }
-const MAL = ['mal-under', 'mal-fore', 'mal-efter', 'mal-ovan', 'mal-nedan', 'mal-stam'];
-const rensaMal = () => { alla$('.' + MAL.join(',.')).forEach(x => x.classList.remove(...MAL)); $('.trad')?.classList.remove('mal-rot'); };
+/* Släppt på en tom yta: fri placering. Rollen stöttar den som den låg under. */
+function orgFri(n, e) {
+  if (!n.under && !rotter().some(x => x !== n && (ext(n) || !ext(x)))) { toast('Minst en roll måste ligga kvar i trädet.'); return; }
+  const u = angerbart(`${n.roll || 'Rollen'} är fritt placerad.`, 'org'), T = $('.tradin').getBoundingClientRect(), r = remPx(), [a, b] = friPlats(n);
+  n.stod = n.under && orgRoll(n.under) ? [n.under] : []; n.under = ''; n.sida = n.linje = false; n.fri = true;
+  if (oLay !== 'kolumn') { n[a] = Math.max(0, (e.x - T.left) / oSkala / r); n[b] = Math.max(0, (e.y - T.top) / oSkala / r); }
+  spara(); rita(); u();
+}
+const MAL = ['mal-under', 'mal-fore', 'mal-efter', 'mal-ovan', 'mal-nedan', 'mal-stam', 'mal-sida'];
+const rensaMal = () => { alla$('.' + MAL.join(',.')).forEach(x => x.classList.remove(...MAL)); alla$('.ozon').forEach(x => x.remove()); $('.trad')?.classList.remove('mal-fri'); $('.otoppzon')?.classList.remove('pa'); };
+/* Rutan Stöd bredvid rollen man håller över. Till vänster om det inte finns plats till höger, och inne i rollen i kolumnvyn. */
+function visaZon(r, m, pa) {
+  if (!m.ihop && barnTill(m.id).some(x => x.sida && x !== odrag.n)) return;
+  const b = r.getBoundingClientRect(), t = $('.trad').getBoundingClientRect(), z = document.createElement('span'); z.className = `ozon ${oLay === 'kolumn' ? 'inne' : b.right + 5 * remPx() * oSkala > t.right ? 'van' : ''} ${pa ? 'pa' : ''}`; z.dataset.zon = m.id; z.textContent = 'Stöd'; r.parentElement.append(z);
+}
 function orgMal(e) {
-  rensaMal(); const el = document.elementFromPoint(e.clientX, e.clientY), r = el?.closest?.('a.oruta'), st = !r && el?.closest?.('[data-stam]');
-  if (st) { const m = orgRoll(st.dataset.stam); if (!m || under(odrag.n.id).has(m.id)) return null; alla$(`[data-stam="${m.id}"]`).forEach(x => x.classList.add('mal-stam')); return { m, v: 'linje' }; }
-  if (r) { const m = orgRoll(r.getAttribute('href').split('/')[1]); if (!m || under(odrag.n.id).has(m.id)) return null; const b = r.getBoundingClientRect(), kolumn = !!r.closest('li')?.parentElement.matches('.lodrat,.ostab,.olu');
+  const el = document.elementFromPoint(e.clientX, e.clientY), zon = el?.closest?.('.ozon')?.dataset.zon; rensaMal();
+  const duger = m => m && !under(odrag.n.id).has(m.id);
+  if (zon) { const m = orgRoll(zon), r = $(`.trad a.oruta[href="#org/${zon}"]`); if (!duger(m) || !r) return null; r.classList.add('mal-sida'); visaZon(r, m, true); return { m, v: 'sida' }; }
+  if (el?.closest?.('.otoppzon')) { $('.otoppzon').classList.add('pa'); return { m: null, v: 'rot' }; }
+  const st = el?.closest?.('.trad [data-stam]'), r = st ? null : el?.closest?.('.trad .oboxi')?.querySelector('a.oruta');
+  if (st) { const m = orgRoll(st.dataset.stam); if (!duger(m)) return null; alla$(`[data-stam="${m.id}"]`).forEach(x => x.classList.add('mal-stam')); return { m, v: 'linje' }; }
+  if (r) { const m = orgRoll(r.getAttribute('href').split('/')[1]); if (!duger(m)) return null; const b = r.getBoundingClientRect(), kolumn = oLay === 'kolumn' || !!r.closest('li')?.parentElement.matches('.lodrat,.ostab,.olu');
     const f = kolumn ? (e.clientY - b.top) / b.height : (e.clientX - b.left) / b.width, v = m.fri ? 'under' : f < .28 ? 'fore' : f > .72 ? 'efter' : 'under';
-    r.classList.add('mal-' + (v === 'under' ? 'under' : kolumn ? (v === 'fore' ? 'ovan' : 'nedan') : v)); return { m, v }; }
-  if (el?.closest?.('.orgvanster') && !el.closest('button,input,.olarmen')) { $('.trad')?.classList.add('mal-rot'); return { m: null, v: 'rot' }; }
+    r.classList.add('mal-' + (v === 'under' ? 'under' : kolumn ? (v === 'fore' ? 'ovan' : 'nedan') : v)); visaZon(r, m); return { m, v }; }
+  if (el?.closest?.('.trad')) { $('.trad').classList.add('mal-fri'); return { m: null, v: 'fri', x: e.clientX, y: e.clientY }; }
   return null;
 }
+const malText = d => { const m = d.mal; if (!m) return ''; const r = m.m?.roll || 'rollen'; return m.v === 'fri' ? (d.n.fri ? '' : 'Fri placering') : m.v === 'rot' ? 'Högst upp' : m.v === 'under' ? `Under ${r}` : m.v === 'sida' ? `Stöd till ${r}` : m.v === 'linje' ? `På linjen under ${r}` : `Bredvid ${r}`; };
 $('#sida').addEventListener('pointerdown', e => {
   if (e.button || vag()[0] !== 'org' || oSkarm) return;
   const hd = e.target.closest?.('[data-fh],[data-fny]');
   if (hd) { e.preventDefault(); const [fid, fran] = (hd.dataset.fh ?? hd.dataset.fny + '|+').split('|'); const n = orgRoll(fid); if (n) odrag = { lank: true, n, fran: fran === '+' ? null : fran, x: e.clientX, y: e.clientY, igang: false }; return; }
-  const r = e.target.closest?.('a.oruta'); if (!r) return;
-  const n = orgRoll(r.getAttribute('href').split('/')[1]); if (!n) return;
-  if (oSenast.id === n.id && Date.now() - oSenast.t < 450) { oSenast = {}; e.preventDefault(); oByter = n.id; oTyst = true; setTimeout(() => { oTyst = false; }, 400); rita(); return; } // dubbelklick: byt namn
-  oSenast = { id: n.id, t: Date.now() }; odrag = { n, r, x: e.clientX, y: e.clientY, igang: false, fri: n.fri, fx: n.fx, fy: n.fy };
+  /* Första klicket öppnar panelen och kan flytta trädet, så dubbelklicket känns igen på var musen är */
+  const dubbel = Date.now() - oSenast.t < 450 && Math.hypot(e.clientX - oSenast.x, e.clientY - oSenast.y) < 6 && orgRoll(oSenast.id);
+  const r = e.target.closest?.('a.oruta'); if (!r && !dubbel) return;
+  const n = dubbel || orgRoll(r.getAttribute('href').split('/')[1]); if (!n) return;
+  if (dubbel) { oSenast = {}; e.preventDefault(); oByter = n.id; oTyst = true; setTimeout(() => { oTyst = false; }, 400); rita(); return; } // dubbelklick: byt namn
+  oSenast = { id: n.id, t: Date.now(), x: e.clientX, y: e.clientY }; odrag = { n, r, x: e.clientX, y: e.clientY, igang: false, fri: n.fri && oLay !== 'kolumn' }; if (odrag.fri) { const f = $(`[data-fri="${n.id}"]`); odrag.fx = f.offsetLeft; odrag.fy = f.offsetTop; }
 });
 addEventListener('pointermove', e => {
   if (!odrag) return;
@@ -1460,19 +1486,20 @@ addEventListener('pointermove', e => {
     if (!odrag.igang) { if (Math.hypot(e.clientX - odrag.x, e.clientY - odrag.y) < 5) return; odrag.igang = true; document.body.classList.add('drarorg'); }
     e.preventDefault();
     const stamVid = () => { const st = document.elementsFromPoint(e.clientX, e.clientY).find(x => !x.closest('.ofri.flytt') && x.closest?.('[data-stam]'))?.closest('[data-stam]'), m = st && orgRoll(st.dataset.stam); if (!m || under(odrag.n.id).has(m.id)) return null; alla$(`[data-stam="${m.id}"]`).forEach(x => x.classList.add('mal-stam')); return m; };
-    if (odrag.fri) { const d = $(`[data-fri="${odrag.n.id}"]`); d?.classList.add('flytt'); odrag.n.fx = Math.max(0, Math.round(odrag.fx + (e.clientX - odrag.x) / oSkala)); odrag.n.fy = Math.max(0, Math.round(odrag.fy + (e.clientY - odrag.y) / oSkala)); if (d) { d.style.left = odrag.n.fx + 'px'; d.style.top = odrag.n.fy + 'px'; } rensaMal(); odrag.stam = stamVid(); orgLinjer(); return; }
+    if (odrag.fri) { document.body.classList.add('drarroll'); const d = $(`[data-fri="${odrag.n.id}"]`); if (!d) return; d.classList.add('flytt'); odrag.nx = Math.max(0, odrag.fx + (e.clientX - odrag.x) / oSkala); odrag.ny = Math.max(0, odrag.fy + (e.clientY - odrag.y) / oSkala); d.style.left = odrag.nx + 'px'; d.style.top = odrag.ny + 'px'; odrag.mal = orgMal(e); if (odrag.mal?.v === 'fri') { odrag.mal = null; $('.trad').classList.remove('mal-fri'); } orgLinjer(); return; }
     rensaMal(); const ps = document.elementFromPoint(e.clientX, e.clientY), el = ps?.closest?.('a.oruta'), m = el && orgRoll(el.getAttribute('href').split('/')[1]);
     odrag.mal = m && !under(odrag.n.id).has(m.id) ? m : null; if (odrag.mal) el.classList.add('mal-under'); else { const st = stamVid(); odrag.mal = st ? { stam: st } : null; }
     const T = $('.tradin').getBoundingClientRect(), b = $(`a.oruta[href="#org/${odrag.n.id}"]`)?.getBoundingClientRect(); if (b) orgLinjer([(b.left + b.width / 2 - T.left) / oSkala, (b.bottom - T.top) / oSkala, (e.clientX - T.left) / oSkala, (e.clientY - T.top) / oSkala]);
     return;
   }
-  if (!odrag.igang) { if (Math.hypot(e.clientX - odrag.x, e.clientY - odrag.y) < 6) return; odrag.igang = true; const b = odrag.r.getBoundingClientRect(), g = odrag.r.cloneNode(true); g.className = 'oruta ospoke'; g.removeAttribute('href'); g.style.width = b.width + 'px'; document.body.append(g); odrag.g = g; odrag.r.classList.add('drar'); document.body.classList.add('drarorg'); }
-  e.preventDefault(); odrag.g.style.left = e.clientX + 16 + 'px'; odrag.g.style.top = e.clientY + 16 + 'px'; odrag.mal = orgMal(e);
-  const v = $('.orgvanster'); if (v) { const b = v.getBoundingClientRect(); if (e.clientY > b.bottom - 50) v.scrollTop += 12; else if (e.clientY < b.top + 50) v.scrollTop -= 12; const t = $('.trad'); if (t) { if (e.clientX > b.right - 50) t.scrollLeft += 12; else if (e.clientX < b.left + 50) t.scrollLeft -= 12; } }
+  if (!odrag.igang) { if (Math.hypot(e.clientX - odrag.x, e.clientY - odrag.y) < 6) return; odrag.igang = true; const b = odrag.r.getBoundingClientRect(), g = odrag.r.cloneNode(true); g.className = 'oruta ospoke'; g.removeAttribute('href'); g.style.width = b.width + 'px'; document.body.append(g); odrag.g = g; odrag.r.classList.add('drar'); document.body.classList.add('drarorg', 'drarroll'); }
+  e.preventDefault(); odrag.g.style.left = e.clientX + 16 + 'px'; odrag.g.style.top = e.clientY + 16 + 'px'; odrag.mal = orgMal(e); odrag.g.dataset.h = malText(odrag);
+  const v = $('.orgvanster'); if (v && (!odrag.mal || odrag.mal.v === 'fri')) { const b = v.getBoundingClientRect(); if (e.clientY > b.bottom - 50) v.scrollTop += 12; else if (e.clientY < b.top + 50) v.scrollTop -= 12; const t = $('.trad'); if (t) { if (e.clientX > b.right - 50) t.scrollLeft += 12; else if (e.clientX < b.left + 50) t.scrollLeft -= 12; const tb = t.getBoundingClientRect(); if (e.clientY > tb.bottom - 40) t.scrollTop += 12; else if (e.clientY > tb.top && e.clientY < tb.top + 30) t.scrollTop -= 12; } }
 });
 function orgSlapp(avbryt) {
   const d = odrag; odrag = null; if (!d?.igang) return; oTyst = true; setTimeout(() => { oTyst = false; }, 50);
-  if (d.fri) { document.body.classList.remove('drarorg'); rensaMal(); if (avbryt) { d.n.fx = d.fx; d.n.fy = d.fy; } else if (d.stam) { d.n.fx = d.fx; d.n.fy = d.fy; const u = angerbart(`${d.n.roll} ligger nu på linjen under ${d.stam.roll}.`, 'org'); d.n.fri = false; d.n.under = d.stam.id; d.n.linje = true; d.n.sida = false; d.stam.ihop = false; spara(); rita(); u(); return; } spara(); rita(); return; }
+  document.body.classList.remove('drarroll');
+  if (d.fri) { document.body.classList.remove('drarorg'); rensaMal(); if (avbryt) return rita(); if (d.mal) { orgFlytta(d.n, d.mal.m, d.mal.v); return; } const [a, b] = friPlats(d.n), r = remPx(); d.n[a] = d.nx / r; d.n[b] = d.ny / r; spara(); rita(); return; }
   if (d.lank) { document.body.classList.remove('drarorg'); rensaMal(); if (avbryt) return rita(); const n = d.n, m = d.mal, fore = [...n.stod];
     const k = m && (m.stam ? '~' + m.stam.id : m.id);
     if (m) { if (malRoll(k) === n || n.stod.includes(k) && k !== d.fran) return rita(); n.stod = d.fran ? n.stod.map(x => x === d.fran ? k : x) : [...n.stod, k]; }
@@ -1480,7 +1507,7 @@ function orgSlapp(avbryt) {
     const u = angerbart(m ? `${n.roll} stöttar nu ${malNamn(k)}.` : n.stod.length ? 'Kopplingen är borttagen.' : `${n.roll} stöttar nu hela organisationen.`, 'org'); spara(); rita(); u(); void fore; return; }
   d.g.remove(); d.r.classList.remove('drar'); document.body.classList.remove('drarorg'); rensaMal();
   if (avbryt || !d.mal) return;
-  const { m, v } = d.mal; if (v === 'rot' && !d.n.under) return; if (m === d.n) return;
+  const { m, v } = d.mal; if (v === 'fri') { if (!d.n.fri) orgFri(d.n, d.mal); return; } if (v === 'rot' && !d.n.under && !d.n.fri) return; if (m === d.n) return;
   if (!orgFlytta(d.n, m, v)) toast('En roll kan inte läggas under sig själv eller sina egna underroller.');
 }
 addEventListener('pointerup', () => orgSlapp(false)); addEventListener('pointercancel', () => orgSlapp(true));
@@ -2343,10 +2370,10 @@ function vOversikt() {
   <section class="falt prog"><header><h2>Schema</h2><span>Färgen visar artistanalysen, röd väntas dra mest publik</span>${tlNav()}<a class="knapp" href="#schema">Ändra schema</a></header><div class="tidram">${tidslinje(nu)}</div></section>
   <div class="tre"><section class="falt arenden"><header><h2>Öppna ärenden</h2><span>${ar.length || ''}</span><a class="knapp mer" href="#arenden" hidden></a><a class="knapp" href="#arenden">Alla ärenden</a></header><div class="fit lista">${ar.map(arRad).join('') || '<p class="tom">Inga öppna ärenden. Tryck på Nytt ärende när något kommer in.</p>'}</div></section>
   <section class="falt hall"><header><h2>Att göra</h2>${(n => n ? `<span class="hsnart">${n} snart</span>` : '')(hp.filter(h => hallSnart(h, nu)).length)}<span class="mer" hidden></span><a class="knapp" href="#schema/hall">Ändra</a></header><div class="fit">${hp.map(h => { const s = ms(h.tid) < nu - MIN, sn = !s && hallSnart(h, nu); return `<div class="it hp2 ${s ? 'sen' : ''} ${sn ? 'snart blink' : ''}"><button class="bock" data-hklar="${h.id}" aria-label="Klart: ${esc(h.namn)}"></button><time>${klDag(ms(h.tid))}</time><span title="${esc(h.info || '')}"><b>${esc(h.namn)}</b><small>${esc(h.ansv)}${h.ansv ? ', ' : ''}${omTid(ms(h.tid))}${h.slut ? `, till ${kl(ms(h.slut))}` : ''}${h.info ? ` · ${esc(h.info.length > 70 ? h.info.slice(0, 68) + '…' : h.info)}` : ''}</small></span></div>`; }).join('') || '<p class="tom">Inget kvar att göra i schemat.</p>'}</div></section>
-  <section class="falt res"><header><h2>I tjänst nu</h2><span class="mer" hidden></span><a class="knapp" href="#org">Organisation</a></header><div class="fit">${tjanst().map(n => `<div class="it tj"><span><b>${esc(n.roll)}</b><small>${bemannad(n).map(p => esc([p.namn, p.tel].filter(Boolean).join(' '))).join(', ')}</small></span>${n.kanal ? `<em>${esc(n.kanal)}</em>` : ''}</div>`).join('') || '<p class="tom">Ingen roll är bemannad just nu. Fyll i arbetspass under Organisation.</p>'}</div></section></div>`;
+  <section class="falt res"><header><h2>Vem har rollen</h2><span class="mer" hidden></span><a class="knapp" href="#org">Organisation</a></header><div class="fit">${tjanst().map(n => `<div class="it tj"><span><b>${esc(n.roll)}</b><small>${esc([n.namn, n.tel].filter(Boolean).join(' '))}</small></span>${n.kanal ? `<em>${esc(n.kanal)}</em>` : ''}</div>`).join('') || '<p class="tom">Inga namn är ifyllda. Fyll i vem som har rollen under Organisation.</p>'}</div></section></div>`;
 }
-/* Roller med någon i tjänst just nu, i organisationens ordning. Externa parter visas inte. */
-const tjanst = () => S.org.filter(n => !ext(n) && bemannad(n).length);
+/* Roller med namn ifyllt, i organisationens ordning. Externa parter visas inte. */
+const tjanst = () => S.org.filter(n => !ext(n) && harNamn(n));
 function arRad(a) {
   const f = forsenad(a), s = a.logg.at(-1)?.text || '';
   return `<a class="it ar ${a.prio === 'Hög' ? 'hog' : ''} ${f ? 'sen' : ''}" href="#arende/${a.id}"><span class="nr">${a.nr}</span>${ikonFor(rutin(a.rutin))}<span class="vd"><b>${esc(a.typ)}${a.plats ? ', ' + esc(a.plats) : ''}</b><small>${esc(s)}</small></span><span class="st">${a.prio === 'Hög' ? '<u>Hög</u> ' : ''}${esc(a.stat)}<small>${a.folj ? `följ upp ${kl(ms(a.folj))}` : `${sedan(ms(a.upd))} sedan`}</small></span></a>`;
@@ -2461,11 +2488,11 @@ function rita(tyst) {
   const [v, i] = vag(), f = document.activeElement, skriver = f && $('#sida').contains(f) && /INPUT|TEXTAREA|SELECT/.test(f.tagName);
   ritaRad(); if (tyst && nere) { vantar = true; return; } if (tyst && (skriver || (v && !['arende', 'arenden', 'org'].includes(v)))) return;
   const duk = $('#duk'); if (duk) { ed.x = rutt === forra ? duk.scrollLeft : 0; ed.y = rutt === forra ? duk.scrollTop : 0; }
-  const nyckel = rutt, samma = nyckel === forra, y = $('#sida').scrollTop, ly = $('.lista')?.scrollTop, hy = $('.dhoger')?.scrollTop;
+  const nyckel = rutt, samma = nyckel === forra, y = $('#sida').scrollTop, ly = $('.lista')?.scrollTop, hy = $('.dhoger')?.scrollTop, orull = ['.orgvanster', '.orgpanel'].map(q => $(q)?.scrollTop);
   const fk = samma && f && $('#sida').contains(f) ? (f.id ? '#' + f.id : [...f.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('')) : '', rid = f?.closest?.('[data-id]')?.dataset.id;
   matt(); const delad = form === 'bred' && innerWidth >= 1500 && ['nytt', 'arende', 'rutin'].includes(v) && (v !== 'arende' || arende(i)); document.body.classList.toggle('dela', delad);
   try { $('#sida').innerHTML = delad ? `<div class="delad"><div class="dvanster">${vOversikt()}</div><div class="dhoger"><a class="dstang" href="#oversikt">Stäng</a>${VY[v](i)}</div></div>` : (VY[v] || vOversikt)(i); if (delad && v === 'arende') $(`.dvanster a.ar[href="#arende/${CSS.escape(i)}"]`)?.classList.add('aktiv'); } catch (f) { console.error(f); $('#sida').innerHTML = '<div class="inre"><h1>Sidan gick inte att visa</h1><p class="ing">Dina uppgifter är kvar. Gå till översikten, eller spara en fil under Inställningar.</p></div>'; return; } document.title = `${oppna().length ? `(${oppna().length}) ` : ''}${FLIKAR.find(x => x[0] === v)?.[1] || (v === 'arende' ? 'Ärende ' + (arende(i)?.nr ?? '') : 'Sambandscentral')}`;
-  ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') orgEfter(); if (!v) passa(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
+  ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') { orgEfter(); const [a, b] = orull; if (a && $('.orgvanster')) $('.orgvanster').scrollTop = a; if (b && samma && $('.orgpanel')) $('.orgpanel').scrollTop = b; } if (!v) passa(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
   else { $('#sida').scrollTop = 0; if (v === 'nytt') $('#nplats').focus(); if (v === 'schema' && i) $('#' + CSS.escape(i))?.scrollIntoView(); }
   forra = nyckel;
 }
@@ -2500,7 +2527,7 @@ function klick(e) {
   if ('export' in d) return ladda(`sambandscentral-${stampel()}.json`, JSON.stringify(S, null, 1), 'application/json');
   if ('raddad' in d) return ladda(`raddad-${stampel()}.json`, localStorage.getItem('sambandsskarm-raddad'), 'application/json');
   if ('import' in d) return $('#fil').click();
-  if ('tom' in d) { const u = angerbart('Allt är tömt.'), o = S; S = { ...tomt(), inst: { ...o.inst, start: '' }, rutiner: o.rutiner, org: o.org.map(n => ({ ...n, res: '', pass: [] })) }; klar(); return u(); }
+  if ('tom' in d) { const u = angerbart('Allt är tömt.'), o = S; S = { ...tomt(), inst: { ...o.inst, start: '' }, rutiner: o.rutiner, org: o.org.map(n => ({ ...n, res: '', namn: '', tel: '' })) }; klar(); return u(); }
   if ('ex' in d) { const u = angerbart('Exempeldata har ersatt dina uppgifter.'), o = S; S = { ...exempel(), rutiner: o.rutiner }; S.arenden.forEach(a => { if (!steget(a.guide)) a.guide = null; }); klar(); return u(); }
   if ('hamta' in d) { b.textContent = 'Hämtar…'; hamta(true).then(() => rita()); }
 }

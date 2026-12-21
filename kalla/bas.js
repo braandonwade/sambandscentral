@@ -37,9 +37,9 @@ function exempel() {
   const h = (namn, m, ansv) => s.hall.push({ id: id(), namn, tid: t(m), ansv, klar: '' });
   h('Kontrollera utryckningsvägar', -15, 'Väktare'); h('Flytta ordningsvakter till Mimerscenen', 15, 'Vaktchef'); h('Avstämning med Polisen', 45, 'Säkerhetschef');
   h('Stoppa insläpp vid full publik', 60, 'Publikvärdar'); h('Byt batterier i radio', 90, 'Operatör'); h('Skiftbyte ordningsvakter', 150, 'Vaktchef'); h('Serveringen stänger', 225, 'Arrangör');
-  s.org = grundOrg(); const p = (roll, namn, tel, a, e, kanal) => { const x = s.org.find(q => q.roll === roll); if (kanal) x.kanal = kanal; x.pass.push({ id: id(), namn, tel, a: a == null ? '' : t(a), e: e == null ? '' : t(e) }); };
-  p('Arrangör', 'Maria Holm', '070-100 10 01', null, null); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02', -360, 60, 'Ledning 1'); p('Säkerhetschef', 'Sara Berg', '070-100 10 03', 60, 600); p('Operatörer', 'Ali Nordin', '070-100 10 04', -240, 120, 'Samband 1');
-  p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05', null, null, 'Ordning 1'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06', null, null, 'Värdar 1'); p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07', null, null, 'Sjukvård 1'); p('Scen', 'Kim Strand', '070-100 10 08', null, null); s.org.find(q => q.roll === 'Polisens insatschef').kanal = 'Polis 1';
+  s.org = grundOrg(); const p = (roll, namn, tel, kanal) => { const x = s.org.find(q => q.roll === roll); if (kanal) x.kanal = kanal; x.namn = namn; x.tel = tel; };
+  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02', 'Ledning 1'); p('Operatörer', 'Ali Nordin', '070-100 10 04', 'Samband 1');
+  p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05', 'Ordning 1'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06', 'Värdar 1'); p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07', 'Sjukvård 1'); p('Scen', 'Kim Strand', '070-100 10 08'); s.org.find(q => q.roll === 'Polisens insatschef').kanal = 'Polis 1';
   const a = (rutin, typ, plats, besk, anm, prio, stat, o, u, folj, res, steg, logg) => s.arenden.push({ id: id(), nr: s.nr++, rutin, typ, plats, besk, anm, prio, stat, oppnad: n(o), upd: n(u), folj: folj == null ? '' : n(folj), res, logg: logg.map(([m, text]) => ({ tid: n(m), text })), guide: steg && { r: rutin, s: steg, vag: [], gjort: {} } });
   a('teknik', 'El eller teknik', 'Stora torget', 'Elverk 2 stannar', 'Telefon', 'Medel', 'Väntar', -48, -24, -9, {}, 'atgard', [[-48, 'Ärendet öppnat'], [-24, 'Site meddelad, tekniker väntar på reservdel']]);
   a('sjuk', 'Sjuk eller skadad', 'Mimerscenen, höger sida', 'Person har ramlat', 'Radio', 'Hög', 'Pågår', -6, -4, 3, {}, 'allvarlig', [[-6, 'Ärendet öppnat'], [-4, 'Röda korset meddelat']]);
@@ -55,6 +55,11 @@ const GAMMAL_BRAK = 1704008085;
 const GAMMAL_BRAND = 1812872793;
 const arId = v => typeof v === 'string' && /^\w+$/.test(v);
 /* Ser till att en inläst fil eller äldre data har rätt form */
+/* Tidigare hade varje roll arbetspass. Alla namn som fanns där följer med, så att inget försvinner. */
+function namnFranPass(n) {
+  const v = Array.isArray(n.pass) ? n.pass.filter(Boolean) : [], alla = k => [...new Set(v.map(x => String(x[k] || '').trim()).filter(Boolean))].join(', '); delete n.pass;
+  if (!n.namn && !n.tel) { n.namn = alla('namn'); n.tel = alla('tel'); }
+}
 function stada(x) {
   if (!x || typeof x !== 'object' || !Array.isArray(x.spel) || !Array.isArray(x.arenden)) return null;
   /* En rutin som inte är ändrad sparas bara med sitt id och hämtas från koden */
@@ -76,7 +81,7 @@ function stada(x) {
   s.hall.forEach(h => { h.pam = h.pam === '' || h.pam == null || !(+h.pam >= 0) ? '' : Math.round(+h.pam); });
   s.aska = s.aska && [0, 1, 2, 3, 4].includes(+s.aska.niva) ? { niva: +s.aska.niva, tid: String(s.aska.tid || '') } : { niva: 0, tid: '' }; s.inst.vind = +s.inst.vind > 0 ? +s.inst.vind : '';
   s.op = s.op && typeof s.op === 'object' ? { ini: String(s.op.ini || '').slice(0, 6), sedan: String(s.op.sedan || '') } : { ini: '', sedan: '' }; s.pass = Array.isArray(s.pass) ? s.pass.filter(p => p && p.ini).map(p => ({ ini: String(p.ini).slice(0, 6), fran: String(p.fran || ''), till: String(p.till || '') })) : [];
-  s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; n.fx = isFinite(n.fx) && n.fx !== null ? Math.max(0, +n.fx) : null; n.fy = isFinite(n.fy) && n.fy !== null ? Math.max(0, +n.fy) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; n.pass = (Array.isArray(n.pass) ? n.pass : []).filter(p => p && typeof p === 'object').map(p => ({ id: arId(p.id) ? p.id : id(), namn: String(p.namn ?? ''), tel: String(p.tel ?? ''), a: String(p.a ?? ''), e: String(p.e ?? '') })); });
+  s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res', 'namn', 'tel']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; delete n.fx; delete n.fy; for (const k of ['bx', 'by', 'sx', 'sy']) n[k] = isFinite(n[k]) && n[k] !== null ? Math.max(0, +n[k]) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; namnFranPass(n); });
   s.rutiner.forEach(r => { r.steg = (Array.isArray(r.steg) ? r.steg : []).filter(n => n && arId(n.id)); r.steg.forEach(n => { for (const k of ['g', 'r', 'a']) n[k] = Array.isArray(n[k]) ? n[k] : []; n.g = n.g.map(t => String(t ?? '')); n.r = n.r.filter(t => typeof t === 'string'); n.a = n.a.filter(Array.isArray); n.gi = n.g.map((_, i) => arId(n.gi?.[i]) ? n.gi[i] : String(i)); }); }); s.rutiner = s.rutiner.filter(r => r.steg.length); if (!s.rutiner.length) s.rutiner = t.rutiner;
   /* Nya rutiner ersätter de gamla om ingen har ändrat dem, annars läggs de bredvid */
   const ersatt = (rid, gammal, namn, ikon) => { const i = s.rutiner.findIndex(q => q.id === rid), m = t.rutiner.find(q => q.id === rid); if (i < 0 || avtryck(s.rutiner[i]) !== gammal) s.rutiner.push({ ...m, id: rid + '2', namn, ikon }); else s.rutiner[i] = { ...m, ikon: s.rutiner[i].ikon }; };
@@ -86,7 +91,7 @@ function stada(x) {
   if (rv < 6) ersatt('saknad', GAMMAL_SAKNAD, 'Någon saknas, nytt förslag', 'search');
   if (rv === 6) ersatt('saknad', SAKNAD_6, 'Någon saknas, nytt förslag', 'search');
   if (rv < 11 && (q => !q || avtryck(q) !== avtryck(t.rutiner.find(m => m.id === 'vader')))(s.rutiner.find(q => q.id === 'vader'))) ersatt('vader', GAMMAL_VADER, 'Åska, vind, skyfall eller värme, nytt förslag', 'cloud-lightning');
-  if (rv < 8 && Array.isArray(s.org) && s.org.length && [GAMLA_GRUND, GAMLA_GRUND.replace('|Kommunikatör', '')].includes(s.org.map(n => n?.roll).join('|')) && (s.exempel || !s.org.some(n => n?.pass?.some(p => p?.namn || p?.tel)))) s.org = grundOrg(s.resurser || []); // orörd grundorganisation: byt till festivalens organisation
+  if (rv < 8 && Array.isArray(s.org) && s.org.length && [GAMLA_GRUND, GAMLA_GRUND.replace('|Kommunikatör', '')].includes(s.org.map(n => n?.roll).join('|')) && (s.exempel || !s.org.some(n => n?.namn || n?.tel))) s.org = grundOrg(s.resurser || []); // orörd grundorganisation: byt till festivalens organisation
   if (rv < 9 && Array.isArray(s.org)) { const sak = s.org.find(n => n?.roll === 'Säkerhetschef'); if (sak) s.org.forEach(n => { if (n && n.under === sak.id && !('sida' in n) && ['Biträdande säkerhetschef', 'Stabschef trygghets- och ledningscentral', 'Tjänsteman i beredskap'].includes(n.roll)) n.sida = true; }); } // stödfunktioner som i säkerhetsorganisationen
   if (rv < 10 && Array.isArray(s.org)) s.org.forEach(n => { if (n && !n.fri && /^(stabschef )?trygghets- och ledningscentral$/i.test(String(n.roll).trim())) { n.fri = true; n.under = ''; n.sida = false; n.stod = []; } }); // trygghets- och ledningscentralen stöttar hela organisationen
   if (rv < 7 && !s.inst.platser['farliga platser i området']) s.inst.platser['farliga platser i området'] = 'Svartån';
