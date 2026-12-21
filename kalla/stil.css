@@ -42,14 +42,12 @@ nav em{font-style:normal;font-weight:700;background:var(--ice);color:var(--ink);
 .tid{flex:1;display:grid;grid-template-columns:10rem 1fr;grid-template-rows:1.5rem;grid-auto-rows:1fr;min-height:0;position:relative}
 .halv .tid{grid-template-columns:8rem 1fr}.smal .tid{grid-template-columns:6rem 1fr}
 .namn{display:flex;align-items:center;font-size:1.1rem;font-weight:600;line-height:1.1;overflow:hidden}.namn.sv{font-weight:400;color:var(--ice);font-size:1rem}
-.bana{position:relative;margin:.16rem 0;background:var(--b1);overflow:hidden;min-width:0}.bana.ljus{background:none}
+.bana{position:relative;margin:.16rem 0;background:var(--b1);overflow:hidden;min-width:0}
 .axel{position:relative}.axel i{position:absolute;font-style:normal;color:var(--ice);transform:translateX(-50%)}.axel i.sol{color:var(--gul);background:var(--navy);padding:0 .3rem;z-index:1}
 .gig{position:absolute;top:0;bottom:0;padding:0 .6rem;display:flex;align-items:center;gap:.55rem;overflow:hidden;white-space:nowrap;color:#06203f;border-right:.2rem solid var(--navy);text-decoration:none}
 .gig>*{position:relative;z-index:4}.gig b{font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;flex:none;max-width:100%}.gig span{font-size:.98rem;font-weight:500;flex:none}
 .gig.rod{background:var(--rod);color:#fff}.gig.org{background:var(--org)}.gig.gul{background:var(--gulk)}.gig.gron{background:var(--gron)}.gig.ej{background:var(--ice2)}.gig.slut{background:var(--b3);color:var(--ice)}
 .inget{height:100%;display:flex;align-items:center;padding-left:.6rem;color:var(--ice)}
-.topp{position:absolute;top:.15rem;bottom:.15rem;background:repeating-linear-gradient(115deg,var(--gul) 0 .3rem,transparent .3rem .6rem)}
-.tt{position:absolute;top:50%;transform:translateY(-50%);padding:0 .5rem;font-weight:600;color:var(--gul);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tt.v{text-align:right}
 .nu{position:absolute;top:1.5rem;bottom:0;width:.22rem;background:#fff;z-index:3}.nu::before{content:"nu";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);font-weight:700;padding:0 .45rem;line-height:1.45rem}
 
 .tre{flex:1;min-height:0;display:grid;grid-template-columns:1.75fr 1.15fr .95fr}
@@ -451,9 +449,10 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 /* Påminnelse under Att göra: blinkar strax innan det är dags */
 .hp2.snart{background:var(--gulk);color:var(--ink);margin:0 -.6rem;padding-inline:.6rem;border-radius:.2rem}.hp2.snart small{color:inherit}.hp2.snart .bock{border-color:currentColor}
 .hp2.blink{animation:hblink 1s steps(1,end) infinite}
-@keyframes hblink{50%{background:transparent;color:#fff;box-shadow:inset 0 0 0 .18rem var(--gulk)}}
+@keyframes hblink{50%{background:var(--b3);color:#fff}}
+.hall .fit{margin-inline:-.6rem;padding-inline:.6rem}
 .hp2.blink:hover{animation-play-state:paused}
-.hsnart{background:var(--gulk);color:var(--ink);font-weight:700;padding:.05rem .5rem;border-radius:.2rem;animation:hblink 1s steps(1,end) infinite}
+.falt>header .hsnart{font-size:.95rem;background:var(--gulk);color:var(--ink);font-weight:700;padding:.05rem .5rem;border-radius:.2rem;animation:hblink 1s steps(1,end) infinite}
 @media (prefers-reduced-motion:reduce){.hp2.blink,.hsnart{animation:none;outline:.2rem solid #fff}}
 
 /* ---------- Organisationsträdet: lagkort ---------- */

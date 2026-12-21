@@ -169,11 +169,6 @@ function solned(d) { // solnedgång enligt den vanliga solekvationen
 /* En hållpunkt under Att göra påminner (blinkar) ett antal minuter innan den ska göras */
 const hallPam = h => h.pam === '' || h.pam == null ? (+S.inst.hallpam >= 0 ? +S.inst.hallpam : 10) : +h.pam;
 const hallSnart = (h, nu) => { const t = ms(h.tid); return !h.klar && hallPam(h) > 0 && nu >= t - hallPam(h) * MIN && nu < t; };
-function toppar() {
-  const m = (+S.inst.marginal || 20) * MIN, g = S.spel.filter(x => ['gul', 'org', 'rod'].includes(x.klass) && ms(x.e)).sort((a, b) => ms(a.e) - ms(b.e)), ut = []; let gr = [];
-  const klar = () => { if (!gr.length) return; const sc = new Set(gr.map(x => x.sc)); if (sc.size > 1 || gr.some(x => x.klass === 'rod')) ut.push({ a: ms(gr[0].e), e: ms(gr.at(-1).e) + 20 * MIN, sc: [...sc].map(i => S.scener.find(q => q.id === i)?.namn || 'Okänd scen'), antal: gr.every(x => num(x.antal)) ? gr.reduce((s, x) => s + num(x.antal), 0) : null }); gr = []; };
-  g.forEach(x => { if (gr.length && ms(x.e) - ms(gr[0].e) > m) klar(); gr.push(x); }); klar(); return ut;
-}
 const SYM = ['', 'Klart', 'Mest klart', 'Växlande molnighet', 'Halvklart', 'Molnigt', 'Mulet', 'Dimma', 'Lätta regnskurar', 'Regnskurar', 'Kraftiga regnskurar', 'Åskskurar', 'Lätta byar av regn och snö', 'Byar av regn och snö', 'Kraftiga byar av regn och snö', 'Lätta snöbyar', 'Snöbyar', 'Kraftiga snöbyar', 'Lätt regn', 'Regn', 'Kraftigt regn', 'Åska', 'Lätt snöblandat regn', 'Snöblandat regn', 'Kraftigt snöblandat regn', 'Lätt snöfall', 'Snöfall', 'Ymnigt snöfall'];
 const VADER = ['nord', 'nordost', 'ost', 'sydost', 'syd', 'sydväst', 'väst', 'nordväst'];
 
