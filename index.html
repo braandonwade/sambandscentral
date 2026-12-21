@@ -14,7 +14,7 @@
 if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 21.53'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 22.22'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -632,6 +632,26 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .smal .flinje li{grid-template-columns:3.8rem 1rem minmax(0,1fr) auto;gap:.5rem}
 @media print{.dagrub{position:static}}
 .smal .opknapp .lang{display:none}
+
+/* Sambandsplanen */
+.sblage{background:var(--ice);padding:.7rem 1rem;margin:.3rem 0 1rem;display:flex;flex-wrap:wrap;gap:.1rem .9rem;align-items:baseline}.sblage>b{font-size:1.15rem;flex:1 0 100%}.sblage.obs{background:var(--gul)}.sblage ul{margin:0;list-style:none}.sblage li+li{margin-top:.2rem}.sblage a{font-weight:600}.sblage .btn{text-decoration:none}.sbkn{margin-left:auto}
+.sbram{overflow-x:auto}.sbt{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;min-width:calc(23rem + var(--kol)*5.9rem)}.sbk1{width:14.5rem}.sbk2{width:10.5rem}
+.sbt button{background:none;border:0;padding:0;width:100%;height:100%;display:block;color:inherit}
+.sbt thead th{vertical-align:top;padding:0;border-bottom:1px solid #c9d6e3;position:sticky;top:0;background:#fff;z-index:3}.sbt thead th[style]{border-top:.45rem solid var(--tg)}.sbt thead button{padding:.45rem .3rem .4rem;font-weight:400;line-height:1.2}.sbt thead button:hover{background:var(--gul)}.sbt thead b{display:block;font-size:1.04rem;overflow-wrap:anywhere}.sbt thead small,.sbt thead em{display:block;font-size:.88rem;font-style:normal}.sbt thead em{opacity:.75}
+.sbt tbody th{text-align:left;font-weight:600;border-bottom:1px solid #dbe5ee;position:sticky;left:0;background:#fff;z-index:2;padding:0}.sbt tbody th button{text-align:left;padding:.3rem .5rem;font-weight:600;line-height:1.15;min-height:2.3rem}.sbt tbody th small{display:block;font-weight:400;font-size:.9rem;opacity:.8}.sbt tbody th button:hover{background:var(--ice)}
+.sbt td{border-bottom:1px solid #dbe5ee;position:relative;padding:0;height:2.3rem;text-align:center}.sbt td:not(.sbst):nth-child(even){background:#f4f9fc}.sbt td:not(.sbst):hover{background:var(--gul)}
+.sbt td.lv::before,.sbt td.lh::after{content:'';position:absolute;top:50%;border-top:3px solid #b5cfe2;margin-top:-1.5px;pointer-events:none}.sbt td.lv::before{left:0;right:50%}.sbt td.lh::after{left:50%;right:0}
+.sbt i,.sbforkl i{display:inline-block;width:1.15rem;height:1.15rem;border-radius:50%;position:relative;z-index:1;vertical-align:middle;border:3px solid transparent}.sbt i.t,.sbforkl i.t{background:var(--tg);border-color:var(--tg)}.sbt i.l,.sbforkl i.l{background:#fff;border-color:var(--tg)}.sbt td button:hover i:not(.t):not(.l){border:2px dashed var(--b3)}
+.sbt .sbst{text-align:left;font-size:.95rem;line-height:1.15;padding:.2rem .3rem .2rem .7rem}.sbt .sbtfn{white-space:normal;text-align:left;line-height:1.1;width:auto;height:auto;display:inline-block;padding:.15rem .5rem;border:1px dashed var(--navy);font-size:.92rem;border-radius:.2rem}.sbt .sbtfn.ok{border:0;background:var(--ice)}.sbt .sbtfn.obs{border:0;background:var(--gulk);font-weight:600}
+.sbt tr.sn th button,.sbt tr.sn td:not(.sbst) button,.sbt tr.sn td::before,.sbt tr.sn td::after{opacity:.35}.sbt tr.sd th{background:var(--ice)}.sbt tr.sd .sbst{font-weight:600}.sbt tr.sv th,.sbt tr.sv td,.sbt tr.sv td:not(.sbst):nth-child(even){background:var(--gul)}.sbt tr.straff th{background:var(--gul)}
+.sbt .sbext tr:first-child th{position:static;padding:1rem .5rem .3rem;font-size:1.1rem}
+.sbforkl{margin-top:.8rem;display:flex;gap:.3rem 1.3rem;flex-wrap:wrap}.sbhj{opacity:.8}.sbtitel{display:none}
+.sbpanel{border:0;background:#fff;padding:.7rem .8rem .2rem;margin:.2rem 0 .9rem}.sbpanel legend{float:left;width:100%;font-weight:700;margin-bottom:.4rem}.sbpanel label:not(.ochk){clear:both;display:grid;grid-template-columns:minmax(0,1fr) 11.5rem;align-items:center;gap:.6rem;margin-bottom:.35rem;font-weight:500}.sbpanel select{padding:.3rem .4rem}.sbpanel .ochk{clear:both;margin:.5rem 0}
+.oruta .kan{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbt th,.sbt td,.sbt button{white-space:normal;overflow-wrap:break-word}.sbt .nw{white-space:nowrap}.sbt thead small{padding:0 .15rem}.sbt tbody tr.sv th,.sbt tbody tr.sv th button:hover{background:var(--gul)}
+.halv .otopp .osok input{width:8.2rem}.halv .otopp .btn{padding-inline:.52rem}.halv .otopp .ozoom .ozv{min-width:3.5rem}
+.bred .sbk1{width:20rem}.bred .sbk2{width:18rem}
+@media print{.orgsida:has(.sbt){page:orgs}.sblage,.sbhj,.sbtfn:not(.ok):not(.obs){display:none!important}.sbram{overflow:visible}.sbt{min-width:0;font-size:.8rem;zoom:.9}.sbk1{width:16.5rem!important}.sbk2{width:7.5rem!important}.sbt thead b{font-size:.92rem}.sbt thead button{padding:.25rem .1rem}.sbt thead th,.sbt tbody th{position:static}.sbtitel{display:block;font-weight:600;margin:.2rem 0 .8rem}.sbt td,.sbt tbody th button{height:auto;min-height:0;padding-block:.14rem}.sbt tbody th small{display:inline;margin-left:.4rem}.sbt i{width:.9rem;height:.9rem}.sbt tr{break-inside:avoid}.sbt .sbext tr:first-child th{padding-top:.5rem}.sbt,.sbt *,.sbforkl *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -639,7 +659,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-21 21.53';
+const VERSION = '2026-12-21 22.22';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -874,7 +894,7 @@ const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 function tomt() {
   return { v: 3, rv: 11, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
     inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
-    scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
+    scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), talgrupper: nyaTalgrupper(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 const avtryck = r => { let h = 5381; for (const c of JSON.stringify([r.namn, r.steg.map(n => [n.id, n.f || '', n.h || '', n.g, n.s || '', n.p || '', n.r, String(n.t || ''), n.a])])) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h; };
 const SAKNAD_6 = 966647067;
@@ -899,7 +919,7 @@ function stada(x) {
     const R = { 'Sjukvård': 'sjuk', Ordning: 'brak', Brand: 'brand', 'Trängsel': 'trangsel', 'Borttappat barn': 'saknad', Teknik: 'teknik', Trafik: 'trafik', 'Väder': 'vader' };
     let nr = 1; x = { ...x, v: 3, rutiner: t.rutiner, hall: x.hall, resurser: (x.resurser || []).map(r => ({ ...r, ur: Math.max(0, hel(r.tot) - hel(r.lediga)), kontakt: '' })), arenden: x.arenden.filter(Boolean).map(a => ({ id: a.id, nr: nr++, typ: a.typ, rutin: R[a.typ] || 'ovrigt', plats: a.plats, besk: a.not, prio: a.prio, stat: a.stat === 'Avslutad' ? 'Avslutat' : a.stat === 'Väntar på åtgärd' ? 'Väntar' : a.stat, oppnad: a.oppnad, upd: a.upd, logg: [{ tid: a.oppnad, text: 'Ärendet öppnat' }] })), nr };
   }
-  const rv = x.rv || 1, s = { ...t, ...x, rv: 11 }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
+  const rv = x.rv || 1, s = { ...t, ...x, rv: 11, talgrupper: x.talgrupper }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
   if (!Array.isArray(x.org)) s.org = grundOrg(Array.isArray(s.resurser) ? s.resurser.filter(r => r && typeof r.namn === 'string') : []);
   for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'logg', 'utrop', 'scenarier', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
   s.spel.forEach(g => { if (!(g.klass in KLASS)) g.klass = ''; });
@@ -927,6 +947,7 @@ function stada(x) {
   /* Verktyget används för alla slags evenemang. Byter bara grundtexterna, inte sådant som någon har skrivit själv. */
   s.rutiner.forEach(r => r.steg.forEach(n => { if (typeof n.s === 'string') n.s = n.s.replaceAll('ringer från festivalens sambandscentral', 'ringer från evenemangets sambandscentral').replaceAll('] under festivalen. [', '] under evenemanget. [').replaceAll('] under festivalen. Senast', '] under evenemanget. Senast'); }));
   s.org.forEach(n => { if (n.ansvar === 'Leder festivalen och ansvarar för programmet.') n.ansvar = 'Leder evenemanget och ansvarar för programmet.'; if (n.alias === 'Festivalledning' && !JSON.stringify(s.rutiner).includes('Festivalledning')) n.alias = 'Evenemangsledning'; });
+  stadaSamband(s); exSamband(s, x);
   if (rv < 7 && !s.inst.platser['farliga platser i området']) s.inst.platser['farliga platser i området'] = 'Svartån';
   if (rv < 2) { // namn på stegen, och nytt innehåll i steget för medvetslös om ingen har ändrat det
     const g = { brand: { lage: 'Det brinner, rädda och larma', sprider: 'Branden går inte att släcka', vanta: 'Väntar på räddningstjänsten', slackt: 'Branden är släckt' }, brak: { pagar: 'Pågår bråket?', ingrip: 'Ordningsvakter ingriper', skada: 'Kontrollera skador', efter: 'Avslut efter bråk' }, pdv: { led: 'Polisen leder insatsen', led2: 'Insatsen pågår' }, saknad: { direkt: 'Barn eller sårbar vuxen, polisen direkt', sok: 'Sökning i området', eskalera: 'Inte hittad, polisen leder', hittad: 'Personen är hittad' } };
@@ -1171,7 +1192,7 @@ function edPek(e) {
 /* ---------- Organisation ---------- */
 /* Varje roll har en plats i trädet (under), ansvar, mandat, talgrupp och vem som har rollen.
    Alias är andra namn som rutinerna kan använda för rollen. */
-const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', res: '', extern: false, sida: false, linje: false, fri: false, bx: null, by: null, sx: null, sy: null, stod: [], ihop: false, namn: '', tel: '', ...x });
+const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', tg: {}, tfnNas: false, res: '', extern: false, sida: false, linje: false, fri: false, bx: null, by: null, sx: null, sy: null, stod: [], ihop: false, namn: '', tel: '', ...x });
 /* Grundorganisationen följer evenemangets organisation och säkerhetsorganisationen */
 const GAMLA_GRUND = 'Festivalledning|Säkerhetschef|Operatör|Ordningsvakter|Väktare|Publikvärdar|Sjukvård|Fältande socialsekreterare|Scenansvarig|Teknik|Kommunikatör|Samverkan|Polisens insatschef|Räddningstjänsten|TiB';
 function grundOrg(resurser = []) {
@@ -1232,7 +1253,7 @@ let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 
 const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, n.namn, n.tel].some(x => String(x || '').toLowerCase().includes(q)); };
 function ruta(n, vald) {
   const vem = harNamn(n) ? `<span class="vem"><b>${esc(n.namn || 'Namn saknas')}</b>${n.tel ? ` <span class="nw">${esc(n.tel)}</span>` : ''}</span>` : '';
-  const rad = n.kanal ? `<span class="kan">${esc(n.kanal)}</span>` : '';
+  const rad = n.kanal ? `<span class="kan" title="${esc(n.kanal)}">${esc(kanKort(n))}</span>` : '';
   const led = barnTill(n.id).length > 0, tomt = !led && !ext(n) && !harNamn(n) ? '<i class="otom" title="Inget namn ifyllt"></i><span class="sr">Inget namn ifyllt</span>' : '';
   const kl_ = `oruta ${led ? 'ledare' : ''} ${n.under || n.fri ? '' : 'topp'} ${tomt ? 'tomro' : ''} ${n.id === vald ? 'vald' : ''} ${ext(n) ? 'ext' : ''} ${oSok ? (traff(n) ? 'traff' : 'dim') : ''}`;
   if (oByter === n.id) return `<div class="${kl_}"><input id="onamn" class="onamn" value="${esc(n.roll)}" maxlength="60" aria-label="Rollens namn" autocomplete="off">${vem}${rad}</div>`;
@@ -1270,10 +1291,10 @@ function vOrg(i) {
   const egna_ = rotter().filter(x => !ext(x)), huvud = egna_.length ? egna_ : rotter(), sido = egna_.length ? rotter().filter(ext) : [];
   const trad = S.org.length ? `<div class="tradram"><div class="otoppzon">Släpp här för att lägga rollen högst upp</div><div class="trad"><div class="tradin ${oLay}"><ul class="ohuvud">${huvud.map(x => gren(x, i, sett, visa)).join('')}</ul>${sido.length ? `<ul class="osido">${sido.map(x => gren(x, i, sett, visa)).join('')}</ul>` : ''}${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
   const verktyg = oSkarm ? `<button class="btn liten" data-oskarm>Avsluta skärmläge</button>` : `<label class="osok"><span class="sr">Sök roll eller person</span><input id="osok" type="search" value="${esc(oSok)}" placeholder="Sök roll eller person" autocomplete="off"></label>${oSok ? `<span class="tips">${antal === 1 ? 'En träff' : `${antal} träffar`}</span>` : ''}
-    ${zoom}<button class="btn" data-onytt>Lägg till roll</button><span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button></span>
-    <div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>
-    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och namn till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla namn och telefonnummer</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
-  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy === 'lista' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn och tryck på backsteg för att ta bort den markerade rollen. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, vid kanten för att lägga den bredvid, på rutan Stöd för att göra den till stödfunktion eller på en linje för att hänga den på linjen. Släpp på en tom yta för att placera den fritt, eller på raden överst för att lägga den högst upp.</p>'}${orgLarm()}${oVy === 'lista' && !oSkarm ? orgLista(i) : trad}</div>${n ? orgPanel(n) : ''}</div>`;
+    ${zoom}${oVy === 'samband' ? '<button class="btn" data-sbny>Ny talgrupp</button>' : '<button class="btn" data-onytt>Ny roll</button>'}<span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button><button class="btn" data-ovy="samband" aria-pressed="${oVy === 'samband'}">Samband</button></span>
+    ${oVy === 'samband' ? '' : `<div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>`}
+    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och sambandsplan till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla namn och telefonnummer</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
+  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy !== 'trad' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn och tryck på backsteg för att ta bort den markerade rollen. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, vid kanten för att lägga den bredvid, på rutan Stöd för att göra den till stödfunktion eller på en linje för att hänga den på linjen. Släpp på en tom yta för att placera den fritt, eller på raden överst för att lägga den högst upp.</p>'}${oVy === 'samband' && !oSkarm ? orgSamband() : orgLarm() + (oVy === 'lista' && !oSkarm ? orgLista(i) : trad)}</div>${n ? orgPanel(n) : ''}</div>`;
 }
 /* Listan: en rad per roll i trädets ordning, med vem som har rollen nu. Lättare att läsa på halv skärm. */
 function orgLista(i) {
@@ -1291,7 +1312,8 @@ function orgPanel(n) {
   <div class="ovem"><label>Vem har rollen<input data-o="namn" value="${esc(n.namn)}" maxlength="120" autocomplete="off" placeholder="Namn"></label><label>Telefon<input data-o="tel" value="${esc(n.tel)}" maxlength="60" autocomplete="off" inputmode="tel"></label></div>
   <label>Kallas också<input data-o="alias" value="${esc(n.alias)}" maxlength="120" autocomplete="off" placeholder="Till exempel Vaktchef, Arrangör"></label>
   <p class="tips orut">${rut.length ? `Nämns i rutinerna ${rut.map(esc).join(', ')}.` : 'Nämns inte i någon rutin.'} Skriv flera namn med komma emellan.</p>
-  <div class="par"><label>Under<select data-o="under">${opt(forald, n.under && orgRoll(n.under) ? n.under : '')}</select></label><label>Talgrupp<input data-o="kanal" value="${esc(n.kanal)}" maxlength="40" autocomplete="off"></label></div>
+  ${sbPanel(n)}
+  <label>Under<select data-o="under">${opt(forald, n.under && orgRoll(n.under) ? n.under : '')}</select></label>
   <label>Ansvar<textarea data-o="ansvar" rows="3" maxlength="400">${esc(n.ansvar)}</textarea></label>
   <label>Får besluta om<textarea data-o="beslut" rows="2" maxlength="300">${esc(n.beslut)}</textarea></label>
   <div class="par"><div class="ochkar"><label class="ochk"><input type="checkbox" data-o="extern" ${n.extern ? 'checked' : ''}> Extern samverkanspart</label></div></div>
@@ -1389,7 +1411,7 @@ const anvandaNamn = n => new Set(rutinerFor(n).length ? namnFor(n).filter(x => r
 function varnaNamn(n, fore) { const kvar = namnFor(n), bort = [...fore].filter(x => !kvar.includes(x)); if (bort.length) toast(`${bort.map(x => x[0].toUpperCase() + x.slice(1)).join(', ')} nämns i rutinerna. Skriv det under Kallas också om rutinerna ska hitta rollen.`); }
 function nyUnder(n) { const x = nyRoll('Ny roll', n ? n.id : ''); if (n) n.ihop = false; S.org.push(x); oByter = x.id; spara(); ga('org/' + x.id); }
 function orgKlick(d) {
-  const [, vi] = vag(), n = orgRoll(vi);
+  const [, vi] = vag(), n = orgRoll(vi); if (sbKlick(d)) return true;
   if ('onytt' in d) { nyUnder(null); return true; }
   if ('oplus' in d) { nyUnder(orgRoll(d.oplus)); return true; }
   if ('ostodbort' in d) { const n2 = orgRoll(vag()[1]); if (n2) { const u = angerbart('Kopplingen är borttagen.', 'org'); n2.stod = n2.stod.filter(x => x !== d.ostodbort); spara(); rita(); u(); } return true; }
@@ -1405,7 +1427,7 @@ function orgKlick(d) {
   if ('omeny' in d) { oMeny = !oMeny; oVisaM = false; rita(); return true; }
   if ('oskriv' in d) { oMeny = false; rita(); setTimeout(() => print(), 50); return true; }
   if ('oexcel' in d) { oMeny = false; rita(); try { orgExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } return true; }
-  if ('omall' in d) { oMeny = false; rita(); ladda(`organisation-${stampel()}.json`, JSON.stringify({ typ: 'sambandscentral-organisation', v: 1, org: S.org.map(x => ({ ...x, resNamn: S.resurser.find(r => r.id === x.res)?.namn || '' })) }, null, 1), 'application/json'); return true; }
+  if ('omall' in d) { oMeny = false; rita(); ladda(`organisation-${stampel()}.json`, JSON.stringify({ typ: 'sambandscentral-organisation', v: 2, talgrupper: S.talgrupper, org: S.org.map(x => ({ ...x, resNamn: S.resurser.find(r => r.id === x.res)?.namn || '' })) }, null, 1), 'application/json'); return true; }
   if ('olas' in d) { oMeny = false; $('#orgfil').click(); return true; }
   if ('otom' in d) { oMeny = false; if (!S.org.some(harNamn)) { rita(); toast('Det finns inga namn att tömma.'); return true; } const u = angerbart('Alla namn och telefonnummer är tömda.', 'org'); S.org.forEach(x => { x.namn = x.tel = ''; }); spara(); rita(); u(); return true; }
   if ('ogrund' in d) { oMeny = false; const u = angerbart('Grundorganisationen är återställd.', 'org'); S.org = grundOrg(S.resurser); spara(); ga('org'); u(); return true; }
@@ -1417,9 +1439,10 @@ function orgKlick(d) {
 const senare = () => nere ? (vantar = true) : setTimeout(() => rita());
 function orgAndra(t) {
   const d = t.dataset;
-  if (t.id === 'orgfil') { const f = t.files[0]; t.value = ''; f?.text().then(x => { let j = null; try { j = JSON.parse(x); } catch { } const o = Array.isArray(j?.org) ? j.org : null; if (!o) return toast('Filen gick inte att läsa. Välj en fil som sparats från Organisation.'); const u = angerbart('Organisationen är inläst.', 'org'); S.org = stada({ ...S, org: o.map(n => ({ ...n, res: S.resurser.find(r => r.namn === n.resNamn)?.id || '' })) }).org; spara(); ga('org'); u(); }); return true; }
+  if (t.id === 'orgfil') { const f = t.files[0]; t.value = ''; f?.text().then(x => { let j = null; try { j = JSON.parse(x); } catch { } const o = Array.isArray(j?.org) ? j.org : null; if (!o) return toast('Filen gick inte att läsa. Välj en fil som sparats från Organisation.'); const u = angerbart('Organisationen är inläst.', 'org', 'talgrupper'); const nyS = stada({ ...S, exempel: false, talgrupper: Array.isArray(j.talgrupper) ? j.talgrupper : S.talgrupper, org: o.map(n => ({ ...n, res: S.resurser.find(r => r.namn === n.resNamn)?.id || '' })) }); S.org = nyS.org; S.talgrupper = nyS.talgrupper; spara(); ga('org'); u(); }); return true; }
   const n = orgRoll(vag()[1]); if (!n) return false;
-  if (d.o) { const fore = anvandaNamn(n); if (d.o === 'extern' || d.o === 'sida') n[d.o] = t.checked;
+  if (d.o) { const fore = anvandaNamn(n); if (d.o === 'extern' || d.o === 'sida' || d.o === 'tfnNas') n[d.o] = t.checked;
+    else if (d.o === 'tg') { if (t.value) n.tg[d.tgid] = t.value; else delete n.tg[d.tgid]; synkKanal(S); }
     else if (d.o === 'stodny') { if (t.value) n.stod = [...n.stod, t.value]; } else { const v = t.value.trim(); if (d.o === 'under' && under(n.id).has(v)) return true; n[d.o] = v; } spara(); if (d.o === 'roll' || d.o === 'alias') varnaNamn(n, fore); senare(); return true; }
   return false;
 }
@@ -1431,7 +1454,7 @@ function sparaNamn(behall) {
 function orgExcel() {
   const ov = n => orgRoll(n.under)?.roll || '';
   xlsxBok(`organisation-${stampel()}`, [
-    { namn: 'Roller', rader: [['Roll', 'Under', 'Namn', 'Telefon', 'Talgrupp', 'Stödfunktion', 'Stöttar', 'Kallas också', 'Ansvar', 'Får besluta om', 'Extern'], ...S.org.map(n => [n.roll, ov(n), n.namn, n.tel, n.kanal, n.sida ? 'Ja' : '', n.fri ? (n.stod.map(malNamn).filter(Boolean).join(', ') || 'Hela organisationen') : n.linje ? 'På linjen' : '', n.alias, n.ansvar, n.beslut, ext(n) ? 'Ja' : ''])], bredd: [30, 24, 24, 16, 14, 12, 24, 22, 50, 40, 8] }]);
+    { namn: 'Roller', rader: [['Roll', 'Under', 'Namn', 'Telefon', 'Talgrupp', 'Stödfunktion', 'Stöttar', 'Kallas också', 'Ansvar', 'Får besluta om', 'Extern'], ...S.org.map(n => [n.roll, ov(n), n.namn, n.tel, n.kanal, n.sida ? 'Ja' : '', n.fri ? (n.stod.map(malNamn).filter(Boolean).join(', ') || 'Hela organisationen') : n.linje ? 'På linjen' : '', n.alias, n.ansvar, n.beslut, ext(n) ? 'Ja' : ''])], bredd: [30, 24, 24, 16, 24, 12, 24, 22, 50, 40, 8] }, ...sbBlad()]);
 }
 
 /* ---------- Händelser: sök, byt namn, flytta med musen ---------- */
@@ -1532,6 +1555,99 @@ addEventListener('pointerup', () => orgSlapp(false)); addEventListener('pointerc
 addEventListener('keydown', e => { if (e.key === 'Escape' && odrag?.igang) { e.stopImmediatePropagation(); orgSlapp(true); } }, true);
 addEventListener('click', e => { if (oTyst) { e.preventDefault(); e.stopImmediatePropagation(); oTyst = false; } }, true);
 addEventListener('dragstart', e => { if (e.target.closest?.('.oruta')) e.preventDefault(); });
+
+/* ---------- Sambandsplan ----------
+   Vem som ligger på vilken talgrupp och vem som hör vem. Varje roll har tg = { talgruppens id: 't' talar och lyssnar, 'l' lyssnar bara }.
+   Talgrupperna döps i verktyget och sparas bara på datorn. Här i koden finns bara neutrala namn. */
+const nyaTalgrupper = () => [1, 2, 3, 4, 5].map(i => ({ id: 'tg' + i, namn: `Talgrupp ${i}`, syfte: '' }));
+const TGFARG = ['#00265a', '#1b5299', '#4f8fc4', '#7a5c9e', '#3d8a86', '#8a6d3b', '#6b7a90', '#a0527a'];
+/* Städar sparade uppgifter. Talgrupper som tidigare var inskrivna som text på rollerna blir riktiga talgrupper. */
+function stadaSamband(s) {
+  const fanns = Array.isArray(s.talgrupper), sedda = new Set();
+  s.talgrupper = (fanns ? s.talgrupper : []).filter(g => g && typeof g === 'object').map(g => ({ id: arId(g.id) ? g.id : id(), namn: String(g.namn || 'Talgrupp').slice(0, 30), syfte: String(g.syfte || '').slice(0, 40) })).filter(g => !sedda.has(g.id) && sedda.add(g.id));
+  s.org.forEach(n => {
+    const gammal = !n.tg || typeof n.tg !== 'object'; n.tfnNas = !!n.tfnNas;
+    if (gammal) { n.tg = {}; String(n.kanal || '').split(/[,;/]/).map(x => x.trim()).filter(Boolean).forEach(namn => { let g = s.talgrupper.find(x => x.namn.toLowerCase() === namn.toLowerCase()); if (!g) s.talgrupper.push(g = { id: id(), namn: namn.slice(0, 30), syfte: '' }); n.tg[g.id] = 't'; }); }
+  });
+  if (!fanns && !s.talgrupper.length) s.talgrupper = nyaTalgrupper();
+  s.org.forEach(n => { n.tg = Object.fromEntries(Object.entries(n.tg).filter(([k, v]) => ['t', 'l'].includes(v) && s.talgrupper.some(g => g.id === k))); });
+  synkKanal(s);
+}
+/* Texten som visas i trädet, listan, rutinerna och på översikten kommer från planen */
+const synkKanal = s => s.org.forEach(n => { n.kanal = s.talgrupper.filter(g => n.tg[g.id] === 't').map(g => g.namn).join(', '); });
+const kanKort = n => { const l = S.talgrupper.filter(g => n.tg[g.id] === 't'); return l.length > 1 ? `${l[0].namn} +${l.length - 1}` : l[0]?.namn || ''; };
+const sbSpara = () => { synkKanal(S); spara(); };
+
+/* Vem hör vem. y hörs av x om de har en gemensam talgrupp där y talar. */
+const sbHor = (x, y) => S.talgrupper.some(g => x.tg[g.id] && y.tg[g.id] === 't');
+const sbBada = (x, y) => sbHor(x, y) && sbHor(y, x);
+const sbCentral = n => namnFor(n).includes('operatör');
+/* Kortaste vägen mellan två roller som kan tala med varandra i varje led. Sambandscentralen väljs först om flera är lika korta. */
+function sbVag(x, y) {
+  const fran = new Map([[x, null]]), ko = [x], alla = [...S.org].sort((a, b) => sbCentral(b) - sbCentral(a));
+  while (ko.length) { const a = ko.shift(); for (const b of alla) if (!fran.has(b) && sbBada(a, b)) { fran.set(b, a); if (b === y) { const v = []; let c = a; while (c && c !== x) { v.unshift(c); c = fran.get(c); } return v; } ko.push(b); } }
+  return null;
+}
+let sbVald = '';
+const sbRader = () => { const l = [], sett = new Set(), ga_ = n => { if (sett.has(n.id)) return; sett.add(n.id); l.push(n); barnTill(n.id).forEach(ga_); }; [...rotter(), ...friRoller()].forEach(ga_); S.org.forEach(ga_);
+  const c = l.filter(n => sbCentral(n)), e = l.filter(ext); return { egna: [...c, ...l.filter(n => !ext(n) && !sbCentral(n))], externa: e.filter(n => !barnTill(n.id).length) }; };
+const harTg = n => Object.keys(n.tg).length > 0;
+const lista_ = (l, max = 4) => l.slice(0, max).map(n => `<a href="#org/${n.id}">${esc(n.roll)}</a>`).join(', ') + (l.length > max ? ` och ${l.length - max} till` : '');
+function sbLage({ egna, externa }) {
+  const v = orgRoll(sbVald), antal = (n, ett, fl) => `${n} ${n === 1 ? ett : fl}`;
+  if (v) {
+    const alla = [...egna, ...externa].filter(n => n !== v), hor = alla.filter(n => sbHor(v, n)), hors = alla.filter(n => sbHor(n, v));
+    return `<div class="sblage"><b>${esc(v.roll)}</b><span>${harTg(v) ? `Hör ${antal(hor.length, 'roll', 'roller')} direkt. Hörs av ${antal(hors.length, 'roll', 'roller')}.` : v.tfnNas ? `Nås på telefon${v.tel ? ' ' + esc(v.tel) : ', men numret saknas'}.` : 'Har ingen talgrupp.'}</span><span class="sbkn"><a class="btn liten" href="#org/${v.id}">Ändra rollen</a> <button class="btn liten" data-sbvalj="">Visa hela planen</button></span></div>`;
+  }
+  if (!S.org.some(harTg)) return '<div class="sblage"><b>Börja med talgrupperna</b><span>Klicka på en talgrupps namn för att döpa den. Klicka sedan i rutorna för att lägga in rollerna.</span></div>';
+  const utan = [...egna, ...externa].filter(n => !harTg(n) && !n.tfnNas), nr = [...egna, ...externa].filter(n => !harTg(n) && n.tfnNas && !n.tel), c = egna.filter(sbCentral), anv = S.talgrupper.filter(g => S.org.some(n => n.tg[g.id])), tysta = c.length ? anv.filter(g => !c.some(n => n.tg[g.id])) : [], ensam = anv.filter(g => S.org.filter(n => n.tg[g.id]).length === 1 || !S.org.some(n => n.tg[g.id] === 't'));
+  const r = []; if (utan.length) r.push(`<b>${antal(utan.length, 'roll saknar', 'roller saknar')} kontaktväg:</b> ${lista_(utan)}`);
+  if (nr.length) r.push(`<b>Telefonnummer saknas:</b> ${lista_(nr)}`);
+  if (tysta.length) r.push(`<b>Sambandscentralen hör inte:</b> ${tysta.map(g => esc(g.namn)).join(', ')}`);
+  if (ensam.length) r.push(`<b>Ingen att prata med på:</b> ${ensam.map(g => esc(g.namn)).join(', ')}`);
+  return r.length ? `<div class="sblage obs"><ul>${r.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '<div class="sblage"><b>Planen är komplett</b><span>Alla roller har en kontaktväg och sambandscentralen hör alla talgrupper som används.</span></div>';
+}
+function sbStatus(n) {
+  const v = orgRoll(sbVald);
+  if (v && v !== n) {
+    const a = sbHor(v, n), b = sbHor(n, v); if (a && b) return ['sd', 'Hör varandra']; if (a) return ['sd', 'Hörs, men hör inte'];
+    const vg = sbVag(v, n), via = vg?.length ? `Via ${vg.map(x => esc(x.roll)).join(', ')}` : '';
+    if (b) return ['sd', `Hör, men kan inte svara${via ? `. ${via}` : ''}`]; if (via) return ['sn', via]; return ['sn', n.tfnNas || v.tfnNas ? 'Telefon' : 'Ingen kontakt'];
+  }
+  if (v) return ['sv', ''];
+  if (!harTg(n)) return ['', `<button class="sbtfn ${n.tfnNas ? (n.tel ? 'ok' : 'obs') : ''}" data-sbtfn="${n.id}" title="${n.tfnNas ? 'Klicka för att ta bort' : 'Klicka om rollen nås på telefon'}">${n.tfnNas ? (n.tel ? `Telefon <span class="nw">${esc(n.tel)}</span>` : 'Telefon, nummer saknas') : 'Nås på telefon?'}</button>`];
+  const k = Object.keys(n.tg).length; return ['', k > 1 ? `Knyter ihop ${k}` : ''];
+}
+function orgSamband() {
+  const R = sbRader(), G = S.talgrupper; if (sbVald && !orgRoll(sbVald)) sbVald = '';
+  const rad = n => { const [kl_, t] = sbStatus(n), har = G.map(g => !!n.tg[g.id]), f = har.indexOf(true), l = har.lastIndexOf(true);
+    return `<tr class="${kl_} ${oSok ? (traff(n) ? 'straff' : 'sn') : ''}"><th scope="row"><button data-sbvalj="${n.id}" aria-pressed="${n.id === sbVald}">${esc(n.roll || 'Ny roll')}${n.namn ? `<small>${esc(n.namn)}</small>` : ''}</button></th>${G.map((g, i) => { const v = n.tg[g.id] || ''; return `<td class="${i > f && i <= l ? 'lv' : ''} ${i >= f && i < l ? 'lh' : ''}" style="--tg:${TGFARG[i % TGFARG.length]}"><button data-sbcell="${n.id}|${g.id}" aria-label="${esc(n.roll)}, ${esc(g.namn)}: ${v === 't' ? 'talar och lyssnar' : v === 'l' ? 'lyssnar bara' : 'inte med'}"><i class="${v}"></i></button></td>`; }).join('')}<td class="sbst">${t}</td></tr>`; };
+  return `${sbLage(R)}<p class="sbtitel">Sambandsplan, ${esc(S.inst.namn)}, ${dagTxt(Date.now())}</p><div class="sbram"><table class="sbt" style="--kol:${G.length}"><colgroup><col class="sbk1">${G.map(() => '<col>').join('')}<col class="sbk2"></colgroup><thead><tr><th></th>${G.map((g, i) => { const k = S.org.filter(n => n.tg[g.id]).length; return `<th style="--tg:${TGFARG[i % TGFARG.length]}"><button data-sbtg="${g.id}" title="Ändra talgruppen"><b>${esc(g.namn)}</b>${g.syfte ? `<small>${esc(g.syfte)}</small>` : ''}<em>${k ? `${k} ${k === 1 ? 'roll' : 'roller'}` : 'tom'}</em></button></th>`; }).join('')}<th></th></tr></thead>
+  <tbody>${R.egna.map(rad).join('')}</tbody>${R.externa.length ? `<tbody class="sbext"><tr><th colspan="${G.length + 2}">Samverkan</th></tr>${R.externa.map(rad).join('')}</tbody>` : ''}</table></div>
+  <p class="sbforkl"><span style="--tg:var(--navy)"><i class="t"></i> Talar och lyssnar</span><span style="--tg:var(--navy)"><i class="l"></i> Lyssnar bara</span><span class="sbhj">Klicka i en ruta för att ändra. Klicka på en roll för att se vem den hör.</span></p>`;
+}
+/* Talgrupperna i panelen för en roll */
+const sbPanel = n => `<fieldset class="sbpanel"><legend>Talgrupper</legend>${S.talgrupper.map(g => { const v = n.tg[g.id] || ''; return `<label><span>${esc(g.namn)}</span><select data-o="tg" data-tgid="${g.id}">${opt({ '': 'Inte med', t: 'Talar och lyssnar', l: 'Lyssnar bara' }, v)}</select></label>`; }).join('') || '<p>Lägg till talgrupper under Samband.</p>'}<label class="ochk"><input type="checkbox" data-o="tfnNas" ${n.tfnNas ? 'checked' : ''}> Nås på telefon</label></fieldset>`;
+
+function tgDialog(gid, ny_) {
+  const g = S.talgrupper.find(x => x.id === gid); if (!g) return; const i = S.talgrupper.indexOf(g), d = document.createElement('dialog'); d.className = 'dlg';
+  d.innerHTML = `<div><h2>${ny_ ? 'Ny talgrupp' : 'Ändra talgruppen'}</h2><label>Namn<input id="tgnamn" value="${esc(g.namn)}" maxlength="30" autocomplete="off"></label><label>Används till<input id="tgsyfte" value="${esc(g.syfte)}" maxlength="40" autocomplete="off" placeholder="Till exempel ordningsvakter"></label><p class="tips">Skriv bara namnet, inga tekniska uppgifter om radiosystemet. Det sparas på den här datorn och i er mapp för säkerhetskopior.</p><p class="lagg"><button class="btn pri" data-d="ok">Spara</button> ${i > 0 ? '<button class="btn" data-d="v">Flytta till vänster</button> ' : ''}${i < S.talgrupper.length - 1 ? '<button class="btn" data-d="h">Flytta till höger</button> ' : ''}<button class="btn" data-d="bort">Ta bort</button></p></div>`;
+  document.body.append(d); d.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); d.close('ok'); } }; d.onclick = e => { const b = e.target.closest('[data-d]'); if (b) d.close(b.dataset.d); };
+  d.onclose = () => { const v = d.returnValue, namn = $('#tgnamn', d).value.trim(), syfte = $('#tgsyfte', d).value.trim(); d.remove(); if (!v) { if (ny_) { S.talgrupper = S.talgrupper.filter(x => x !== g); sbSpara(); rita(); } return; }
+    if (v === 'bort') { const u = angerbart(`${g.namn} är borttagen.`, 'talgrupper', 'org'); S.talgrupper = S.talgrupper.filter(x => x !== g); S.org.forEach(n => { delete n.tg[g.id]; }); sbSpara(); rita(); return u(); }
+    if (namn && S.talgrupper.some(x => x !== g && x.namn.toLowerCase() === namn.toLowerCase())) toast('Det finns redan en talgrupp med det namnet.'); else if (namn) g.namn = namn; g.syfte = syfte;
+    if (v === 'v' || v === 'h') { S.talgrupper.splice(i, 1); S.talgrupper.splice(i + (v === 'h' ? 1 : -1), 0, g); } sbSpara(); rita(); };
+  d.showModal(); $('#tgnamn', d).select();
+}
+function sbKlick(d) {
+  if ('sbcell' in d) { const [r, g] = d.sbcell.split('|'), n = orgRoll(r); if (n) { const v = { '': 't', t: 'l', l: '' }[n.tg[g] || '']; if (v) n.tg[g] = v; else delete n.tg[g]; sbSpara(); rita(); } return true; }
+  if ('sbvalj' in d) { sbVald = d.sbvalj === sbVald ? '' : d.sbvalj; rita(); return true; }
+  if ('sbtfn' in d) { const n = orgRoll(d.sbtfn); if (n) { n.tfnNas = !n.tfnNas; spara(); rita(); } return true; }
+  if ('sbtg' in d) { tgDialog(d.sbtg); return true; }
+  if ('sbny' in d) { let i = S.talgrupper.length + 1; while (S.talgrupper.some(g => g.namn === `Talgrupp ${i}`)) i++; const g = { id: id(), namn: `Talgrupp ${i}`, syfte: '' }; S.talgrupper.push(g); sbSpara(); rita(); tgDialog(g.id, true); return true; }
+  return false;
+}
+const sbBlad = () => { const { egna, externa } = sbRader(); return [{ namn: 'Sambandsplan', rader: [['Roll', 'Namn', 'Telefon', 'Nås på telefon', ...S.talgrupper.map(g => g.namn)], ...[...egna, ...externa].map(n => [n.roll, n.namn, n.tel, n.tfnNas ? 'Ja' : '', ...S.talgrupper.map(g => ({ t: 'Talar och lyssnar', l: 'Lyssnar' })[n.tg[g.id]] || '')])], bredd: [32, 24, 16, 14, ...S.talgrupper.map(() => 18)] }, { namn: 'Talgrupper', rader: [['Talgrupp', 'Används till', 'Antal roller'], ...S.talgrupper.map(g => [g.namn, g.syfte, S.org.filter(n => n.tg[g.id]).length])], bredd: [22, 34, 12] }]; };
 
 /* ---------- Läs in runsheet från Excel ----------
    Filen läses bara i webbläsaren. Inget skickas någonstans och inget hamnar i koden. */
@@ -2459,9 +2575,10 @@ function exempel() {
   for (const [m, namn, ansv, klar] of [[-480, 'Kontrollera avspärrningar och utrymningsvägar', 'Publiksäkerhetschef', 4], [-450, 'Genomgång med alla arbetsledare', 'Säkerhetschef', 2], [-420, 'Prova radio på alla talgrupper', 'Operatör', 6], [-270, 'Avstämning med Polisen', 'Säkerhetschef', 3], [-120, 'Fyll på vatten vid scenerna', 'Site', 8], [-15, 'Kontrollera utryckningsvägar', 'Väktare'], [15, 'Flytta ordningsvakter till Mimerscenen', 'Vaktchef'], [45, 'Avstämning med Polisen', 'Säkerhetschef'], [60, 'Stoppa insläpp vid full publik', 'Publikvärdar'], [90, 'Byt batterier i radio', 'Operatör'], [150, 'Skiftbyte ordningsvakter', 'Vaktchef'], [225, 'Serveringen stänger', 'Arrangör']]) if (b + m * MIN >= oppnar) h(b + m * MIN, namn, ansv, klar);
   punkter(imorgon);
 
-  s.org = grundOrg(); const p = (roll, namn, tel, kanal) => { const x = s.org.find(q => q.roll === roll); if (kanal) x.kanal = kanal; x.namn = namn; x.tel = tel; };
-  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02', 'Ledning 1'); p('Operatörer', 'Ali Nordin', '070-100 10 04', 'Samband 1');
-  p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05', 'Ordning 1'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06', 'Värdar 1'); p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07', 'Sjukvård 1'); p('Scen', 'Kim Strand', '070-100 10 08'); s.org.find(q => q.roll === 'Polisens insatschef').kanal = 'Polis 1';
+  s.org = grundOrg(); const p = (roll, namn, tel) => { const x = s.org.find(q => q.roll === roll); x.namn = namn; x.tel = tel; };
+  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02'); p('Operatörer', 'Ali Nordin', '070-100 10 04'); p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06');
+  p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07'); p('Scen', 'Kim Strand', '070-100 10 08'); p('Tjänsteman i beredskap', 'Per Hallin', '070-100 10 09'); s.org.find(q => q.roll === 'Polisens insatschef').tel = '070-100 10 10';
+  exPlan(s);
 
   /* Operatörerna byter av varandra */
   const byte = vidKl(igar, 18 * 60), start2 = Math.max(oppnar, b - 510 * MIN), av = t => t < byte ? 'AN' : t < oppnar ? 'MB' : 'AN';
@@ -2494,15 +2611,24 @@ function exempel() {
 
   /* Loggboken */
   const lg = (t, text) => s.logg.push({ id: id(), tid: isoT(t), text, av: av(t) });
-  for (const [k, text] of [[1005, 'Sambandscentralen är bemannad'], [1040, 'Genomgång klar med alla arbetsledare'], [1108, 'Alla talgrupper provade, Värdar 2 svarar inte'], [1121, 'Värdar 2 fungerar efter batteribyte'], [1130, 'Entréerna är öppna'], [1405, 'Avstämning med Polisen: lugnt, inget att rapportera'], [1522, 'Räddningstjänsten har gått igenom utryckningsvägarna'], [1650, 'Ungefär 4 500 besökare på området'], [1800, 'Operatörsbyte, överlämning klar'], [1812, 'Avstämning med Räddningstjänsten, inget nytt'], [1940, 'Ungefär 9 000 besökare på området'], [2035, 'Utrop uppläst: Backa från scenen'], [2048, 'Säkerhetschefen flyttar fyra ordningsvakter till Mimerscenen'], [2110, 'Entré 1 stängd tillfälligt på grund av hög publiktäthet'], [2132, 'Entré 1 öppen igen'], [2205, 'Utrop uppläst: Barn som letar efter sin vuxna'], [2230, 'Ungefär 14 000 besökare på området'], [2318, 'Utrop uppläst: Backa från scenen'], [2345, 'Polisen förstärker vid busshållplatsen inför hemgång'], [5, 'Sista spelningen är slut, publiken lämnar i lugn takt'], [20, 'Serveringarna är stängda'], [110, 'Området är tomt, väktare tar över']]) lg(vidKl(igar, Math.floor(k / 100) * 60 + k % 100), text);
+  for (const [k, text] of [[1005, 'Sambandscentralen är bemannad'], [1040, 'Genomgång klar med alla arbetsledare'], [1108, 'Alla talgrupper provade, en radio vid Entré 2 svarar inte'], [1121, 'Radion vid Entré 2 fungerar efter batteribyte'], [1130, 'Entréerna är öppna'], [1405, 'Avstämning med Polisen: lugnt, inget att rapportera'], [1522, 'Räddningstjänsten har gått igenom utryckningsvägarna'], [1650, 'Ungefär 4 500 besökare på området'], [1800, 'Operatörsbyte, överlämning klar'], [1812, 'Avstämning med Räddningstjänsten, inget nytt'], [1940, 'Ungefär 9 000 besökare på området'], [2035, 'Utrop uppläst: Backa från scenen'], [2048, 'Säkerhetschefen flyttar fyra ordningsvakter till Mimerscenen'], [2110, 'Entré 1 stängd tillfälligt på grund av hög publiktäthet'], [2132, 'Entré 1 öppen igen'], [2205, 'Utrop uppläst: Barn som letar efter sin vuxna'], [2230, 'Ungefär 14 000 besökare på området'], [2318, 'Utrop uppläst: Backa från scenen'], [2345, 'Polisen förstärker vid busshållplatsen inför hemgång'], [5, 'Sista spelningen är slut, publiken lämnar i lugn takt'], [20, 'Serveringarna är stängda'], [110, 'Området är tomt, väktare tar över']]) lg(vidKl(igar, Math.floor(k / 100) * 60 + k % 100), text);
   for (const [m, text] of [[-500, 'Sambandscentralen är bemannad'], [-445, 'Genomgång klar med alla arbetsledare'], [-412, 'Alla talgrupper provade och fungerar'], [-262, 'Avstämning med Polisen: räknar med mer folk än i går'], [-150, 'Ungefär 6 000 besökare på området'], [-64, 'Utrop uppläst: Backa från scenen'], [-20, 'SMHI varnar för kraftig vind i kväll, Site kontrollerar tälten']]) if (b + m * MIN >= oppnar) lg(b + m * MIN, text);
   return s;
 }
+/* Exemplets sambandsplan, med neutrala namn på talgrupperna. T talar och lyssnar, L lyssnar bara. */
+const EXTG = { Operatörer: 'TTLT.', 'Stabschef trygghets- och ledningscentral': 'L....', Arrangör: 'L....', Säkerhetschef: 'TL...', 'Biträdande säkerhetschef': 'L....', Publiksäkerhetschef: 'T.T..', 'Gruppchef Entré 1': '..T..', 'Gruppchef Entré 2': '..T..', 'Gruppchef Entré 3': '..T..', 'Gruppchef Dike': '..T.L', 'Gruppchef Backstage/VIP': '..T..', 'Gruppchef jour/bevakning': '.T...', 'Frivilliga beredskapsgruppen': '..T..', 'Arbetsledare ordningsvakter': 'TT...', 'Arbetsledare ordningsvakter servering': '.T...', 'Arbetsledare Röda korset': 'T..T.', 'Arbetsledare fältande socialsekreterare': '...T.', Scen: 'L...T', 'Front of house': '....T', Site: '....T', Hospitality: '....T' };
+function exPlan(s) {
+  s.talgrupper = nyaTalgrupper().map((g, i) => ({ ...g, syfte: ['Ledning', 'Ordning', 'Entréer och publik', 'Sjukvård och stöd', 'Scen och teknik'][i] }));
+  s.org.forEach(n => { n.tg = {}; [...(EXTG[n.roll] || '')].forEach((c, i) => { if (c !== '.') n.tg[s.talgrupper[i].id] = c.toLowerCase(); }); n.tfnNas = ['Tjänsteman i beredskap', 'Polisens insatschef', 'Kommunikation'].includes(n.roll); });
+  synkKanal(s);
+}
+/* Ett exempel som sparades innan sambandsplanen fanns får exemplets plan */
+const exSamband = (s, x) => { if (s.exempel && !Array.isArray(x.talgrupper) && s.org.some(n => n.roll === 'Säkerhetschef' && /^Jonas Ek/.test(n.namn))) exPlan(s); };
 /* Den som har kvar det gamla, orörda exemplet får det nya. Rutiner, organisation och inställningar behålls. */
 const GAMMALT_EX = 'Elverk 2 stannar|Person har ramlat|Kön når gångbanan';
 function nyttExempel(s) {
   if (!s?.exempel || s.arenden.length !== 3 || s.spel.length !== 8 || s.arenden.map(a => a.besk).join('|') !== GAMMALT_EX || s.arenden.some(a => a.logg.length > 2) || s.logg.length) return s;
-  const e = exempel(); return { ...e, rutiner: s.rutiner, org: s.org, utrop: s.utrop, scenarier: s.scenarier, inst: { ...s.inst, start: e.inst.start } };
+  const e = exempel(); return { ...e, rutiner: s.rutiner, org: s.org, talgrupper: s.talgrupper, utrop: s.utrop, scenarier: s.scenarier, inst: { ...s.inst, start: e.inst.start } };
 }
 
 
@@ -2586,7 +2712,7 @@ function vOversikt() {
   <section class="falt prog"><header><h2>Schema</h2><span>Färgen visar artistanalysen, röd väntas dra mest publik</span>${tlNav()}<a class="knapp" href="#schema">Ändra schema</a></header><div class="tidram">${tidslinje(nu)}</div></section>
   <div class="tre"><section class="falt arenden"><header><h2>Öppna ärenden</h2><span>${ar.length || ''}</span><a class="knapp mer" href="#arenden" hidden></a><a class="knapp" href="#arenden">Alla ärenden</a></header><div class="fit lista">${ar.map(arRad).join('') || '<p class="tom">Inga öppna ärenden. Tryck på Nytt ärende när något kommer in.</p>'}</div></section>
   <section class="falt hall"><header><h2>Att göra</h2>${(n => n ? `<span class="hsnart">${n} snart</span>` : '')(hp.filter(h => hallSnart(h, nu)).length)}<span class="mer" hidden></span><a class="knapp" href="#schema/hall">Ändra</a></header><div class="fit">${hp.map(h => { const s = ms(h.tid) < nu - MIN, sn = !s && hallSnart(h, nu); return `<div class="it hp2 ${s ? 'sen' : ''} ${sn ? 'snart blink' : ''}"><button class="bock" data-hklar="${h.id}" aria-label="Klart: ${esc(h.namn)}"></button><time>${klDag(ms(h.tid))}</time><span title="${esc(h.info || '')}"><b>${esc(h.namn)}</b><small>${esc(h.ansv)}${h.ansv ? ', ' : ''}${omTid(ms(h.tid))}${h.slut ? `, till ${kl(ms(h.slut))}` : ''}${h.info ? ` · ${esc(h.info.length > 70 ? h.info.slice(0, 68) + '…' : h.info)}` : ''}</small></span></div>`; }).join('') || '<p class="tom">Inget kvar att göra i schemat.</p>'}</div></section>
-  <section class="falt res"><header><h2>Vem har rollen</h2><span class="mer" hidden></span><a class="knapp" href="#org">Organisation</a></header><div class="fit">${tjanst().map(n => `<div class="it tj"><span><b>${esc(n.roll)}</b><small>${esc([n.namn, n.tel].filter(Boolean).join(' '))}</small></span>${n.kanal ? `<em>${esc(n.kanal)}</em>` : ''}</div>`).join('') || '<p class="tom">Inga namn är ifyllda. Fyll i vem som har rollen under Organisation.</p>'}</div></section></div>`;
+  <section class="falt res"><header><h2>Vem har rollen</h2><span class="mer" hidden></span><a class="knapp" href="#org">Organisation</a></header><div class="fit">${tjanst().map(n => `<div class="it tj"><span><b>${esc(n.roll)}</b><small>${esc([n.namn, n.tel].filter(Boolean).join(' '))}</small></span>${n.kanal ? `<em title="${esc(n.kanal)}">${esc(kanKort(n))}</em>` : ''}</div>`).join('') || '<p class="tom">Inga namn är ifyllda. Fyll i vem som har rollen under Organisation.</p>'}</div></section></div>`;
 }
 /* Roller med namn ifyllt, i organisationens ordning. Externa parter visas inte. */
 const tjanst = () => S.org.filter(n => !ext(n) && harNamn(n));
@@ -2776,7 +2902,7 @@ function klick(e) {
   if ('export' in d) return ladda(`sambandscentral-${stampel()}.json`, JSON.stringify(S, null, 1), 'application/json');
   if ('raddad' in d) return ladda(`raddad-${stampel()}.json`, localStorage.getItem('sambandsskarm-raddad'), 'application/json');
   if ('import' in d) return $('#fil').click();
-  if ('tom' in d) { if (!S.exempel && !d.ja) return fraga('Töm allt?', `<p>Det här tas bort: ${S.arenden.length} ärenden, ${S.logg.length} rader i loggboken, ${S.spel.length} spelningar, ${S.hall.length} saker att göra, scenerna och namnen på dem som har rollerna.</p><p>En säkerhetskopia tas först.</p>`, 'Avbryt', 'Töm allt').then(ja => { if (ja) { b.dataset.ja = '1'; b.click(); delete b.dataset.ja; } }); taKopia('Före tömning'); const u = angerbart('Allt är tömt.'), o = S; S = { ...tomt(), inst: { ...o.inst, start: '' }, rutiner: o.rutiner, org: o.org.map(n => ({ ...n, res: '', namn: '', tel: '' })) }; klar(); return u(); }
+  if ('tom' in d) { if (!S.exempel && !d.ja) return fraga('Töm allt?', `<p>Det här tas bort: ${S.arenden.length} ärenden, ${S.logg.length} rader i loggboken, ${S.spel.length} spelningar, ${S.hall.length} saker att göra, scenerna och namnen på dem som har rollerna.</p><p>En säkerhetskopia tas först.</p>`, 'Avbryt', 'Töm allt').then(ja => { if (ja) { b.dataset.ja = '1'; b.click(); delete b.dataset.ja; } }); taKopia('Före tömning'); const u = angerbart('Allt är tömt.'), o = S; S = { ...tomt(), inst: { ...o.inst, start: '' }, rutiner: o.rutiner, org: o.org.map(n => ({ ...n, res: '', namn: '', tel: '', ...(o.exempel ? { tg: {}, kanal: '', tfnNas: false } : {}) })), talgrupper: o.exempel ? nyaTalgrupper() : o.talgrupper }; klar(); return u(); }
   if ('ex' in d) { if (!S.exempel && !d.ja) return fraga('Ersätta era uppgifter med exempeldata?', '<p>Schema, ärenden, loggbok och organisation byts ut. En säkerhetskopia tas först.</p>', 'Avbryt', 'Läs in exempeldata').then(ja => { if (ja) { b.dataset.ja = '1'; b.click(); delete b.dataset.ja; } }); taKopia('Före exempeldata'); const u = angerbart('Exempeldata har ersatt dina uppgifter.'), o = S; S = { ...exempel(), rutiner: o.rutiner }; S.arenden.forEach(a => { if (!steget(a.guide)) a.guide = null; }); klar(); return u(); }
   if ('hamta' in d) { b.textContent = 'Hämtar…'; hamta(true).then(() => rita()); }
 }

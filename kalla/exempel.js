@@ -51,9 +51,10 @@ function exempel() {
   for (const [m, namn, ansv, klar] of [[-480, 'Kontrollera avspärrningar och utrymningsvägar', 'Publiksäkerhetschef', 4], [-450, 'Genomgång med alla arbetsledare', 'Säkerhetschef', 2], [-420, 'Prova radio på alla talgrupper', 'Operatör', 6], [-270, 'Avstämning med Polisen', 'Säkerhetschef', 3], [-120, 'Fyll på vatten vid scenerna', 'Site', 8], [-15, 'Kontrollera utryckningsvägar', 'Väktare'], [15, 'Flytta ordningsvakter till Mimerscenen', 'Vaktchef'], [45, 'Avstämning med Polisen', 'Säkerhetschef'], [60, 'Stoppa insläpp vid full publik', 'Publikvärdar'], [90, 'Byt batterier i radio', 'Operatör'], [150, 'Skiftbyte ordningsvakter', 'Vaktchef'], [225, 'Serveringen stänger', 'Arrangör']]) if (b + m * MIN >= oppnar) h(b + m * MIN, namn, ansv, klar);
   punkter(imorgon);
 
-  s.org = grundOrg(); const p = (roll, namn, tel, kanal) => { const x = s.org.find(q => q.roll === roll); if (kanal) x.kanal = kanal; x.namn = namn; x.tel = tel; };
-  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02', 'Ledning 1'); p('Operatörer', 'Ali Nordin', '070-100 10 04', 'Samband 1');
-  p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05', 'Ordning 1'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06', 'Värdar 1'); p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07', 'Sjukvård 1'); p('Scen', 'Kim Strand', '070-100 10 08'); s.org.find(q => q.roll === 'Polisens insatschef').kanal = 'Polis 1';
+  s.org = grundOrg(); const p = (roll, namn, tel) => { const x = s.org.find(q => q.roll === roll); x.namn = namn; x.tel = tel; };
+  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02'); p('Operatörer', 'Ali Nordin', '070-100 10 04'); p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06');
+  p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07'); p('Scen', 'Kim Strand', '070-100 10 08'); p('Tjänsteman i beredskap', 'Per Hallin', '070-100 10 09'); s.org.find(q => q.roll === 'Polisens insatschef').tel = '070-100 10 10';
+  exPlan(s);
 
   /* Operatörerna byter av varandra */
   const byte = vidKl(igar, 18 * 60), start2 = Math.max(oppnar, b - 510 * MIN), av = t => t < byte ? 'AN' : t < oppnar ? 'MB' : 'AN';
@@ -86,13 +87,22 @@ function exempel() {
 
   /* Loggboken */
   const lg = (t, text) => s.logg.push({ id: id(), tid: isoT(t), text, av: av(t) });
-  for (const [k, text] of [[1005, 'Sambandscentralen är bemannad'], [1040, 'Genomgång klar med alla arbetsledare'], [1108, 'Alla talgrupper provade, Värdar 2 svarar inte'], [1121, 'Värdar 2 fungerar efter batteribyte'], [1130, 'Entréerna är öppna'], [1405, 'Avstämning med Polisen: lugnt, inget att rapportera'], [1522, 'Räddningstjänsten har gått igenom utryckningsvägarna'], [1650, 'Ungefär 4 500 besökare på området'], [1800, 'Operatörsbyte, överlämning klar'], [1812, 'Avstämning med Räddningstjänsten, inget nytt'], [1940, 'Ungefär 9 000 besökare på området'], [2035, 'Utrop uppläst: Backa från scenen'], [2048, 'Säkerhetschefen flyttar fyra ordningsvakter till Mimerscenen'], [2110, 'Entré 1 stängd tillfälligt på grund av hög publiktäthet'], [2132, 'Entré 1 öppen igen'], [2205, 'Utrop uppläst: Barn som letar efter sin vuxna'], [2230, 'Ungefär 14 000 besökare på området'], [2318, 'Utrop uppläst: Backa från scenen'], [2345, 'Polisen förstärker vid busshållplatsen inför hemgång'], [5, 'Sista spelningen är slut, publiken lämnar i lugn takt'], [20, 'Serveringarna är stängda'], [110, 'Området är tomt, väktare tar över']]) lg(vidKl(igar, Math.floor(k / 100) * 60 + k % 100), text);
+  for (const [k, text] of [[1005, 'Sambandscentralen är bemannad'], [1040, 'Genomgång klar med alla arbetsledare'], [1108, 'Alla talgrupper provade, en radio vid Entré 2 svarar inte'], [1121, 'Radion vid Entré 2 fungerar efter batteribyte'], [1130, 'Entréerna är öppna'], [1405, 'Avstämning med Polisen: lugnt, inget att rapportera'], [1522, 'Räddningstjänsten har gått igenom utryckningsvägarna'], [1650, 'Ungefär 4 500 besökare på området'], [1800, 'Operatörsbyte, överlämning klar'], [1812, 'Avstämning med Räddningstjänsten, inget nytt'], [1940, 'Ungefär 9 000 besökare på området'], [2035, 'Utrop uppläst: Backa från scenen'], [2048, 'Säkerhetschefen flyttar fyra ordningsvakter till Mimerscenen'], [2110, 'Entré 1 stängd tillfälligt på grund av hög publiktäthet'], [2132, 'Entré 1 öppen igen'], [2205, 'Utrop uppläst: Barn som letar efter sin vuxna'], [2230, 'Ungefär 14 000 besökare på området'], [2318, 'Utrop uppläst: Backa från scenen'], [2345, 'Polisen förstärker vid busshållplatsen inför hemgång'], [5, 'Sista spelningen är slut, publiken lämnar i lugn takt'], [20, 'Serveringarna är stängda'], [110, 'Området är tomt, väktare tar över']]) lg(vidKl(igar, Math.floor(k / 100) * 60 + k % 100), text);
   for (const [m, text] of [[-500, 'Sambandscentralen är bemannad'], [-445, 'Genomgång klar med alla arbetsledare'], [-412, 'Alla talgrupper provade och fungerar'], [-262, 'Avstämning med Polisen: räknar med mer folk än i går'], [-150, 'Ungefär 6 000 besökare på området'], [-64, 'Utrop uppläst: Backa från scenen'], [-20, 'SMHI varnar för kraftig vind i kväll, Site kontrollerar tälten']]) if (b + m * MIN >= oppnar) lg(b + m * MIN, text);
   return s;
 }
+/* Exemplets sambandsplan, med neutrala namn på talgrupperna. T talar och lyssnar, L lyssnar bara. */
+const EXTG = { Operatörer: 'TTLT.', 'Stabschef trygghets- och ledningscentral': 'L....', Arrangör: 'L....', Säkerhetschef: 'TL...', 'Biträdande säkerhetschef': 'L....', Publiksäkerhetschef: 'T.T..', 'Gruppchef Entré 1': '..T..', 'Gruppchef Entré 2': '..T..', 'Gruppchef Entré 3': '..T..', 'Gruppchef Dike': '..T.L', 'Gruppchef Backstage/VIP': '..T..', 'Gruppchef jour/bevakning': '.T...', 'Frivilliga beredskapsgruppen': '..T..', 'Arbetsledare ordningsvakter': 'TT...', 'Arbetsledare ordningsvakter servering': '.T...', 'Arbetsledare Röda korset': 'T..T.', 'Arbetsledare fältande socialsekreterare': '...T.', Scen: 'L...T', 'Front of house': '....T', Site: '....T', Hospitality: '....T' };
+function exPlan(s) {
+  s.talgrupper = nyaTalgrupper().map((g, i) => ({ ...g, syfte: ['Ledning', 'Ordning', 'Entréer och publik', 'Sjukvård och stöd', 'Scen och teknik'][i] }));
+  s.org.forEach(n => { n.tg = {}; [...(EXTG[n.roll] || '')].forEach((c, i) => { if (c !== '.') n.tg[s.talgrupper[i].id] = c.toLowerCase(); }); n.tfnNas = ['Tjänsteman i beredskap', 'Polisens insatschef', 'Kommunikation'].includes(n.roll); });
+  synkKanal(s);
+}
+/* Ett exempel som sparades innan sambandsplanen fanns får exemplets plan */
+const exSamband = (s, x) => { if (s.exempel && !Array.isArray(x.talgrupper) && s.org.some(n => n.roll === 'Säkerhetschef' && /^Jonas Ek/.test(n.namn))) exPlan(s); };
 /* Den som har kvar det gamla, orörda exemplet får det nya. Rutiner, organisation och inställningar behålls. */
 const GAMMALT_EX = 'Elverk 2 stannar|Person har ramlat|Kön når gångbanan';
 function nyttExempel(s) {
   if (!s?.exempel || s.arenden.length !== 3 || s.spel.length !== 8 || s.arenden.map(a => a.besk).join('|') !== GAMMALT_EX || s.arenden.some(a => a.logg.length > 2) || s.logg.length) return s;
-  const e = exempel(); return { ...e, rutiner: s.rutiner, org: s.org, utrop: s.utrop, scenarier: s.scenarier, inst: { ...s.inst, start: e.inst.start } };
+  const e = exempel(); return { ...e, rutiner: s.rutiner, org: s.org, talgrupper: s.talgrupper, utrop: s.utrop, scenarier: s.scenarier, inst: { ...s.inst, start: e.inst.start } };
 }

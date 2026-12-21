@@ -24,7 +24,7 @@ const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 function tomt() {
   return { v: 3, rv: 11, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
     inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
-    scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
+    scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), talgrupper: nyaTalgrupper(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 const avtryck = r => { let h = 5381; for (const c of JSON.stringify([r.namn, r.steg.map(n => [n.id, n.f || '', n.h || '', n.g, n.s || '', n.p || '', n.r, String(n.t || ''), n.a])])) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h; };
 const SAKNAD_6 = 966647067;
@@ -49,7 +49,7 @@ function stada(x) {
     const R = { 'Sjukvård': 'sjuk', Ordning: 'brak', Brand: 'brand', 'Trängsel': 'trangsel', 'Borttappat barn': 'saknad', Teknik: 'teknik', Trafik: 'trafik', 'Väder': 'vader' };
     let nr = 1; x = { ...x, v: 3, rutiner: t.rutiner, hall: x.hall, resurser: (x.resurser || []).map(r => ({ ...r, ur: Math.max(0, hel(r.tot) - hel(r.lediga)), kontakt: '' })), arenden: x.arenden.filter(Boolean).map(a => ({ id: a.id, nr: nr++, typ: a.typ, rutin: R[a.typ] || 'ovrigt', plats: a.plats, besk: a.not, prio: a.prio, stat: a.stat === 'Avslutad' ? 'Avslutat' : a.stat === 'Väntar på åtgärd' ? 'Väntar' : a.stat, oppnad: a.oppnad, upd: a.upd, logg: [{ tid: a.oppnad, text: 'Ärendet öppnat' }] })), nr };
   }
-  const rv = x.rv || 1, s = { ...t, ...x, rv: 11 }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
+  const rv = x.rv || 1, s = { ...t, ...x, rv: 11, talgrupper: x.talgrupper }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
   if (!Array.isArray(x.org)) s.org = grundOrg(Array.isArray(s.resurser) ? s.resurser.filter(r => r && typeof r.namn === 'string') : []);
   for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'logg', 'utrop', 'scenarier', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
   s.spel.forEach(g => { if (!(g.klass in KLASS)) g.klass = ''; });
@@ -77,6 +77,7 @@ function stada(x) {
   /* Verktyget används för alla slags evenemang. Byter bara grundtexterna, inte sådant som någon har skrivit själv. */
   s.rutiner.forEach(r => r.steg.forEach(n => { if (typeof n.s === 'string') n.s = n.s.replaceAll('ringer från festivalens sambandscentral', 'ringer från evenemangets sambandscentral').replaceAll('] under festivalen. [', '] under evenemanget. [').replaceAll('] under festivalen. Senast', '] under evenemanget. Senast'); }));
   s.org.forEach(n => { if (n.ansvar === 'Leder festivalen och ansvarar för programmet.') n.ansvar = 'Leder evenemanget och ansvarar för programmet.'; if (n.alias === 'Festivalledning' && !JSON.stringify(s.rutiner).includes('Festivalledning')) n.alias = 'Evenemangsledning'; });
+  stadaSamband(s); exSamband(s, x);
   if (rv < 7 && !s.inst.platser['farliga platser i området']) s.inst.platser['farliga platser i området'] = 'Svartån';
   if (rv < 2) { // namn på stegen, och nytt innehåll i steget för medvetslös om ingen har ändrat det
     const g = { brand: { lage: 'Det brinner, rädda och larma', sprider: 'Branden går inte att släcka', vanta: 'Väntar på räddningstjänsten', slackt: 'Branden är släckt' }, brak: { pagar: 'Pågår bråket?', ingrip: 'Ordningsvakter ingriper', skada: 'Kontrollera skador', efter: 'Avslut efter bråk' }, pdv: { led: 'Polisen leder insatsen', led2: 'Insatsen pågår' }, saknad: { direkt: 'Barn eller sårbar vuxen, polisen direkt', sok: 'Sökning i området', eskalera: 'Inte hittad, polisen leder', hittad: 'Personen är hittad' } };

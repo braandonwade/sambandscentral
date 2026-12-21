@@ -41,6 +41,7 @@ const VERSION = '{ver}';
 {r('export.js')}
 {r('editor.js')}
 {r('org.js')}
+{r('samband.js')}
 {r('runsheet.js')}
 {r('drift.js')}
 {r('kopior.js')}

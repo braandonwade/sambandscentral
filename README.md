@@ -19,6 +19,7 @@ Allt som skrivs in sparas bara i webbläsaren på den dator som används. Inget 
 | `kalla/bas.js` | Lagring, uppdatering av sparade uppgifter, väder och VMA |
 | `kalla/exempel.js` | Exempeldata: en påhittad dag med över hundra ärenden |
 | `kalla/org.js` | Organisationsträdet |
+| `kalla/samband.js` | Sambandsplanen: talgrupper och vem som hör vem |
 | `kalla/editor.js` | Processlinjen för att ändra rutiner |
 | `kalla/runsheet.js` | Inläsning av runsheet från Excel |
 | `kalla/kopior.js` | Automatiska säkerhetskopior och besked om ny version |

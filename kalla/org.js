@@ -1,7 +1,7 @@
 /* ---------- Organisation ---------- */
 /* Varje roll har en plats i trädet (under), ansvar, mandat, talgrupp och vem som har rollen.
    Alias är andra namn som rutinerna kan använda för rollen. */
-const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', res: '', extern: false, sida: false, linje: false, fri: false, bx: null, by: null, sx: null, sy: null, stod: [], ihop: false, namn: '', tel: '', ...x });
+const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', tg: {}, tfnNas: false, res: '', extern: false, sida: false, linje: false, fri: false, bx: null, by: null, sx: null, sy: null, stod: [], ihop: false, namn: '', tel: '', ...x });
 /* Grundorganisationen följer evenemangets organisation och säkerhetsorganisationen */
 const GAMLA_GRUND = 'Festivalledning|Säkerhetschef|Operatör|Ordningsvakter|Väktare|Publikvärdar|Sjukvård|Fältande socialsekreterare|Scenansvarig|Teknik|Kommunikatör|Samverkan|Polisens insatschef|Räddningstjänsten|TiB';
 function grundOrg(resurser = []) {
@@ -62,7 +62,7 @@ let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 
 const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, n.namn, n.tel].some(x => String(x || '').toLowerCase().includes(q)); };
 function ruta(n, vald) {
   const vem = harNamn(n) ? `<span class="vem"><b>${esc(n.namn || 'Namn saknas')}</b>${n.tel ? ` <span class="nw">${esc(n.tel)}</span>` : ''}</span>` : '';
-  const rad = n.kanal ? `<span class="kan">${esc(n.kanal)}</span>` : '';
+  const rad = n.kanal ? `<span class="kan" title="${esc(n.kanal)}">${esc(kanKort(n))}</span>` : '';
   const led = barnTill(n.id).length > 0, tomt = !led && !ext(n) && !harNamn(n) ? '<i class="otom" title="Inget namn ifyllt"></i><span class="sr">Inget namn ifyllt</span>' : '';
   const kl_ = `oruta ${led ? 'ledare' : ''} ${n.under || n.fri ? '' : 'topp'} ${tomt ? 'tomro' : ''} ${n.id === vald ? 'vald' : ''} ${ext(n) ? 'ext' : ''} ${oSok ? (traff(n) ? 'traff' : 'dim') : ''}`;
   if (oByter === n.id) return `<div class="${kl_}"><input id="onamn" class="onamn" value="${esc(n.roll)}" maxlength="60" aria-label="Rollens namn" autocomplete="off">${vem}${rad}</div>`;
@@ -100,10 +100,10 @@ function vOrg(i) {
   const egna_ = rotter().filter(x => !ext(x)), huvud = egna_.length ? egna_ : rotter(), sido = egna_.length ? rotter().filter(ext) : [];
   const trad = S.org.length ? `<div class="tradram"><div class="otoppzon">Släpp här för att lägga rollen högst upp</div><div class="trad"><div class="tradin ${oLay}"><ul class="ohuvud">${huvud.map(x => gren(x, i, sett, visa)).join('')}</ul>${sido.length ? `<ul class="osido">${sido.map(x => gren(x, i, sett, visa)).join('')}</ul>` : ''}${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
   const verktyg = oSkarm ? `<button class="btn liten" data-oskarm>Avsluta skärmläge</button>` : `<label class="osok"><span class="sr">Sök roll eller person</span><input id="osok" type="search" value="${esc(oSok)}" placeholder="Sök roll eller person" autocomplete="off"></label>${oSok ? `<span class="tips">${antal === 1 ? 'En träff' : `${antal} träffar`}</span>` : ''}
-    ${zoom}<button class="btn" data-onytt>Lägg till roll</button><span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button></span>
-    <div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>
-    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och namn till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla namn och telefonnummer</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
-  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy === 'lista' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn och tryck på backsteg för att ta bort den markerade rollen. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, vid kanten för att lägga den bredvid, på rutan Stöd för att göra den till stödfunktion eller på en linje för att hänga den på linjen. Släpp på en tom yta för att placera den fritt, eller på raden överst för att lägga den högst upp.</p>'}${orgLarm()}${oVy === 'lista' && !oSkarm ? orgLista(i) : trad}</div>${n ? orgPanel(n) : ''}</div>`;
+    ${zoom}${oVy === 'samband' ? '<button class="btn" data-sbny>Ny talgrupp</button>' : '<button class="btn" data-onytt>Ny roll</button>'}<span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button><button class="btn" data-ovy="samband" aria-pressed="${oVy === 'samband'}">Samband</button></span>
+    ${oVy === 'samband' ? '' : `<div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>`}
+    <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och sambandsplan till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla namn och telefonnummer</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
+  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy !== 'trad' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn och tryck på backsteg för att ta bort den markerade rollen. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, vid kanten för att lägga den bredvid, på rutan Stöd för att göra den till stödfunktion eller på en linje för att hänga den på linjen. Släpp på en tom yta för att placera den fritt, eller på raden överst för att lägga den högst upp.</p>'}${oVy === 'samband' && !oSkarm ? orgSamband() : orgLarm() + (oVy === 'lista' && !oSkarm ? orgLista(i) : trad)}</div>${n ? orgPanel(n) : ''}</div>`;
 }
 /* Listan: en rad per roll i trädets ordning, med vem som har rollen nu. Lättare att läsa på halv skärm. */
 function orgLista(i) {
@@ -121,7 +121,8 @@ function orgPanel(n) {
   <div class="ovem"><label>Vem har rollen<input data-o="namn" value="${esc(n.namn)}" maxlength="120" autocomplete="off" placeholder="Namn"></label><label>Telefon<input data-o="tel" value="${esc(n.tel)}" maxlength="60" autocomplete="off" inputmode="tel"></label></div>
   <label>Kallas också<input data-o="alias" value="${esc(n.alias)}" maxlength="120" autocomplete="off" placeholder="Till exempel Vaktchef, Arrangör"></label>
   <p class="tips orut">${rut.length ? `Nämns i rutinerna ${rut.map(esc).join(', ')}.` : 'Nämns inte i någon rutin.'} Skriv flera namn med komma emellan.</p>
-  <div class="par"><label>Under<select data-o="under">${opt(forald, n.under && orgRoll(n.under) ? n.under : '')}</select></label><label>Talgrupp<input data-o="kanal" value="${esc(n.kanal)}" maxlength="40" autocomplete="off"></label></div>
+  ${sbPanel(n)}
+  <label>Under<select data-o="under">${opt(forald, n.under && orgRoll(n.under) ? n.under : '')}</select></label>
   <label>Ansvar<textarea data-o="ansvar" rows="3" maxlength="400">${esc(n.ansvar)}</textarea></label>
   <label>Får besluta om<textarea data-o="beslut" rows="2" maxlength="300">${esc(n.beslut)}</textarea></label>
   <div class="par"><div class="ochkar"><label class="ochk"><input type="checkbox" data-o="extern" ${n.extern ? 'checked' : ''}> Extern samverkanspart</label></div></div>
@@ -219,7 +220,7 @@ const anvandaNamn = n => new Set(rutinerFor(n).length ? namnFor(n).filter(x => r
 function varnaNamn(n, fore) { const kvar = namnFor(n), bort = [...fore].filter(x => !kvar.includes(x)); if (bort.length) toast(`${bort.map(x => x[0].toUpperCase() + x.slice(1)).join(', ')} nämns i rutinerna. Skriv det under Kallas också om rutinerna ska hitta rollen.`); }
 function nyUnder(n) { const x = nyRoll('Ny roll', n ? n.id : ''); if (n) n.ihop = false; S.org.push(x); oByter = x.id; spara(); ga('org/' + x.id); }
 function orgKlick(d) {
-  const [, vi] = vag(), n = orgRoll(vi);
+  const [, vi] = vag(), n = orgRoll(vi); if (sbKlick(d)) return true;
   if ('onytt' in d) { nyUnder(null); return true; }
   if ('oplus' in d) { nyUnder(orgRoll(d.oplus)); return true; }
   if ('ostodbort' in d) { const n2 = orgRoll(vag()[1]); if (n2) { const u = angerbart('Kopplingen är borttagen.', 'org'); n2.stod = n2.stod.filter(x => x !== d.ostodbort); spara(); rita(); u(); } return true; }
@@ -235,7 +236,7 @@ function orgKlick(d) {
   if ('omeny' in d) { oMeny = !oMeny; oVisaM = false; rita(); return true; }
   if ('oskriv' in d) { oMeny = false; rita(); setTimeout(() => print(), 50); return true; }
   if ('oexcel' in d) { oMeny = false; rita(); try { orgExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } return true; }
-  if ('omall' in d) { oMeny = false; rita(); ladda(`organisation-${stampel()}.json`, JSON.stringify({ typ: 'sambandscentral-organisation', v: 1, org: S.org.map(x => ({ ...x, resNamn: S.resurser.find(r => r.id === x.res)?.namn || '' })) }, null, 1), 'application/json'); return true; }
+  if ('omall' in d) { oMeny = false; rita(); ladda(`organisation-${stampel()}.json`, JSON.stringify({ typ: 'sambandscentral-organisation', v: 2, talgrupper: S.talgrupper, org: S.org.map(x => ({ ...x, resNamn: S.resurser.find(r => r.id === x.res)?.namn || '' })) }, null, 1), 'application/json'); return true; }
   if ('olas' in d) { oMeny = false; $('#orgfil').click(); return true; }
   if ('otom' in d) { oMeny = false; if (!S.org.some(harNamn)) { rita(); toast('Det finns inga namn att tömma.'); return true; } const u = angerbart('Alla namn och telefonnummer är tömda.', 'org'); S.org.forEach(x => { x.namn = x.tel = ''; }); spara(); rita(); u(); return true; }
   if ('ogrund' in d) { oMeny = false; const u = angerbart('Grundorganisationen är återställd.', 'org'); S.org = grundOrg(S.resurser); spara(); ga('org'); u(); return true; }
@@ -247,9 +248,10 @@ function orgKlick(d) {
 const senare = () => nere ? (vantar = true) : setTimeout(() => rita());
 function orgAndra(t) {
   const d = t.dataset;
-  if (t.id === 'orgfil') { const f = t.files[0]; t.value = ''; f?.text().then(x => { let j = null; try { j = JSON.parse(x); } catch { } const o = Array.isArray(j?.org) ? j.org : null; if (!o) return toast('Filen gick inte att läsa. Välj en fil som sparats från Organisation.'); const u = angerbart('Organisationen är inläst.', 'org'); S.org = stada({ ...S, org: o.map(n => ({ ...n, res: S.resurser.find(r => r.namn === n.resNamn)?.id || '' })) }).org; spara(); ga('org'); u(); }); return true; }
+  if (t.id === 'orgfil') { const f = t.files[0]; t.value = ''; f?.text().then(x => { let j = null; try { j = JSON.parse(x); } catch { } const o = Array.isArray(j?.org) ? j.org : null; if (!o) return toast('Filen gick inte att läsa. Välj en fil som sparats från Organisation.'); const u = angerbart('Organisationen är inläst.', 'org', 'talgrupper'); const nyS = stada({ ...S, exempel: false, talgrupper: Array.isArray(j.talgrupper) ? j.talgrupper : S.talgrupper, org: o.map(n => ({ ...n, res: S.resurser.find(r => r.namn === n.resNamn)?.id || '' })) }); S.org = nyS.org; S.talgrupper = nyS.talgrupper; spara(); ga('org'); u(); }); return true; }
   const n = orgRoll(vag()[1]); if (!n) return false;
-  if (d.o) { const fore = anvandaNamn(n); if (d.o === 'extern' || d.o === 'sida') n[d.o] = t.checked;
+  if (d.o) { const fore = anvandaNamn(n); if (d.o === 'extern' || d.o === 'sida' || d.o === 'tfnNas') n[d.o] = t.checked;
+    else if (d.o === 'tg') { if (t.value) n.tg[d.tgid] = t.value; else delete n.tg[d.tgid]; synkKanal(S); }
     else if (d.o === 'stodny') { if (t.value) n.stod = [...n.stod, t.value]; } else { const v = t.value.trim(); if (d.o === 'under' && under(n.id).has(v)) return true; n[d.o] = v; } spara(); if (d.o === 'roll' || d.o === 'alias') varnaNamn(n, fore); senare(); return true; }
   return false;
 }
@@ -261,7 +263,7 @@ function sparaNamn(behall) {
 function orgExcel() {
   const ov = n => orgRoll(n.under)?.roll || '';
   xlsxBok(`organisation-${stampel()}`, [
-    { namn: 'Roller', rader: [['Roll', 'Under', 'Namn', 'Telefon', 'Talgrupp', 'Stödfunktion', 'Stöttar', 'Kallas också', 'Ansvar', 'Får besluta om', 'Extern'], ...S.org.map(n => [n.roll, ov(n), n.namn, n.tel, n.kanal, n.sida ? 'Ja' : '', n.fri ? (n.stod.map(malNamn).filter(Boolean).join(', ') || 'Hela organisationen') : n.linje ? 'På linjen' : '', n.alias, n.ansvar, n.beslut, ext(n) ? 'Ja' : ''])], bredd: [30, 24, 24, 16, 14, 12, 24, 22, 50, 40, 8] }]);
+    { namn: 'Roller', rader: [['Roll', 'Under', 'Namn', 'Telefon', 'Talgrupp', 'Stödfunktion', 'Stöttar', 'Kallas också', 'Ansvar', 'Får besluta om', 'Extern'], ...S.org.map(n => [n.roll, ov(n), n.namn, n.tel, n.kanal, n.sida ? 'Ja' : '', n.fri ? (n.stod.map(malNamn).filter(Boolean).join(', ') || 'Hela organisationen') : n.linje ? 'På linjen' : '', n.alias, n.ansvar, n.beslut, ext(n) ? 'Ja' : ''])], bredd: [30, 24, 24, 16, 24, 12, 24, 22, 50, 40, 8] }, ...sbBlad()]);
 }
 
 /* ---------- Händelser: sök, byt namn, flytta med musen ---------- */
