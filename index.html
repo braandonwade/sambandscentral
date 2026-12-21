@@ -14,7 +14,7 @@
 if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 22.22'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 22.48'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -50,7 +50,7 @@ nav em{font-style:normal;font-weight:700;background:var(--ice);color:var(--ink);
 .halv .band{padding-inline:1rem}.halv .lage b,.halv .vad b{font-size:1.9rem}.halv .vad,.halv .lage span{font-size:1rem}
 .smal .band{flex-wrap:wrap;padding:.7rem 1rem}.smal .vad{margin:0}
 .larm{flex:none}.larm div{padding:.45rem 1.5rem;font-size:1.25rem;display:flex;gap:1rem;font-weight:500}.larm b{flex:none}
-.larm .stab{background:var(--gul);color:var(--ink)}.larm .varn{background:var(--org);color:#1c0d00}.larm .vma{background:#a80d1c;font-size:1.4rem;padding-block:.7rem}
+.larm .stab{background:var(--gul);color:var(--ink)}.larm .varn{background:var(--gulk);color:var(--ink)}.larm .varn.n-orange{background:var(--org);color:#1c0d00}.larm .varn.n-red{background:var(--rod);color:#fff}.larm .vma{background:#a80d1c;font-size:1.4rem;padding-block:.7rem}
 .halv .larm div,.smal .larm div{padding-inline:1rem;font-size:1.1rem}.smal .larm div{display:block}
 
 .falt{padding:.8rem 1.2rem;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -83,7 +83,7 @@ nav em{font-style:normal;font-weight:700;background:var(--ice);color:var(--ink);
 .ar .st{text-align:right;font-size:1.15rem;font-weight:600;white-space:nowrap}.ar .st small{font-weight:400}.ar .st u{text-decoration:none;background:var(--rod);color:#fff;padding:0 .4rem}
 .ar.sen .st small{background:var(--gulk);font-weight:700;padding:0 .4rem}
 .tat .ar{padding-block:.16rem;margin-bottom:.22rem}.tat .ar .vd small{display:none}.tat .ar b{font-size:1.15rem}.tat .ar .nr{font-size:1.15rem}.tat .ar .st{display:flex;gap:.6rem;font-size:1.04rem}
-.hp2{display:grid;grid-template-columns:1.9rem 3.3rem 1fr;gap:0 .7rem;align-items:start;padding:.4rem 0}
+.hp2{display:grid;grid-template-columns:1.9rem 3.9rem 1fr;gap:0 .7rem;align-items:start;padding:.4rem 0}
 .hp2 time{font-size:1.2rem;font-weight:700;line-height:1.35rem}.hp2 b{display:block;font-size:1.12rem;font-weight:600;line-height:1.2}.hp2 small{font-size:1rem;color:var(--ice)}
 .hp2.sen small{background:var(--gulk);color:var(--ink);font-weight:600;padding:0 .35rem}
 .bock{width:1.8rem;height:1.8rem;border:.15rem solid #fff;background:none}.bock:hover{background:var(--gron)}
@@ -225,7 +225,7 @@ dialog{margin:auto;border:0;padding:1.6rem;width:min(42rem,94vw);color:var(--ink
 .tlhopp{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 
 /* Schemat ritas tre fönster brett och flyttas med transform */
-.bana>.spar,.axel>.spar,.tlager>.spar{position:absolute;top:0;bottom:0;left:-100%;width:300%;margin:0;will-change:transform}
+.bana>.spar,.axel>.spar,.tlager>.spar{position:absolute;top:0;bottom:0;left:-100%;width:300%;margin:0}
 .axel{overflow:hidden}
 .tlager{position:absolute;top:0;bottom:0;right:0;overflow:hidden;pointer-events:none;z-index:3}
 .tlager .nu{top:1.5rem}
@@ -267,9 +267,9 @@ body.skriv{background:#fff;height:auto;overflow:visible;display:block}
 .delad{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);height:100%}
 .dvanster{background:var(--navy);color:#fff;display:flex;flex-direction:column;min-height:0;overflow:hidden;font-size:.86rem}
 .dvanster .band{min-height:4rem;padding:.45rem 1.2rem}.dvanster .prog{height:13.5rem;padding-inline:1.2rem}
-.dvanster .tre{display:flex;flex-direction:column;flex:1;min-height:0}
-.dvanster .tre .falt{flex:1;min-height:0}.dvanster .tre .res{display:none}
-.dvanster .fit{overflow:auto;flex:1;min-height:0}.dvanster .fit .it[hidden]{display:flex}
+.dvanster .tre{grid-template-columns:1.15fr 1fr;grid-template-rows:fit-content(58%) minmax(0,1fr)}.dvanster .arenden{grid-column:1/-1}
+
+
 .dvanster a.ar.aktiv{outline:3px solid var(--gul);outline-offset:-3px}
 .dhoger{overflow:auto;min-height:0;position:relative;background:var(--bg, #fff);border-left:4px solid var(--gul)}
 .dstang{position:sticky;top:0;float:right;z-index:5;margin:.6rem .8rem 0 0;background:var(--navy);color:#fff;padding:.35rem .8rem;font-weight:600;text-decoration:none}
@@ -298,11 +298,11 @@ body.skriv{background:#fff;height:auto;overflow:visible;display:block}
 .pagar{font-style:normal;font-weight:700;background:var(--navy);color:#fff;padding:.05rem .4rem;margin-right:.3rem;font-size:.85rem}
 .saknas{font-weight:400;opacity:.6}
 .schrad.snu .schhuvud{box-shadow:inset .3rem 0 0 var(--navy)}
-.schrad.sforbi:not(.soppen) .schhuvud{opacity:.55}
+.schrad.sforbi:not(.soppen) .schhuvud{opacity:.74}
 .schrad.shp .schhuvud{grid-template-columns:7.4rem minmax(0,1fr) auto}
 .stext{min-width:0}.stext b{display:block}.stext small{display:block;font-size:.9rem;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .schrad.ssen .stid{color:var(--rod)}
-.schrad.sklar .stext{text-decoration:line-through;opacity:.55}
+.schrad.sklar .stext{text-decoration:line-through;opacity:.78}
 .schsnabb{padding:0 .5rem;white-space:nowrap}
 .schinget{padding:.6rem .5rem;opacity:.75}
 .schform{flex:1 0 100%;background:var(--ice);padding:.9rem 1rem 1rem;border-top:1px solid #c9d6e3}
@@ -361,7 +361,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 .olista td:first-child a{font-weight:600;text-decoration:none}.olista td:first-child a:hover{text-decoration:underline}
 .olista tr.otop td{border-top:2px solid var(--navy)}.olista tr.otop td:first-child a{font-weight:700;font-size:1.08rem}
 .olista tr.oext td:first-child a{font-style:italic}
-.olista tr.vald td{background:var(--ice)}.olista .ledig{font-style:normal;background:var(--gul);padding:0 .3rem}.olista .otomt{opacity:.6}
+.olista tr.vald td{background:var(--ice)}.olista .ledig{font-style:normal;background:var(--gul);padding:0 .3rem}.olista .otomt{opacity:.75}
 .olista td:last-child{white-space:nowrap;font-weight:600}
 
 
@@ -401,7 +401,7 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .rpval{display:flex;align-items:center;gap:.5rem;font-weight:600}.rpval select{width:auto}
 .rptalrad{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.6rem}.rptal{background:var(--ice);padding:.7rem 1rem;min-width:10rem}.rptal b{display:block;font-size:1.8rem;letter-spacing:-.02em}.rptal small{display:block;font-size:.85rem;opacity:.8}
 .rptre{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem 2.5rem}.rptre h2,.rprub{font-size:1.2rem;margin:0 0 .5rem}.rprub{margin-top:1.8rem}
-.rpstap{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) 2rem;gap:.5rem;align-items:center;padding:.15rem 0}.rpstap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpstap i{height:.9rem;background:linear-gradient(90deg,var(--b3) var(--w),#eef3f8 var(--w))}.rpstap b{text-align:right}
+.rpstap{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr) 2rem;gap:.5rem;align-items:center;padding:.15rem 0}.rpstap span{line-height:1.15;overflow-wrap:anywhere}.rpstap i{height:.9rem;background:linear-gradient(90deg,var(--b3) var(--w),#eef3f8 var(--w))}.rpstap b{text-align:right}
 .rpavv{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem 2rem}.rpavv h3{font-size:1rem}.rpavv h3 small{background:var(--navy);color:#fff;padding:0 .4rem;font-size:.85rem}.rpavv ul{list-style:none}.rpavv li{padding:.15rem 0}
 
 /* Övning */
@@ -429,12 +429,12 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .vchip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border-radius:1rem;font-size:.95rem;font-weight:600;white-space:nowrap;background:var(--gulk);color:var(--ink)}
 .vchip small{font-weight:400;opacity:.8}.vchip.v2,.vchip.a3{background:var(--org)}.vchip.v3,.vchip.a4{background:var(--rod);color:#fff}.vchip.a1{background:var(--ice)}.vchip.a2{background:var(--gulk)}
 .halv .v6 .vc{width:2.4rem}.halv .vc:nth-child(n+5){display:none}.halv .vbild{gap:.7rem}.halv .vvind b{font-size:1.7rem}.halv .vvind small{display:none}
-.dvanster .vc:nth-child(n+4){display:none}.smal .v6{display:none}
+.dvanster .v6{display:none}.smal .v6{display:none}
 /* Väderraden i schemat */
 .vbana{background:none}.vt{position:absolute;top:.1rem;bottom:.1rem;display:flex;align-items:center;gap:.3rem;padding:0 .35rem;color:#fff;text-decoration:none;border-left:1px solid var(--b2);font-size:.9rem;white-space:nowrap;overflow:hidden}
 .vt .vik{width:1.5rem;height:1.6rem}.vt b{font-weight:600}.vt span{opacity:.85;overflow:hidden;text-overflow:ellipsis}
 .vt.n1{background:rgba(255,216,74,.22);box-shadow:inset 0 -.22rem 0 var(--gulk)}.vt.n2{background:rgba(217,47,47,.35);box-shadow:inset 0 -.22rem 0 var(--rod)}.vt.n1 span,.vt.n2 span{opacity:1;font-weight:600}
-.vt.forbi{opacity:.45}
+.vt.forbi{opacity:.75}
 /* Sidan Väder */
 .vsida h2{font-size:1.25rem}.vtopp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0 1.4rem}
 .vpanel{border:1px solid #d3e0ec;border-radius:.4rem;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.6rem}
@@ -462,7 +462,7 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .vkorten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-bottom:1rem}
 .vkort{border:1px solid #d3e0ec;border-radius:.4rem;padding:.9rem 1rem;border-top:.35rem solid var(--gron)}.vkort.n1{border-top-color:var(--gulk)}.vkort.n2{border-top-color:var(--rod)}
 .vkort h2 small{font-weight:400;font-size:.95rem}.vkort .vik{width:4rem;height:4.4rem}
-.vkl{list-style:none;margin-top:.5rem}.vkl li{display:flex;justify-content:space-between;padding:.3rem .4rem;border-bottom:1px solid #e6eef5}.vkl li.n1{background:#fff6cc}.vkl li.n2{background:#fde0e0}.vkl li.n2 b{color:var(--rod)}
+.vkl{list-style:none;margin-top:.5rem}.vkl li{display:flex;justify-content:space-between;padding:.3rem .4rem;border-bottom:1px solid #e6eef5}.vkl li.n1{background:#fff6cc}.vkl li.n2{background:#fde0e0}.vkl li.n2 b{color:#a81c1c}
 .vtimme{margin:.5rem 0 1rem}.vtimme summary{cursor:pointer;font-weight:600;padding:.4rem 0}.vtab td.n1{background:#fff6cc}.vtab td.n2{background:#fde0e0;font-weight:700}.vtab .vpil{width:1rem;height:1rem;vertical-align:-.15rem}
 .varn.v2{border-left-color:var(--org)}.varn.v3{border-left-color:var(--rod)}
 .vblixt{width:.9rem;height:1.1rem;fill:currentColor}
@@ -609,7 +609,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .enh{display:flex;align-items:center;gap:.5rem;font-weight:400;width:9.5rem}.enh input{width:5.8rem}
 .ins input.saknas{background:#fff8d6}
 .kopstatus{background:var(--ice);padding:.9rem 1.1rem;margin-bottom:1.8rem;min-height:4.4rem}.kopstatus.obs{background:var(--gul)}.kopstatus b{display:block;font-size:1.2rem}
-.underflik[aria-label="Inställningar"]{margin-top:1.1rem;margin-bottom:1.6rem}.underflik[aria-label="Inställningar"] a{padding:.45rem .9rem;font-size:1.08rem}.smal .underflik[aria-label="Inställningar"] a{padding:.4rem .7rem;font-size:1rem}
+#sida .underflik{margin-top:1.1rem;margin-bottom:1.4rem}#sida .underflik a{display:flex;align-items:center;padding:.45rem .9rem;font-size:1.08rem}.smal #sida .underflik a{padding:.4rem .7rem;font-size:1rem}.smal #sida .underflik{min-height:0;overflow:visible}
 .ins .rutn{align-items:end}.ins .rutn input{height:2.5rem}
 
 /* Plats för tresiffriga ärendenummer */
@@ -651,7 +651,49 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .sbt th,.sbt td,.sbt button{white-space:normal;overflow-wrap:break-word}.sbt .nw{white-space:nowrap}.sbt thead small{padding:0 .15rem}.sbt tbody tr.sv th,.sbt tbody tr.sv th button:hover{background:var(--gul)}
 .halv .otopp .osok input{width:8.2rem}.halv .otopp .btn{padding-inline:.52rem}.halv .otopp .ozoom .ozv{min-width:3.5rem}
 .bred .sbk1{width:20rem}.bred .sbk2{width:18rem}
-@media print{.orgsida:has(.sbt){page:orgs}.sblage,.sbhj,.sbtfn:not(.ok):not(.obs){display:none!important}.sbram{overflow:visible}.sbt{min-width:0;font-size:.8rem;zoom:.9}.sbk1{width:16.5rem!important}.sbk2{width:7.5rem!important}.sbt thead b{font-size:.92rem}.sbt thead button{padding:.25rem .1rem}.sbt thead th,.sbt tbody th{position:static}.sbtitel{display:block;font-weight:600;margin:.2rem 0 .8rem}.sbt td,.sbt tbody th button{height:auto;min-height:0;padding-block:.14rem}.sbt tbody th small{display:inline;margin-left:.4rem}.sbt i{width:.9rem;height:.9rem}.sbt tr{break-inside:avoid}.sbt .sbext tr:first-child th{padding-top:.5rem}.sbt,.sbt *,.sbforkl *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.orgsida:has(.sbt){page:orgs}.sblage,.sbhj,.sbtfn:not(.ok):not(.obs){display:none!important}.sbram{overflow:visible}.sbt{min-width:0;font-size:.8rem;zoom:.9}.sbk1{width:16.5rem!important}.sbk2{width:8.8rem!important}.sbt thead b{font-size:.92rem}.sbt thead button{padding:.25rem .1rem}.sbt thead th,.sbt tbody th{position:static}.sbtitel{display:block;font-weight:600;margin:.2rem 0 .8rem}.sbt td,.sbt tbody th button{height:auto;min-height:0;padding-block:.14rem}.sbt tbody th small{display:inline;margin-left:.4rem}.sbt i{width:.9rem;height:.9rem}.sbt tr{break-inside:avoid}.sbt .sbext tr:first-child th{padding-top:.5rem}.sbt,.sbt *,.sbforkl *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.sbt thead .sbplus{border-top:.45rem solid transparent}.sbt thead .sbplus button{border:2px dashed var(--b3);border-radius:.4rem;height:auto;width:auto;margin:.35rem 0 0 .7rem;padding:.35rem .7rem}.sbt thead .sbplus b{font-size:1rem}
+.sbpanel>.btn{clear:both;margin-top:.2rem}
+@media print{.sbt .sbplus button,.sbpanel>.btn{display:none}}
+/* Många talgrupper: rubrikerna vrids, så att alla får plats */
+.sbt.tatt{min-width:calc(24rem + var(--kol)*2.5rem)}.sbt.tatt thead th[style]{vertical-align:bottom}.sbt.tatt thead th[style] button{writing-mode:vertical-rl;transform:rotate(180deg);width:auto;height:11rem;margin:0 auto;text-align:left;padding:.3rem .1rem;overflow:hidden}.sbt.tatt thead b,.sbt.tatt thead small{white-space:nowrap}.sbt.tatt thead em{display:none}
+@media print{.sbt.fler{min-width:0;zoom:.84}.sbt.fler thead th[style]{vertical-align:bottom}.sbt.fler thead th[style] button{writing-mode:vertical-rl;transform:rotate(180deg);width:auto;height:11rem;margin:0 auto;text-align:left;padding:.3rem .1rem;overflow:hidden}.sbt.fler thead b,.sbt.fler thead small{white-space:nowrap}.sbt.fler thead em{display:none}}
+
+/* ---------- Genomgång av layouten ---------- */
+/* Linjen för nu går bakom texten */
+.tlager .nu{width:.16rem}.gig b,.gig span{background-color:inherit;box-shadow:0 0 0 .12rem transparent}.gig{background-clip:padding-box}.vt>*{position:relative;z-index:4}
+.hp2 time small{display:block;font-size:.92rem;font-weight:500;line-height:1.1}.hp2.sen time small{background:none;padding:0;color:inherit}
+.utk{background:none!important;border:1px solid currentColor;font-size:.92rem;font-weight:500;opacity:.85}
+/* Ärendets högra spalt */
+.hoger>header{flex-wrap:wrap;gap:.1rem .8rem}.hoger h1{white-space:nowrap;font-size:1.7rem}.hoger .exph{white-space:nowrap}.hoger>header>span:not(.exph){order:3;flex:1 0 100%}
+.folj{gap:.4rem .35rem}.folj span{flex:1 0 100%}
+/* Rapporten */
+.rapport .exrad{margin-bottom:1rem}.halv .rptre section:last-child{grid-column:1/-1}.halv .rptre section:last-child .rpstaplar{columns:2;column-gap:2.5rem}.rpstap{break-inside:avoid}.rptre section:last-child .rpstap{grid-template-columns:4.2rem minmax(0,1fr) 2rem}
+/* Scenariot i övningen */
+.ovred textarea{min-width:20rem;width:100%;resize:vertical;line-height:1.25}.ovred td{vertical-align:top}
+.halv .ovred,.halv .ovred tbody,.smal .ovred,.smal .ovred tbody{display:block}.halv .ovred thead,.smal .ovred thead{display:none}
+.halv .ovred tr{display:grid;grid-template-columns:5rem 8.5rem minmax(0,1fr) minmax(0,1fr) 6rem;gap:.4rem .6rem;padding:.8rem 0;border-bottom:1px solid #c9d6e3}.halv .ovred td{padding:0;border:0;min-width:0}.halv .ovred td:nth-child(5){grid-column:1/4}.halv .ovred td:nth-child(6){grid-column:4/6}.halv .ovred td:nth-child(7){grid-column:5;grid-row:1;align-self:end}
+.smal .ovred tr{display:grid;gap:.5rem;padding:.9rem 0;border-bottom:2px solid #c9d6e3}.smal .ovred td{padding:0;border:0}
+.halv .ovred td[data-l]::before,.smal .ovred td[data-l]::before{content:attr(data-l);display:block;font-weight:600;font-size:.95rem}.halv .ovred td>:is(input,select,textarea),.smal .ovred td>:is(input,select,textarea){width:100%;min-width:0}
+/* Schemat */
+.schema .topp2{margin-bottom:.8rem}.schscener{margin:.7rem 0 0}
+/* Hel skärm: status och tider ligger närmare det de hör till */
+.bred .inre:has(.arlista),.bred .inre.schema{max-width:78rem}
+.bred .ins{max-width:96rem;columns:2;column-gap:4.5rem}.bred .ins .block{break-inside:avoid}.bred .ins .kopstatus{column-span:all}
+/* Vädersidan på halv skärm */
+.halv .vtopp{grid-template-columns:1fr 1fr}.halv .vtopp>:last-child{grid-column:1/-1}
+/* Mobil */
+.smal .rad{align-items:stretch}.smal .ur{font-size:1.9rem;min-width:0;padding:.6rem .4rem .6rem 1rem}.smal .nytt{font-size:1.05rem;padding:0 .8rem}.smal .opknapp{margin:.45rem .4rem}
+.smal .ar b,.smal .ar small{white-space:normal;overflow:visible}.smal .vad{flex-wrap:wrap;gap:.6rem .8rem}
+.smal .prog>header{flex-wrap:wrap}.smal .prog>header>span:not(.tlnav){display:none}.smal .prog .tlnav{order:3}.smal .namn{font-size:.9rem;overflow-wrap:anywhere}
+.dvanster .res header .knapp:not(.mer){display:none}.dvanster .res header .mer{margin-left:auto}
+.bred .ins .block{margin-top:0}
+.smal .ar{grid-template-columns:auto auto minmax(0,1fr)}.smal .ar .st{grid-column:3;display:flex;gap:.6rem;align-items:baseline;justify-content:flex-start;text-align:left}.smal .ar .st small{display:inline}
+/* Roller och sambandsplan som flikar */
+.orgflik button{background:none;border:2px solid transparent;border-bottom:0;margin-bottom:-2px;padding:.45rem 1.1rem;font-size:1.08rem;font-weight:600}.orgflik button:hover{background:var(--ice)}.orgflik button[aria-current]{border-color:var(--navy);background:#fff;border-bottom:2px solid #fff}
+#sida .orgflik{margin:.5rem 0 .8rem}
+@media print{.orgflik{display:none!important}}
 </style>
 </head>
 <body>
@@ -659,7 +701,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-21 22.22';
+const VERSION = '2026-12-21 22.48';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -1243,13 +1285,13 @@ const rollerI = w => { const t = String(w).trim().toLowerCase(), exakt = S.org.f
 const ansvariga = () => { const m = new Map(); S.rutiner.forEach(r => r.steg.forEach(n => n.g.forEach(t => { const w = t.split('|')[1]?.trim(); if (w) { if (!m.has(w)) m.set(w, new Set()); m.get(w).add(r.namn); } }))); return m; };
 const rutinerFor = (n, namn = namnFor(n)) => { const s = new Set(); ansvariga().forEach((r, w) => { if (namn.includes(w.toLowerCase()) || namn.some(x => ordI(x, w))) r.forEach(q => s.add(q)); }); return [...s]; };
 const saknasIRutiner = () => { const s = new Set(); ansvariga().forEach((_, w) => delar(w).forEach(d => { if (!rollerI(d).length) s.add(d[0].toUpperCase() + d.slice(1)); })); return [...s].sort(); };
-const vemText = n => [[n.namn, n.tel].filter(Boolean).join(' '), n.kanal].filter(Boolean).join(', ');
+const vemText = n => [[n.namn, n.tel].filter(Boolean).join(' '), S.talgrupper.find(g => n.tg[g.id] === 't')?.namn].filter(Boolean).join(', ');
 /* Den som har en roll just nu, till åtgärder i rutinerna */
 const vemNu = w => { const r = rollerI(w); if (r.length === 1 && namnFor(r[0]).includes(String(w).trim().toLowerCase())) return vemText(r[0]); return r.map(n => { const v = vemText(n); return v ? `${n.roll} ${v}` : ''; }).filter(Boolean).join('; '); };
 
 const dagTxt = t => new Date(t).toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' });
 /* ---------- Visning ---------- */
-let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 'trad', oVisaM = false, oHjalp = false, oVisadVald = '', oZoom = null; /* oZoom null = anpassa efter skärmen */
+let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 'trad', oVyTrad = 'trad', oVisaM = false, oHjalp = false, oVisadVald = '', oZoom = null; /* oZoom null = anpassa efter skärmen */
 const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, n.namn, n.tel].some(x => String(x || '').toLowerCase().includes(q)); };
 function ruta(n, vald) {
   const vem = harNamn(n) ? `<span class="vem"><b>${esc(n.namn || 'Namn saknas')}</b>${n.tel ? ` <span class="nw">${esc(n.tel)}</span>` : ''}</span>` : '';
@@ -1290,11 +1332,11 @@ function vOrg(i) {
   /* Externa parter ritas för sig, så att de kan ligga under trädet när skärmen är smal */
   const egna_ = rotter().filter(x => !ext(x)), huvud = egna_.length ? egna_ : rotter(), sido = egna_.length ? rotter().filter(ext) : [];
   const trad = S.org.length ? `<div class="tradram"><div class="otoppzon">Släpp här för att lägga rollen högst upp</div><div class="trad"><div class="tradin ${oLay}"><ul class="ohuvud">${huvud.map(x => gren(x, i, sett, visa)).join('')}</ul>${sido.length ? `<ul class="osido">${sido.map(x => gren(x, i, sett, visa)).join('')}</ul>` : ''}${fria}<svg class="olinjer" aria-hidden="true"></svg></div></div></div>` : '<p class="ing">Ingen organisation inlagd ännu. Lägg till en roll för att börja.</p>';
-  const verktyg = oSkarm ? `<button class="btn liten" data-oskarm>Avsluta skärmläge</button>` : `<label class="osok"><span class="sr">Sök roll eller person</span><input id="osok" type="search" value="${esc(oSok)}" placeholder="Sök roll eller person" autocomplete="off"></label>${oSok ? `<span class="tips">${antal === 1 ? 'En träff' : `${antal} träffar`}</span>` : ''}
-    ${zoom}${oVy === 'samband' ? '<button class="btn" data-sbny>Ny talgrupp</button>' : '<button class="btn" data-onytt>Ny roll</button>'}<span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button><button class="btn" data-ovy="samband" aria-pressed="${oVy === 'samband'}">Samband</button></span>
+  const verktyg = oSkarm ? `<button class="btn liten" data-oskarm>Avsluta skärmläge</button>` : `<label class="osok"><span class="sr">Sök roll eller person</span><input id="osok" type="search" value="${esc(oSok)}" placeholder="Sök" autocomplete="off"></label>${oSok ? `<span class="tips">${antal === 1 ? 'En träff' : `${antal} träffar`}</span>` : ''}
+    ${zoom}${oVy === 'samband' ? '<button class="btn" data-sbny>Ny talgrupp</button>' : '<button class="btn" data-onytt>Ny roll</button>'}${oVy === 'samband' ? '' : `<span class="ovy" role="group" aria-label="Visa som"><button class="btn" data-ovy="trad" aria-pressed="${oVy === 'trad'}">Träd</button><button class="btn" data-ovy="lista" aria-pressed="${oVy === 'lista'}">Lista</button></span>`}
     ${oVy === 'samband' ? '' : `<div class="omeny"><button class="btn" data-ovisa aria-expanded="${oVisaM}">Visa</button>${oVisaM ? `<div class="omenyl">${oVy === 'trad' ? `<button data-opassa aria-pressed="${oPassa}">${oPassa ? '✓ ' : ''}Anpassa trädet till skärmen</button><button data-oskarm>Skärmläge</button>` : ''}<button data-ohjalp>${oHjalp ? 'Dölj hjälpen' : 'Så fungerar det'}</button></div>` : ''}</div>`}
     <div class="omeny"><button class="btn" data-omeny aria-expanded="${oMeny}">Exportera</button>${oMeny ? `<div class="omenyl"><button data-oskriv>Skriv ut eller spara som PDF</button><button data-oexcel>Roller och sambandsplan till Excel</button><button data-omall>Spara organisationen till fil</button><button data-olas>Läs in organisation från fil</button><button data-otom>Töm alla namn och telefonnummer</button><button data-ogrund>Återställ grundorganisationen</button></div>` : ''}<input type="file" id="orgfil" accept=".json" hidden></div>`;
-  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm || !oHjalp || oVy !== 'trad' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn och tryck på backsteg för att ta bort den markerade rollen. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, vid kanten för att lägga den bredvid, på rutan Stöd för att göra den till stödfunktion eller på en linje för att hänga den på linjen. Släpp på en tom yta för att placera den fritt, eller på raden överst för att lägga den högst upp.</p>'}${oVy === 'samband' && !oSkarm ? orgSamband() : orgLarm() + (oVy === 'lista' && !oSkarm ? orgLista(i) : trad)}</div>${n ? orgPanel(n) : ''}</div>`;
+  return `<div class="orgsida ${n ? 'medpanel' : ''} ${oSkarm ? 'skarm' : ''}"><div class="orgvanster"><header class="otopp"><h1>Organisation</h1>${verktyg}</header>${oSkarm ? '' : `<nav class="underflik orgflik" aria-label="Del av sidan"><button data-ovy="${oVyTrad}" ${oVy === 'samband' ? '' : 'aria-current="page"'}>Roller</button><button data-ovy="samband" ${oVy === 'samband' ? 'aria-current="page"' : ''}>Sambandsplan</button></nav>`}${oSkarm || !oHjalp || oVy !== 'trad' ? '' : '<p class="tips ohj">Klicka på en roll för att ändra den, dubbelklicka för att byta namn och tryck på backsteg för att ta bort den markerade rollen. Plusknapparna som syns när du håller musen över en roll lägger till en roll över, under eller som stödfunktion. Dra en roll för att flytta den: släpp mitt på en annan roll för att lägga den under, vid kanten för att lägga den bredvid, på rutan Stöd för att göra den till stödfunktion eller på en linje för att hänga den på linjen. Släpp på en tom yta för att placera den fritt, eller på raden överst för att lägga den högst upp.</p>'}${oVy === 'samband' && !oSkarm ? orgSamband() : orgLarm() + (oVy === 'lista' && !oSkarm ? orgLista(i) : trad)}</div>${n ? orgPanel(n) : ''}</div>`;
 }
 /* Listan: en rad per roll i trädets ordning, med vem som har rollen nu. Lättare att läsa på halv skärm. */
 function orgLista(i) {
@@ -1420,7 +1462,7 @@ function orgKlick(d) {
   if ('ofall' in d) { const x = orgRoll(d.ofall); x.ihop = !x.ihop; spara(); rita(); return true; }
   if ('opassa' in d) { oPassa = !oPassa; oVisaM = false; rita(); return true; }
   if ('ozoom' in d) { orgZooma(+d.ozoom); return true; }
-  if ('ovy' in d) { oVy = d.ovy; oVisaM = false; rita(); return true; }
+  if ('ovy' in d) { oVy = d.ovy; if (oVy !== 'samband') oVyTrad = oVy; oVisaM = false; rita(); return true; }
   if ('ovisa' in d) { oVisaM = !oVisaM; oMeny = false; rita(); return true; }
   if ('ohjalp' in d) { oHjalp = !oHjalp; oVisaM = false; rita(); return true; }
   if ('oskarm' in d) { oSkarm = !oSkarm; oSok = ''; oVisaM = false; ga('org'); return true; }
@@ -1622,21 +1664,21 @@ function orgSamband() {
   const R = sbRader(), G = S.talgrupper; if (sbVald && !orgRoll(sbVald)) sbVald = '';
   const rad = n => { const [kl_, t] = sbStatus(n), har = G.map(g => !!n.tg[g.id]), f = har.indexOf(true), l = har.lastIndexOf(true);
     return `<tr class="${kl_} ${oSok ? (traff(n) ? 'straff' : 'sn') : ''}"><th scope="row"><button data-sbvalj="${n.id}" aria-pressed="${n.id === sbVald}">${esc(n.roll || 'Ny roll')}${n.namn ? `<small>${esc(n.namn)}</small>` : ''}</button></th>${G.map((g, i) => { const v = n.tg[g.id] || ''; return `<td class="${i > f && i <= l ? 'lv' : ''} ${i >= f && i < l ? 'lh' : ''}" style="--tg:${TGFARG[i % TGFARG.length]}"><button data-sbcell="${n.id}|${g.id}" aria-label="${esc(n.roll)}, ${esc(g.namn)}: ${v === 't' ? 'talar och lyssnar' : v === 'l' ? 'lyssnar bara' : 'inte med'}"><i class="${v}"></i></button></td>`; }).join('')}<td class="sbst">${t}</td></tr>`; };
-  return `${sbLage(R)}<p class="sbtitel">Sambandsplan, ${esc(S.inst.namn)}, ${dagTxt(Date.now())}</p><div class="sbram"><table class="sbt" style="--kol:${G.length}"><colgroup><col class="sbk1">${G.map(() => '<col>').join('')}<col class="sbk2"></colgroup><thead><tr><th></th>${G.map((g, i) => { const k = S.org.filter(n => n.tg[g.id]).length; return `<th style="--tg:${TGFARG[i % TGFARG.length]}"><button data-sbtg="${g.id}" title="Ändra talgruppen"><b>${esc(g.namn)}</b>${g.syfte ? `<small>${esc(g.syfte)}</small>` : ''}<em>${k ? `${k} ${k === 1 ? 'roll' : 'roller'}` : 'tom'}</em></button></th>`; }).join('')}<th></th></tr></thead>
+  return `${sbLage(R)}<p class="sbtitel">Sambandsplan, ${esc(S.inst.namn)}, ${dagTxt(Date.now())}</p><div class="sbram"><table class="sbt ${G.length > 6 ? 'fler' : ''} ${G.length > (form === 'bred' ? 12 : 6) ? 'tatt' : ''}" style="--kol:${G.length}"><colgroup><col class="sbk1">${G.map(() => '<col>').join('')}<col class="sbk2"></colgroup><thead><tr><th></th>${G.map((g, i) => { const k = S.org.filter(n => n.tg[g.id]).length; return `<th style="--tg:${TGFARG[i % TGFARG.length]}"><button data-sbtg="${g.id}" title="Ändra talgruppen"><b>${esc(g.namn)}</b>${g.syfte ? `<small>${esc(g.syfte)}</small>` : ''}<em>${k ? `${k} ${k === 1 ? 'roll' : 'roller'}` : 'tom'}</em></button></th>`; }).join('')}<th class="sbplus"><button data-sbny><b>+ Ny talgrupp</b></button></th></tr></thead>
   <tbody>${R.egna.map(rad).join('')}</tbody>${R.externa.length ? `<tbody class="sbext"><tr><th colspan="${G.length + 2}">Samverkan</th></tr>${R.externa.map(rad).join('')}</tbody>` : ''}</table></div>
   <p class="sbforkl"><span style="--tg:var(--navy)"><i class="t"></i> Talar och lyssnar</span><span style="--tg:var(--navy)"><i class="l"></i> Lyssnar bara</span><span class="sbhj">Klicka i en ruta för att ändra. Klicka på en roll för att se vem den hör.</span></p>`;
 }
 /* Talgrupperna i panelen för en roll */
-const sbPanel = n => `<fieldset class="sbpanel"><legend>Talgrupper</legend>${S.talgrupper.map(g => { const v = n.tg[g.id] || ''; return `<label><span>${esc(g.namn)}</span><select data-o="tg" data-tgid="${g.id}">${opt({ '': 'Inte med', t: 'Talar och lyssnar', l: 'Lyssnar bara' }, v)}</select></label>`; }).join('') || '<p>Lägg till talgrupper under Samband.</p>'}<label class="ochk"><input type="checkbox" data-o="tfnNas" ${n.tfnNas ? 'checked' : ''}> Nås på telefon</label></fieldset>`;
+const sbPanel = n => `<fieldset class="sbpanel"><legend>Talgrupper</legend>${S.talgrupper.map(g => { const v = n.tg[g.id] || ''; return `<label><span>${esc(g.namn)}</span><select data-o="tg" data-tgid="${g.id}">${opt({ '': 'Inte med', t: 'Talar och lyssnar', l: 'Lyssnar bara' }, v)}</select></label>`; }).join('') || ''}<button class="btn liten" data-sbny>+ Ny talgrupp</button><label class="ochk"><input type="checkbox" data-o="tfnNas" ${n.tfnNas ? 'checked' : ''}> Nås på telefon</label></fieldset>`;
 
 function tgDialog(gid, ny_) {
   const g = S.talgrupper.find(x => x.id === gid); if (!g) return; const i = S.talgrupper.indexOf(g), d = document.createElement('dialog'); d.className = 'dlg';
-  d.innerHTML = `<div><h2>${ny_ ? 'Ny talgrupp' : 'Ändra talgruppen'}</h2><label>Namn<input id="tgnamn" value="${esc(g.namn)}" maxlength="30" autocomplete="off"></label><label>Används till<input id="tgsyfte" value="${esc(g.syfte)}" maxlength="40" autocomplete="off" placeholder="Till exempel ordningsvakter"></label><p class="tips">Skriv bara namnet, inga tekniska uppgifter om radiosystemet. Det sparas på den här datorn och i er mapp för säkerhetskopior.</p><p class="lagg"><button class="btn pri" data-d="ok">Spara</button> ${i > 0 ? '<button class="btn" data-d="v">Flytta till vänster</button> ' : ''}${i < S.talgrupper.length - 1 ? '<button class="btn" data-d="h">Flytta till höger</button> ' : ''}<button class="btn" data-d="bort">Ta bort</button></p></div>`;
+  d.innerHTML = `<div><h2>${ny_ ? 'Ny talgrupp' : 'Ändra talgruppen'}</h2><label>Namn<input id="tgnamn" value="${esc(g.namn)}" maxlength="30" autocomplete="off"></label><label>Används till<input id="tgsyfte" value="${esc(g.syfte)}" maxlength="40" autocomplete="off" placeholder="Till exempel ordningsvakter"></label><p class="tips">Skriv bara namnet, inga tekniska uppgifter om radiosystemet. Det sparas på den här datorn och i er mapp för säkerhetskopior.</p><p class="lagg"><button class="btn pri" data-d="ok">Spara</button> ${ny_ ? '<button class="btn" data-d="till">Spara och lägg till en till</button> ' : ''}${i > 0 && !ny_ ? '<button class="btn" data-d="v">Flytta till vänster</button> ' : ''}${i < S.talgrupper.length - 1 && !ny_ ? '<button class="btn" data-d="h">Flytta till höger</button> ' : ''}${ny_ ? '<button class="btn" data-d="">Avbryt</button>' : '<button class="btn" data-d="bort">Ta bort</button>'}</p></div>`;
   document.body.append(d); d.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); d.close('ok'); } }; d.onclick = e => { const b = e.target.closest('[data-d]'); if (b) d.close(b.dataset.d); };
   d.onclose = () => { const v = d.returnValue, namn = $('#tgnamn', d).value.trim(), syfte = $('#tgsyfte', d).value.trim(); d.remove(); if (!v) { if (ny_) { S.talgrupper = S.talgrupper.filter(x => x !== g); sbSpara(); rita(); } return; }
     if (v === 'bort') { const u = angerbart(`${g.namn} är borttagen.`, 'talgrupper', 'org'); S.talgrupper = S.talgrupper.filter(x => x !== g); S.org.forEach(n => { delete n.tg[g.id]; }); sbSpara(); rita(); return u(); }
     if (namn && S.talgrupper.some(x => x !== g && x.namn.toLowerCase() === namn.toLowerCase())) toast('Det finns redan en talgrupp med det namnet.'); else if (namn) g.namn = namn; g.syfte = syfte;
-    if (v === 'v' || v === 'h') { S.talgrupper.splice(i, 1); S.talgrupper.splice(i + (v === 'h' ? 1 : -1), 0, g); } sbSpara(); rita(); };
+    if (v === 'v' || v === 'h') { S.talgrupper.splice(i, 1); S.talgrupper.splice(i + (v === 'h' ? 1 : -1), 0, g); } sbSpara(); rita(); if (v === 'till') sbKlick({ sbny: '' }); };
   d.showModal(); $('#tgnamn', d).select();
 }
 function sbKlick(d) {
@@ -1644,7 +1686,7 @@ function sbKlick(d) {
   if ('sbvalj' in d) { sbVald = d.sbvalj === sbVald ? '' : d.sbvalj; rita(); return true; }
   if ('sbtfn' in d) { const n = orgRoll(d.sbtfn); if (n) { n.tfnNas = !n.tfnNas; spara(); rita(); } return true; }
   if ('sbtg' in d) { tgDialog(d.sbtg); return true; }
-  if ('sbny' in d) { let i = S.talgrupper.length + 1; while (S.talgrupper.some(g => g.namn === `Talgrupp ${i}`)) i++; const g = { id: id(), namn: `Talgrupp ${i}`, syfte: '' }; S.talgrupper.push(g); sbSpara(); rita(); tgDialog(g.id, true); return true; }
+  if ('sbny' in d) { let i = S.talgrupper.length + 1; while (S.talgrupper.some(g => g.namn === `Talgrupp ${i}`)) i++; const g = { id: id(), namn: `Talgrupp ${i}`, syfte: '' }; S.talgrupper.push(g); sbSpara(); rita(); const r = $('.sbram'); if (r) r.scrollLeft = r.scrollWidth; tgDialog(g.id, true); return true; }
   return false;
 }
 const sbBlad = () => { const { egna, externa } = sbRader(); return [{ namn: 'Sambandsplan', rader: [['Roll', 'Namn', 'Telefon', 'Nås på telefon', ...S.talgrupper.map(g => g.namn)], ...[...egna, ...externa].map(n => [n.roll, n.namn, n.tel, n.tfnNas ? 'Ja' : '', ...S.talgrupper.map(g => ({ t: 'Talar och lyssnar', l: 'Lyssnar' })[n.tg[g.id]] || '')])], bredd: [32, 24, 16, 14, ...S.talgrupper.map(() => 18)] }, { namn: 'Talgrupper', rader: [['Talgrupp', 'Används till', 'Antal roller'], ...S.talgrupper.map(g => [g.namn, g.syfte, S.org.filter(n => n.tg[g.id]).length])], bredd: [22, 34, 12] }]; };
@@ -1713,8 +1755,9 @@ function tolkaRunsheet(blad) {
   }
   return { spel, hall, dagar: [...new Set(dagar)].sort((a, b) => a - b) };
 }
+const runKnapp = () => '<button class="btn" data-runsheet title="Artister hamnar i artistprogrammet och övriga rader under Att göra. Filen läses bara på den här datorn.">Läs in runsheet från Excel</button><input type="file" id="runfil" accept=".xlsx" hidden>';
 function runsheetBlock() {
-  const r = runLast; if (!r) return `<p class="runrad"><button class="btn" data-runsheet>Läs in runsheet från Excel</button> <span class="tips">Artister hamnar i artistprogrammet och övriga rader under Att göra. Filen läses bara på den här datorn.</span><input type="file" id="runfil" accept=".xlsx" hidden></p>`;
+  const r = runLast; if (!r) return '';
   const sc = S.scener.find(s => /fiskartorget/i.test(s.namn)) || S.scener[0], d0 = r.dagar[0], dn = r.dagar.at(-1);
   return `<section class="block runimp"><h2>Läs in ${esc(r.fil)}</h2><p>Jag hittade <b>${r.spel.length} spelningar</b> och <b>${r.hall.length} hållpunkter</b> för ${r.dagar.map(dagTxt).join(', ')}.</p>
   <div class="rutn"><label class="b4">Scen för artisterna<select id="runsc">${opt({ ...Object.fromEntries(S.scener.map(s => [s.id, s.namn])), '+': 'Ny scen: Huvudscenen' }, sc ? sc.id : '+')}</select></label>
@@ -2012,7 +2055,7 @@ function vSchema(i) {
     : scener.map(s => { const l = spel.filter(g => s.id ? g.sc === s.id : !S.scener.some(x => x.id === g.sc)); return `<section class="schscen"><h3>${esc(s.namn)}<small>${l.length ? `${l.length} ${l.length === 1 ? 'spelning' : 'spelningar'}` : 'Inga spelningar'}</small></h3><ul class="schlista">${l.map(g => schSpelRad(g, nu)).join('')}</ul>${s.id ? `<div class="snabb"><input id="snabb-${esc(s.id)}" data-snabb="${esc(s.id)}" placeholder="Lägg till på ${esc(s.namn)}, till exempel 21.45 Artistnamn" aria-label="Ny spelning på ${esc(s.namn)}: klockslag och artist" autocomplete="off"><button class="btn" data-sch="snabb" data-v="${esc(s.id)}">Lägg till</button></div>` : ''}</section>`; }).join('');
   const att = `<ul class="schlista">${hall.map(h => schHallRad(h, nu)).join('') || '<li class="schinget">Inget att göra den här dagen.</li>'}</ul><div class="snabb"><input id="snabb-hall" data-snabb="hall" placeholder="Klockslag och vad som ska göras, till exempel 21.00 Kontrollera utryckningsvägar" aria-label="Ny hållpunkt: klockslag och vad som ska göras" autocomplete="off"><input id="snabb-ansv" class="ansvin" data-snabb="hall" placeholder="Ansvarig" aria-label="Ansvarig" autocomplete="off"><button class="btn" data-sch="snabb" data-v="hall">Lägg till</button></div>`;
   const scrad = S.scener.length ? `<p class="schscener">Scener: ${S.scener.map(s => `<b>${esc(s.namn)}</b>`).join(', ')} <a href="#installningar/evenemanget">Ändra under Inställningar</a></p>` : '';
-  return `<div class="inre schema"><h1>Schema</h1>${runsheetBlock()}${scrad}${flikar}
+  return `<div class="inre schema"><header class="topp2"><h1>Schema</h1>${runLast ? '' : runKnapp()}</header>${runsheetBlock()}${flikar}${scrad}
   ${block('Artistprogram', 'Klicka på en spelning för att ändra den. Färgen visar artistanalysen.', prog)}
   ${block('Att göra', 'Hållpunkter för sådant som ska utföras. De ligger kvar på översikten tills någon bockar av dem.', att, 'hall')}</div>`;
 }
@@ -2486,7 +2529,7 @@ function vOvning(i) {
   return `<div class="inre"><header class="topp2"><h1>Scenario</h1><a class="btn" href="#installningar/ovning">Tillbaka</a><button class="btn pri" data-ovnstart="${sc.id}" ${S.ovning ? 'disabled' : ''}>Starta övningen</button></header>
   <div class="rutn ovhuv"><label class="b3">Namn<input data-ovs="namn" value="${esc(sc.namn)}" maxlength="80"></label><label class="b3">Tempo<select data-ovs="tempo">${opt({ foljd: 'I följd: nästa när ärendet är avslutat', tid: 'Efter tid: vid bestämda minuter' }, tid ? 'tid' : 'foljd')}</select></label></div>
   <p class="ing">${tid ? 'Varje rad kommer in som ett samtal eller anrop när så många minuter har gått sedan övningen startade.' : 'Första raden kommer in direkt när övningen startar. Nästa kommer så fort operatören har avslutat ärendet för den förra.'} Operatören ser vem det är och vad som sägs, men inte vilken rutin som förväntas.</p>
-  <div class="tw"><table class="ovred"><thead><tr><th>${tid ? 'Minut' : 'Ordning'}</th><th>Kommer in via</th><th>Från</th><th>Plats</th><th>Vad som sägs</th><th>Förväntad rutin</th><th></th></tr></thead><tbody>${[...sc.injekt].sort((a, b) => a.min - b.min).map(j => `<tr data-ovi="${j.id}"><td><input data-ovf="min" type="number" min="0" max="600" value="${esc(j.min)}" aria-label="${tid ? 'Minut' : 'Ordning'}"></td><td><select data-ovf="kanal" aria-label="Kommer in via">${opt(ANMALT.slice(1), j.kanal)}</select></td><td><input data-ovf="fran" value="${esc(j.fran)}" maxlength="60" aria-label="Från"></td><td><input data-ovf="plats" value="${esc(j.plats)}" maxlength="80" aria-label="Plats"></td><td><input data-ovf="text" value="${esc(j.text)}" maxlength="300" aria-label="Vad som sägs"></td><td><select data-ovf="rutin" aria-label="Förväntad rutin">${opt(rut, j.rutin)}</select></td><td><button class="btn liten" data-ovnrbort="${j.id}">Ta bort</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="tw"><table class="ovred"><thead><tr><th>${tid ? 'Minut' : 'Ordning'}</th><th>Kommer in via</th><th>Från</th><th>Plats</th><th>Vad som sägs</th><th>Förväntad rutin</th><th></th></tr></thead><tbody>${[...sc.injekt].sort((a, b) => a.min - b.min).map(j => `<tr data-ovi="${j.id}"><td data-l="${tid ? 'Minut' : 'Ordning'}"><input data-ovf="min" type="number" min="0" max="600" value="${esc(j.min)}" aria-label="${tid ? 'Minut' : 'Ordning'}"></td><td data-l="Kommer in via"><select data-ovf="kanal" aria-label="Kommer in via">${opt(ANMALT.slice(1), j.kanal)}</select></td><td data-l="Från"><input data-ovf="fran" value="${esc(j.fran)}" maxlength="60" aria-label="Från"></td><td data-l="Plats"><input data-ovf="plats" value="${esc(j.plats)}" maxlength="80" aria-label="Plats"></td><td data-l="Vad som sägs"><textarea data-ovf="text" rows="2" maxlength="300" aria-label="Vad som sägs">${esc(j.text)}</textarea></td><td data-l="Förväntad rutin"><select data-ovf="rutin" aria-label="Förväntad rutin">${opt(rut, j.rutin)}</select></td><td><button class="btn liten" data-ovnrbort="${j.id}">Ta bort</button></td></tr>`).join('')}</tbody></table></div>
   <p class="lagg"><button class="btn" data-ovnrad="${sc.id}">Lägg till händelse</button> <button class="btn" data-ovnsbort="${sc.id}">Ta bort scenariot</button></p></div>`;
 }
 function ovningExcel() {
@@ -2697,7 +2740,7 @@ function ritaRad() {
 }
 function larm() {
   let l = ''; (data('vma') || []).forEach(v => l += `<div class="vma"><b>VMA ${kl(v.tid)}</b><p>${esc(v.text)}</p></div>`);
-  varnNu().forEach(v => l += `<div class="varn"><b>${esc(v.nsv)} från SMHI</b><p>${esc(v.hand)}, från ${klDag(v.fran)}</p></div>`);
+  varnNu().forEach(v => l += `<div class="varn n-${v.niva.toLowerCase()}"><b>${{ YELLOW: 'Gul', ORANGE: 'Orange', RED: 'Röd' }[v.niva]} varning från SMHI</b><p>${esc(v.hand)}, från ${klDag(v.fran)}</p></div>`);
   if (S.medd) l += `<div class="stab"><b>Från staben ${kl(ms(S.meddTid))}</b><p>${esc(S.medd)}</p></div>`; return l;
 }
 
@@ -2711,7 +2754,7 @@ function vOversikt() {
   <div class="larm" role="status">${larm()}</div>
   <section class="falt prog"><header><h2>Schema</h2><span>Färgen visar artistanalysen, röd väntas dra mest publik</span>${tlNav()}<a class="knapp" href="#schema">Ändra schema</a></header><div class="tidram">${tidslinje(nu)}</div></section>
   <div class="tre"><section class="falt arenden"><header><h2>Öppna ärenden</h2><span>${ar.length || ''}</span><a class="knapp mer" href="#arenden" hidden></a><a class="knapp" href="#arenden">Alla ärenden</a></header><div class="fit lista">${ar.map(arRad).join('') || '<p class="tom">Inga öppna ärenden. Tryck på Nytt ärende när något kommer in.</p>'}</div></section>
-  <section class="falt hall"><header><h2>Att göra</h2>${(n => n ? `<span class="hsnart">${n} snart</span>` : '')(hp.filter(h => hallSnart(h, nu)).length)}<span class="mer" hidden></span><a class="knapp" href="#schema/hall">Ändra</a></header><div class="fit">${hp.map(h => { const s = ms(h.tid) < nu - MIN, sn = !s && hallSnart(h, nu); return `<div class="it hp2 ${s ? 'sen' : ''} ${sn ? 'snart blink' : ''}"><button class="bock" data-hklar="${h.id}" aria-label="Klart: ${esc(h.namn)}"></button><time>${klDag(ms(h.tid))}</time><span title="${esc(h.info || '')}"><b>${esc(h.namn)}</b><small>${esc(h.ansv)}${h.ansv ? ', ' : ''}${omTid(ms(h.tid))}${h.slut ? `, till ${kl(ms(h.slut))}` : ''}${h.info ? ` · ${esc(h.info.length > 70 ? h.info.slice(0, 68) + '…' : h.info)}` : ''}</small></span></div>`; }).join('') || '<p class="tom">Inget kvar att göra i schemat.</p>'}</div></section>
+  <section class="falt hall"><header><h2>Att göra</h2>${(n => n ? `<span class="hsnart">${n} snart</span>` : '')(hp.filter(h => hallSnart(h, nu)).length)}<span class="mer" hidden></span><a class="knapp" href="#schema/hall">Ändra</a></header><div class="fit">${hp.map(h => { const s = ms(h.tid) < nu - MIN, sn = !s && hallSnart(h, nu); return `<div class="it hp2 ${s ? 'sen' : ''} ${sn ? 'snart blink' : ''}"><button class="bock" data-hklar="${h.id}" aria-label="Klart: ${esc(h.namn)}"></button><time>${kl(ms(h.tid))}${klDag(ms(h.tid)) === kl(ms(h.tid)) ? '' : `<small>${new Date(ms(h.tid)).toLocaleDateString('sv-SE', { weekday: 'short' })}</small>`}</time><span title="${esc(h.info || '')}"><b>${esc(h.namn)}</b><small>${esc(h.ansv)}${h.ansv ? ', ' : ''}${omTid(ms(h.tid))}${h.slut ? `, till ${kl(ms(h.slut))}` : ''}${h.info ? ` · ${esc(h.info.length > 70 ? h.info.slice(0, 68) + '…' : h.info)}` : ''}</small></span></div>`; }).join('') || '<p class="tom">Inget kvar att göra i schemat.</p>'}</div></section>
   <section class="falt res"><header><h2>Vem har rollen</h2><span class="mer" hidden></span><a class="knapp" href="#org">Organisation</a></header><div class="fit">${tjanst().map(n => `<div class="it tj"><span><b>${esc(n.roll)}</b><small>${esc([n.namn, n.tel].filter(Boolean).join(' '))}</small></span>${n.kanal ? `<em title="${esc(n.kanal)}">${esc(kanKort(n))}</em>` : ''}</div>`).join('') || '<p class="tom">Inga namn är ifyllda. Fyll i vem som har rollen under Organisation.</p>'}</div></section></div>`;
 }
 /* Roller med namn ifyllt, i organisationens ordning. Externa parter visas inte. */
@@ -2744,7 +2787,7 @@ function tidslinje(nu) {
 }
 function passa() {
   alla$('.gig').forEach(g => { const s = alla$('span', g); while (s.length && g.scrollWidth > g.clientWidth + 1) s.pop().hidden = true; }); if (form === 'smal') return;
-  alla$('.oversikt .fit').forEach(f => {
+  alla$('.oversikt .fit, .dvanster .fit').forEach(f => {
     const it = alla$('.it', f), m = $('.mer', f.parentElement), full = () => f.scrollHeight > f.clientHeight + 1;
     if (full()) f.classList.add('tat'); let n = 0;
     if (f.classList.contains('lista')) { const b = f.getBoundingClientRect().bottom + 2; n = it.filter(i => i.getBoundingClientRect().bottom > b).length; } else while (full() && n < it.length) it[it.length - 1 - n++].hidden = true;
@@ -2760,7 +2803,7 @@ const vNytt = () => `<div class="nyar"><h1>Nytt ärende</h1><div class="falten">
 function guide(g, a, utk) {
   const r = rutin(g.r), n = steget(g);
   const spar = g.vag.length ? `<ol class="spar">${g.vag.map(([rr, s, t], i) => { const q = rutin(rr)?.steg.find(x => x.id === s); return `<li><button data-back="${i}" title="Gå tillbaka hit"><span>${esc(q?.f || '')}</span> <b>${esc(t)}</b></button></li>`; }).join('')}</ol>` : '';
-  const huv = `<header>${ikonFor(r)}<h2>${esc(r?.namn || 'Rutin')}</h2>${r && !r.fast ? '<span class="utk" title="Rutinen är inte fastställd">Utkast</span>' : ''}${g.vag.length ? '<button class="btn liten" data-back="-1">Tillbaka ett steg</button>' : ''}</header>`;
+  const huv = `<header>${ikonFor(r)}<h2>${esc(r?.namn || 'Rutin')}</h2>${r && !r.fast ? '<span class="utk" title="Någon hos er behöver granska och fastställa rutinen under Rutiner">Rutinen är inte fastställd</span>' : ''}${g.vag.length ? '<button class="btn liten" data-back="-1">Tillbaka ett steg</button>' : ''}</header>`;
   if (g.s && !n) return `<div class="guide">${huv}<p>Steget finns inte längre i rutinen. Välj en rutin på nytt.</p>${utk ? '' : valjrutin()}</div>`;
   if (!n) { const k = ater(g).length; return `<div class="guide">${huv}${spar}<p class="fraga">Rutinen är klar.</p>${k ? `<p class="hj">${k} ${k === 1 ? 'åtgärd är' : 'åtgärder är'} inte avprickade.</p>` : ''}<div class="svar">${utk ? '<button data-nytt>Spara som nytt ärende</button><button class="ljus" data-rensa>Rensa utan att spara</button>' : '<button data-stang>Avsluta ärendet</button><button class="ljus" data-vantar>Håll ärendet öppet</button>'}</div>${utk ? '' : valjrutin()}</div>`; }
   return `<div class="guide">${huv}${spar}
@@ -2863,11 +2906,11 @@ function rita(tyst) {
   const [v, i] = vag(), f = document.activeElement, skriver = f && $('#sida').contains(f) && /INPUT|TEXTAREA|SELECT/.test(f.tagName);
   ritaRad(); if (tyst && nere) { vantar = true; return; } if (tyst && (skriver || (v && !['arende', 'arenden', 'org'].includes(v)))) return;
   const duk = $('#duk'); if (duk) { ed.x = rutt === forra ? duk.scrollLeft : 0; ed.y = rutt === forra ? duk.scrollTop : 0; }
-  const nyckel = rutt, samma = nyckel === forra, y = $('#sida').scrollTop, ly = $('.lista')?.scrollTop, hy = $('.dhoger')?.scrollTop, orull = ['.orgvanster', '.orgpanel'].map(q => $(q)?.scrollTop);
+  const nyckel = rutt, samma = nyckel === forra, y = $('#sida').scrollTop, ly = $('.lista')?.scrollTop, hy = $('.dhoger')?.scrollTop, orull = ['.orgvanster', '.orgpanel'].map(q => $(q)?.scrollTop), sbx = $('.sbram')?.scrollLeft;
   const fk = samma && f && $('#sida').contains(f) ? (f.id ? '#' + f.id : [...f.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('')) : '', rid = f?.closest?.('[data-id]')?.dataset.id;
   matt(); const delad = form === 'bred' && innerWidth >= 1500 && ['nytt', 'arende', 'rutin'].includes(v) && (v !== 'arende' || arende(i)); document.body.classList.toggle('dela', delad);
   try { $('#sida').innerHTML = delad ? `<div class="delad"><div class="dvanster">${vOversikt()}</div><div class="dhoger"><a class="dstang" href="#oversikt">Stäng</a>${VY[v](i)}</div></div>` : (VY[v] || vOversikt)(i); if (delad && v === 'arende') $(`.dvanster a.ar[href="#arende/${CSS.escape(i)}"]`)?.classList.add('aktiv'); } catch (f) { console.error(f); $('#sida').innerHTML = '<div class="inre"><h1>Sidan gick inte att visa</h1><p class="ing">Dina uppgifter är kvar. Gå till översikten, eller spara en fil under Inställningar.</p></div>'; return; } document.title = `${oppna().length ? `(${oppna().length}) ` : ''}${FLIKAR.find(x => x[0] === v)?.[1] || (v === 'arende' ? 'Ärende ' + (arende(i)?.nr ?? '') : 'Sambandscentral')}`;
-  ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') { orgEfter(); const [a, b] = orull; if (a && $('.orgvanster')) $('.orgvanster').scrollTop = a; if (b && samma && $('.orgpanel')) $('.orgpanel').scrollTop = b; } if (!v) passa(); if (v === 'installningar') visaKopior(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
+  ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') { orgEfter(); if (sbx && $('.sbram')) $('.sbram').scrollLeft = sbx; const [a, b] = orull; if (a && $('.orgvanster')) $('.orgvanster').scrollTop = a; if (b && samma && $('.orgpanel')) $('.orgpanel').scrollTop = b; } if (!v || delad) passa(); if (v === 'installningar') visaKopior(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
   else { $('#sida').scrollTop = 0; if (v === 'nytt') $('#nplats').focus(); if (v === 'schema' && i) $('#' + CSS.escape(i))?.scrollIntoView(); }
   forra = nyckel;
 }

@@ -62,8 +62,9 @@ function tolkaRunsheet(blad) {
   }
   return { spel, hall, dagar: [...new Set(dagar)].sort((a, b) => a - b) };
 }
+const runKnapp = () => '<button class="btn" data-runsheet title="Artister hamnar i artistprogrammet och övriga rader under Att göra. Filen läses bara på den här datorn.">Läs in runsheet från Excel</button><input type="file" id="runfil" accept=".xlsx" hidden>';
 function runsheetBlock() {
-  const r = runLast; if (!r) return `<p class="runrad"><button class="btn" data-runsheet>Läs in runsheet från Excel</button> <span class="tips">Artister hamnar i artistprogrammet och övriga rader under Att göra. Filen läses bara på den här datorn.</span><input type="file" id="runfil" accept=".xlsx" hidden></p>`;
+  const r = runLast; if (!r) return '';
   const sc = S.scener.find(s => /fiskartorget/i.test(s.namn)) || S.scener[0], d0 = r.dagar[0], dn = r.dagar.at(-1);
   return `<section class="block runimp"><h2>Läs in ${esc(r.fil)}</h2><p>Jag hittade <b>${r.spel.length} spelningar</b> och <b>${r.hall.length} hållpunkter</b> för ${r.dagar.map(dagTxt).join(', ')}.</p>
   <div class="rutn"><label class="b4">Scen för artisterna<select id="runsc">${opt({ ...Object.fromEntries(S.scener.map(s => [s.id, s.namn])), '+': 'Ny scen: Huvudscenen' }, sc ? sc.id : '+')}</select></label>

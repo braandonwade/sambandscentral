@@ -64,7 +64,7 @@ function ritaRad() {
 }
 function larm() {
   let l = ''; (data('vma') || []).forEach(v => l += `<div class="vma"><b>VMA ${kl(v.tid)}</b><p>${esc(v.text)}</p></div>`);
-  varnNu().forEach(v => l += `<div class="varn"><b>${esc(v.nsv)} från SMHI</b><p>${esc(v.hand)}, från ${klDag(v.fran)}</p></div>`);
+  varnNu().forEach(v => l += `<div class="varn n-${v.niva.toLowerCase()}"><b>${{ YELLOW: 'Gul', ORANGE: 'Orange', RED: 'Röd' }[v.niva]} varning från SMHI</b><p>${esc(v.hand)}, från ${klDag(v.fran)}</p></div>`);
   if (S.medd) l += `<div class="stab"><b>Från staben ${kl(ms(S.meddTid))}</b><p>${esc(S.medd)}</p></div>`; return l;
 }
 
@@ -78,7 +78,7 @@ function vOversikt() {
   <div class="larm" role="status">${larm()}</div>
   <section class="falt prog"><header><h2>Schema</h2><span>Färgen visar artistanalysen, röd väntas dra mest publik</span>${tlNav()}<a class="knapp" href="#schema">Ändra schema</a></header><div class="tidram">${tidslinje(nu)}</div></section>
   <div class="tre"><section class="falt arenden"><header><h2>Öppna ärenden</h2><span>${ar.length || ''}</span><a class="knapp mer" href="#arenden" hidden></a><a class="knapp" href="#arenden">Alla ärenden</a></header><div class="fit lista">${ar.map(arRad).join('') || '<p class="tom">Inga öppna ärenden. Tryck på Nytt ärende när något kommer in.</p>'}</div></section>
-  <section class="falt hall"><header><h2>Att göra</h2>${(n => n ? `<span class="hsnart">${n} snart</span>` : '')(hp.filter(h => hallSnart(h, nu)).length)}<span class="mer" hidden></span><a class="knapp" href="#schema/hall">Ändra</a></header><div class="fit">${hp.map(h => { const s = ms(h.tid) < nu - MIN, sn = !s && hallSnart(h, nu); return `<div class="it hp2 ${s ? 'sen' : ''} ${sn ? 'snart blink' : ''}"><button class="bock" data-hklar="${h.id}" aria-label="Klart: ${esc(h.namn)}"></button><time>${klDag(ms(h.tid))}</time><span title="${esc(h.info || '')}"><b>${esc(h.namn)}</b><small>${esc(h.ansv)}${h.ansv ? ', ' : ''}${omTid(ms(h.tid))}${h.slut ? `, till ${kl(ms(h.slut))}` : ''}${h.info ? ` · ${esc(h.info.length > 70 ? h.info.slice(0, 68) + '…' : h.info)}` : ''}</small></span></div>`; }).join('') || '<p class="tom">Inget kvar att göra i schemat.</p>'}</div></section>
+  <section class="falt hall"><header><h2>Att göra</h2>${(n => n ? `<span class="hsnart">${n} snart</span>` : '')(hp.filter(h => hallSnart(h, nu)).length)}<span class="mer" hidden></span><a class="knapp" href="#schema/hall">Ändra</a></header><div class="fit">${hp.map(h => { const s = ms(h.tid) < nu - MIN, sn = !s && hallSnart(h, nu); return `<div class="it hp2 ${s ? 'sen' : ''} ${sn ? 'snart blink' : ''}"><button class="bock" data-hklar="${h.id}" aria-label="Klart: ${esc(h.namn)}"></button><time>${kl(ms(h.tid))}${klDag(ms(h.tid)) === kl(ms(h.tid)) ? '' : `<small>${new Date(ms(h.tid)).toLocaleDateString('sv-SE', { weekday: 'short' })}</small>`}</time><span title="${esc(h.info || '')}"><b>${esc(h.namn)}</b><small>${esc(h.ansv)}${h.ansv ? ', ' : ''}${omTid(ms(h.tid))}${h.slut ? `, till ${kl(ms(h.slut))}` : ''}${h.info ? ` · ${esc(h.info.length > 70 ? h.info.slice(0, 68) + '…' : h.info)}` : ''}</small></span></div>`; }).join('') || '<p class="tom">Inget kvar att göra i schemat.</p>'}</div></section>
   <section class="falt res"><header><h2>Vem har rollen</h2><span class="mer" hidden></span><a class="knapp" href="#org">Organisation</a></header><div class="fit">${tjanst().map(n => `<div class="it tj"><span><b>${esc(n.roll)}</b><small>${esc([n.namn, n.tel].filter(Boolean).join(' '))}</small></span>${n.kanal ? `<em title="${esc(n.kanal)}">${esc(kanKort(n))}</em>` : ''}</div>`).join('') || '<p class="tom">Inga namn är ifyllda. Fyll i vem som har rollen under Organisation.</p>'}</div></section></div>`;
 }
 /* Roller med namn ifyllt, i organisationens ordning. Externa parter visas inte. */
@@ -111,7 +111,7 @@ function tidslinje(nu) {
 }
 function passa() {
   alla$('.gig').forEach(g => { const s = alla$('span', g); while (s.length && g.scrollWidth > g.clientWidth + 1) s.pop().hidden = true; }); if (form === 'smal') return;
-  alla$('.oversikt .fit').forEach(f => {
+  alla$('.oversikt .fit, .dvanster .fit').forEach(f => {
     const it = alla$('.it', f), m = $('.mer', f.parentElement), full = () => f.scrollHeight > f.clientHeight + 1;
     if (full()) f.classList.add('tat'); let n = 0;
     if (f.classList.contains('lista')) { const b = f.getBoundingClientRect().bottom + 2; n = it.filter(i => i.getBoundingClientRect().bottom > b).length; } else while (full() && n < it.length) it[it.length - 1 - n++].hidden = true;
@@ -127,7 +127,7 @@ const vNytt = () => `<div class="nyar"><h1>Nytt ärende</h1><div class="falten">
 function guide(g, a, utk) {
   const r = rutin(g.r), n = steget(g);
   const spar = g.vag.length ? `<ol class="spar">${g.vag.map(([rr, s, t], i) => { const q = rutin(rr)?.steg.find(x => x.id === s); return `<li><button data-back="${i}" title="Gå tillbaka hit"><span>${esc(q?.f || '')}</span> <b>${esc(t)}</b></button></li>`; }).join('')}</ol>` : '';
-  const huv = `<header>${ikonFor(r)}<h2>${esc(r?.namn || 'Rutin')}</h2>${r && !r.fast ? '<span class="utk" title="Rutinen är inte fastställd">Utkast</span>' : ''}${g.vag.length ? '<button class="btn liten" data-back="-1">Tillbaka ett steg</button>' : ''}</header>`;
+  const huv = `<header>${ikonFor(r)}<h2>${esc(r?.namn || 'Rutin')}</h2>${r && !r.fast ? '<span class="utk" title="Någon hos er behöver granska och fastställa rutinen under Rutiner">Rutinen är inte fastställd</span>' : ''}${g.vag.length ? '<button class="btn liten" data-back="-1">Tillbaka ett steg</button>' : ''}</header>`;
   if (g.s && !n) return `<div class="guide">${huv}<p>Steget finns inte längre i rutinen. Välj en rutin på nytt.</p>${utk ? '' : valjrutin()}</div>`;
   if (!n) { const k = ater(g).length; return `<div class="guide">${huv}${spar}<p class="fraga">Rutinen är klar.</p>${k ? `<p class="hj">${k} ${k === 1 ? 'åtgärd är' : 'åtgärder är'} inte avprickade.</p>` : ''}<div class="svar">${utk ? '<button data-nytt>Spara som nytt ärende</button><button class="ljus" data-rensa>Rensa utan att spara</button>' : '<button data-stang>Avsluta ärendet</button><button class="ljus" data-vantar>Håll ärendet öppet</button>'}</div>${utk ? '' : valjrutin()}</div>`; }
   return `<div class="guide">${huv}${spar}
@@ -230,11 +230,11 @@ function rita(tyst) {
   const [v, i] = vag(), f = document.activeElement, skriver = f && $('#sida').contains(f) && /INPUT|TEXTAREA|SELECT/.test(f.tagName);
   ritaRad(); if (tyst && nere) { vantar = true; return; } if (tyst && (skriver || (v && !['arende', 'arenden', 'org'].includes(v)))) return;
   const duk = $('#duk'); if (duk) { ed.x = rutt === forra ? duk.scrollLeft : 0; ed.y = rutt === forra ? duk.scrollTop : 0; }
-  const nyckel = rutt, samma = nyckel === forra, y = $('#sida').scrollTop, ly = $('.lista')?.scrollTop, hy = $('.dhoger')?.scrollTop, orull = ['.orgvanster', '.orgpanel'].map(q => $(q)?.scrollTop);
+  const nyckel = rutt, samma = nyckel === forra, y = $('#sida').scrollTop, ly = $('.lista')?.scrollTop, hy = $('.dhoger')?.scrollTop, orull = ['.orgvanster', '.orgpanel'].map(q => $(q)?.scrollTop), sbx = $('.sbram')?.scrollLeft;
   const fk = samma && f && $('#sida').contains(f) ? (f.id ? '#' + f.id : [...f.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('')) : '', rid = f?.closest?.('[data-id]')?.dataset.id;
   matt(); const delad = form === 'bred' && innerWidth >= 1500 && ['nytt', 'arende', 'rutin'].includes(v) && (v !== 'arende' || arende(i)); document.body.classList.toggle('dela', delad);
   try { $('#sida').innerHTML = delad ? `<div class="delad"><div class="dvanster">${vOversikt()}</div><div class="dhoger"><a class="dstang" href="#oversikt">Stäng</a>${VY[v](i)}</div></div>` : (VY[v] || vOversikt)(i); if (delad && v === 'arende') $(`.dvanster a.ar[href="#arende/${CSS.escape(i)}"]`)?.classList.add('aktiv'); } catch (f) { console.error(f); $('#sida').innerHTML = '<div class="inre"><h1>Sidan gick inte att visa</h1><p class="ing">Dina uppgifter är kvar. Gå till översikten, eller spara en fil under Inställningar.</p></div>'; return; } document.title = `${oppna().length ? `(${oppna().length}) ` : ''}${FLIKAR.find(x => x[0] === v)?.[1] || (v === 'arende' ? 'Ärende ' + (arende(i)?.nr ?? '') : 'Sambandscentral')}`;
-  ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') { orgEfter(); const [a, b] = orull; if (a && $('.orgvanster')) $('.orgvanster').scrollTop = a; if (b && samma && $('.orgpanel')) $('.orgpanel').scrollTop = b; } if (!v) passa(); if (v === 'installningar') visaKopior(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
+  ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') { orgEfter(); if (sbx && $('.sbram')) $('.sbram').scrollLeft = sbx; const [a, b] = orull; if (a && $('.orgvanster')) $('.orgvanster').scrollTop = a; if (b && samma && $('.orgpanel')) $('.orgpanel').scrollTop = b; } if (!v || delad) passa(); if (v === 'installningar') visaKopior(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
   else { $('#sida').scrollTop = 0; if (v === 'nytt') $('#nplats').focus(); if (v === 'schema' && i) $('#' + CSS.escape(i))?.scrollIntoView(); }
   forra = nyckel;
 }

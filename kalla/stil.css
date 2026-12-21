@@ -29,7 +29,7 @@ nav em{font-style:normal;font-weight:700;background:var(--ice);color:var(--ink);
 .halv .band{padding-inline:1rem}.halv .lage b,.halv .vad b{font-size:1.9rem}.halv .vad,.halv .lage span{font-size:1rem}
 .smal .band{flex-wrap:wrap;padding:.7rem 1rem}.smal .vad{margin:0}
 .larm{flex:none}.larm div{padding:.45rem 1.5rem;font-size:1.25rem;display:flex;gap:1rem;font-weight:500}.larm b{flex:none}
-.larm .stab{background:var(--gul);color:var(--ink)}.larm .varn{background:var(--org);color:#1c0d00}.larm .vma{background:#a80d1c;font-size:1.4rem;padding-block:.7rem}
+.larm .stab{background:var(--gul);color:var(--ink)}.larm .varn{background:var(--gulk);color:var(--ink)}.larm .varn.n-orange{background:var(--org);color:#1c0d00}.larm .varn.n-red{background:var(--rod);color:#fff}.larm .vma{background:#a80d1c;font-size:1.4rem;padding-block:.7rem}
 .halv .larm div,.smal .larm div{padding-inline:1rem;font-size:1.1rem}.smal .larm div{display:block}
 
 .falt{padding:.8rem 1.2rem;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
@@ -62,7 +62,7 @@ nav em{font-style:normal;font-weight:700;background:var(--ice);color:var(--ink);
 .ar .st{text-align:right;font-size:1.15rem;font-weight:600;white-space:nowrap}.ar .st small{font-weight:400}.ar .st u{text-decoration:none;background:var(--rod);color:#fff;padding:0 .4rem}
 .ar.sen .st small{background:var(--gulk);font-weight:700;padding:0 .4rem}
 .tat .ar{padding-block:.16rem;margin-bottom:.22rem}.tat .ar .vd small{display:none}.tat .ar b{font-size:1.15rem}.tat .ar .nr{font-size:1.15rem}.tat .ar .st{display:flex;gap:.6rem;font-size:1.04rem}
-.hp2{display:grid;grid-template-columns:1.9rem 3.3rem 1fr;gap:0 .7rem;align-items:start;padding:.4rem 0}
+.hp2{display:grid;grid-template-columns:1.9rem 3.9rem 1fr;gap:0 .7rem;align-items:start;padding:.4rem 0}
 .hp2 time{font-size:1.2rem;font-weight:700;line-height:1.35rem}.hp2 b{display:block;font-size:1.12rem;font-weight:600;line-height:1.2}.hp2 small{font-size:1rem;color:var(--ice)}
 .hp2.sen small{background:var(--gulk);color:var(--ink);font-weight:600;padding:0 .35rem}
 .bock{width:1.8rem;height:1.8rem;border:.15rem solid #fff;background:none}.bock:hover{background:var(--gron)}
@@ -204,7 +204,7 @@ dialog{margin:auto;border:0;padding:1.6rem;width:min(42rem,94vw);color:var(--ink
 .tlhopp{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 
 /* Schemat ritas tre fönster brett och flyttas med transform */
-.bana>.spar,.axel>.spar,.tlager>.spar{position:absolute;top:0;bottom:0;left:-100%;width:300%;margin:0;will-change:transform}
+.bana>.spar,.axel>.spar,.tlager>.spar{position:absolute;top:0;bottom:0;left:-100%;width:300%;margin:0}
 .axel{overflow:hidden}
 .tlager{position:absolute;top:0;bottom:0;right:0;overflow:hidden;pointer-events:none;z-index:3}
 .tlager .nu{top:1.5rem}
@@ -246,9 +246,9 @@ body.skriv{background:#fff;height:auto;overflow:visible;display:block}
 .delad{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);height:100%}
 .dvanster{background:var(--navy);color:#fff;display:flex;flex-direction:column;min-height:0;overflow:hidden;font-size:.86rem}
 .dvanster .band{min-height:4rem;padding:.45rem 1.2rem}.dvanster .prog{height:13.5rem;padding-inline:1.2rem}
-.dvanster .tre{display:flex;flex-direction:column;flex:1;min-height:0}
-.dvanster .tre .falt{flex:1;min-height:0}.dvanster .tre .res{display:none}
-.dvanster .fit{overflow:auto;flex:1;min-height:0}.dvanster .fit .it[hidden]{display:flex}
+.dvanster .tre{grid-template-columns:1.15fr 1fr;grid-template-rows:fit-content(58%) minmax(0,1fr)}.dvanster .arenden{grid-column:1/-1}
+
+
 .dvanster a.ar.aktiv{outline:3px solid var(--gul);outline-offset:-3px}
 .dhoger{overflow:auto;min-height:0;position:relative;background:var(--bg, #fff);border-left:4px solid var(--gul)}
 .dstang{position:sticky;top:0;float:right;z-index:5;margin:.6rem .8rem 0 0;background:var(--navy);color:#fff;padding:.35rem .8rem;font-weight:600;text-decoration:none}
@@ -277,11 +277,11 @@ body.skriv{background:#fff;height:auto;overflow:visible;display:block}
 .pagar{font-style:normal;font-weight:700;background:var(--navy);color:#fff;padding:.05rem .4rem;margin-right:.3rem;font-size:.85rem}
 .saknas{font-weight:400;opacity:.6}
 .schrad.snu .schhuvud{box-shadow:inset .3rem 0 0 var(--navy)}
-.schrad.sforbi:not(.soppen) .schhuvud{opacity:.55}
+.schrad.sforbi:not(.soppen) .schhuvud{opacity:.74}
 .schrad.shp .schhuvud{grid-template-columns:7.4rem minmax(0,1fr) auto}
 .stext{min-width:0}.stext b{display:block}.stext small{display:block;font-size:.9rem;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .schrad.ssen .stid{color:var(--rod)}
-.schrad.sklar .stext{text-decoration:line-through;opacity:.55}
+.schrad.sklar .stext{text-decoration:line-through;opacity:.78}
 .schsnabb{padding:0 .5rem;white-space:nowrap}
 .schinget{padding:.6rem .5rem;opacity:.75}
 .schform{flex:1 0 100%;background:var(--ice);padding:.9rem 1rem 1rem;border-top:1px solid #c9d6e3}
@@ -340,7 +340,7 @@ nav{overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav
 .olista td:first-child a{font-weight:600;text-decoration:none}.olista td:first-child a:hover{text-decoration:underline}
 .olista tr.otop td{border-top:2px solid var(--navy)}.olista tr.otop td:first-child a{font-weight:700;font-size:1.08rem}
 .olista tr.oext td:first-child a{font-style:italic}
-.olista tr.vald td{background:var(--ice)}.olista .ledig{font-style:normal;background:var(--gul);padding:0 .3rem}.olista .otomt{opacity:.6}
+.olista tr.vald td{background:var(--ice)}.olista .ledig{font-style:normal;background:var(--gul);padding:0 .3rem}.olista .otomt{opacity:.75}
 .olista td:last-child{white-space:nowrap;font-weight:600}
 
 
@@ -380,7 +380,7 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .rpval{display:flex;align-items:center;gap:.5rem;font-weight:600}.rpval select{width:auto}
 .rptalrad{display:flex;flex-wrap:wrap;gap:.8rem;margin:0 0 1.6rem}.rptal{background:var(--ice);padding:.7rem 1rem;min-width:10rem}.rptal b{display:block;font-size:1.8rem;letter-spacing:-.02em}.rptal small{display:block;font-size:.85rem;opacity:.8}
 .rptre{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem 2.5rem}.rptre h2,.rprub{font-size:1.2rem;margin:0 0 .5rem}.rprub{margin-top:1.8rem}
-.rpstap{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr) 2rem;gap:.5rem;align-items:center;padding:.15rem 0}.rpstap span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rpstap i{height:.9rem;background:linear-gradient(90deg,var(--b3) var(--w),#eef3f8 var(--w))}.rpstap b{text-align:right}
+.rpstap{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr) 2rem;gap:.5rem;align-items:center;padding:.15rem 0}.rpstap span{line-height:1.15;overflow-wrap:anywhere}.rpstap i{height:.9rem;background:linear-gradient(90deg,var(--b3) var(--w),#eef3f8 var(--w))}.rpstap b{text-align:right}
 .rpavv{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem 2rem}.rpavv h3{font-size:1rem}.rpavv h3 small{background:var(--navy);color:#fff;padding:0 .4rem;font-size:.85rem}.rpavv ul{list-style:none}.rpavv li{padding:.15rem 0}
 
 /* Övning */
@@ -408,12 +408,12 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .vchip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border-radius:1rem;font-size:.95rem;font-weight:600;white-space:nowrap;background:var(--gulk);color:var(--ink)}
 .vchip small{font-weight:400;opacity:.8}.vchip.v2,.vchip.a3{background:var(--org)}.vchip.v3,.vchip.a4{background:var(--rod);color:#fff}.vchip.a1{background:var(--ice)}.vchip.a2{background:var(--gulk)}
 .halv .v6 .vc{width:2.4rem}.halv .vc:nth-child(n+5){display:none}.halv .vbild{gap:.7rem}.halv .vvind b{font-size:1.7rem}.halv .vvind small{display:none}
-.dvanster .vc:nth-child(n+4){display:none}.smal .v6{display:none}
+.dvanster .v6{display:none}.smal .v6{display:none}
 /* Väderraden i schemat */
 .vbana{background:none}.vt{position:absolute;top:.1rem;bottom:.1rem;display:flex;align-items:center;gap:.3rem;padding:0 .35rem;color:#fff;text-decoration:none;border-left:1px solid var(--b2);font-size:.9rem;white-space:nowrap;overflow:hidden}
 .vt .vik{width:1.5rem;height:1.6rem}.vt b{font-weight:600}.vt span{opacity:.85;overflow:hidden;text-overflow:ellipsis}
 .vt.n1{background:rgba(255,216,74,.22);box-shadow:inset 0 -.22rem 0 var(--gulk)}.vt.n2{background:rgba(217,47,47,.35);box-shadow:inset 0 -.22rem 0 var(--rod)}.vt.n1 span,.vt.n2 span{opacity:1;font-weight:600}
-.vt.forbi{opacity:.45}
+.vt.forbi{opacity:.75}
 /* Sidan Väder */
 .vsida h2{font-size:1.25rem}.vtopp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;margin:1rem 0 1.4rem}
 .vpanel{border:1px solid #d3e0ec;border-radius:.4rem;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.6rem}
@@ -441,7 +441,7 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .vkorten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin-bottom:1rem}
 .vkort{border:1px solid #d3e0ec;border-radius:.4rem;padding:.9rem 1rem;border-top:.35rem solid var(--gron)}.vkort.n1{border-top-color:var(--gulk)}.vkort.n2{border-top-color:var(--rod)}
 .vkort h2 small{font-weight:400;font-size:.95rem}.vkort .vik{width:4rem;height:4.4rem}
-.vkl{list-style:none;margin-top:.5rem}.vkl li{display:flex;justify-content:space-between;padding:.3rem .4rem;border-bottom:1px solid #e6eef5}.vkl li.n1{background:#fff6cc}.vkl li.n2{background:#fde0e0}.vkl li.n2 b{color:var(--rod)}
+.vkl{list-style:none;margin-top:.5rem}.vkl li{display:flex;justify-content:space-between;padding:.3rem .4rem;border-bottom:1px solid #e6eef5}.vkl li.n1{background:#fff6cc}.vkl li.n2{background:#fde0e0}.vkl li.n2 b{color:#a81c1c}
 .vtimme{margin:.5rem 0 1rem}.vtimme summary{cursor:pointer;font-weight:600;padding:.4rem 0}.vtab td.n1{background:#fff6cc}.vtab td.n2{background:#fde0e0;font-weight:700}.vtab .vpil{width:1rem;height:1rem;vertical-align:-.15rem}
 .varn.v2{border-left-color:var(--org)}.varn.v3{border-left-color:var(--rod)}
 .vblixt{width:.9rem;height:1.1rem;fill:currentColor}
@@ -588,7 +588,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .enh{display:flex;align-items:center;gap:.5rem;font-weight:400;width:9.5rem}.enh input{width:5.8rem}
 .ins input.saknas{background:#fff8d6}
 .kopstatus{background:var(--ice);padding:.9rem 1.1rem;margin-bottom:1.8rem;min-height:4.4rem}.kopstatus.obs{background:var(--gul)}.kopstatus b{display:block;font-size:1.2rem}
-.underflik[aria-label="Inställningar"]{margin-top:1.1rem;margin-bottom:1.6rem}.underflik[aria-label="Inställningar"] a{padding:.45rem .9rem;font-size:1.08rem}.smal .underflik[aria-label="Inställningar"] a{padding:.4rem .7rem;font-size:1rem}
+#sida .underflik{margin-top:1.1rem;margin-bottom:1.4rem}#sida .underflik a{display:flex;align-items:center;padding:.45rem .9rem;font-size:1.08rem}.smal #sida .underflik a{padding:.4rem .7rem;font-size:1rem}.smal #sida .underflik{min-height:0;overflow:visible}
 .ins .rutn{align-items:end}.ins .rutn input{height:2.5rem}
 
 /* Plats för tresiffriga ärendenummer */
@@ -630,4 +630,46 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .sbt th,.sbt td,.sbt button{white-space:normal;overflow-wrap:break-word}.sbt .nw{white-space:nowrap}.sbt thead small{padding:0 .15rem}.sbt tbody tr.sv th,.sbt tbody tr.sv th button:hover{background:var(--gul)}
 .halv .otopp .osok input{width:8.2rem}.halv .otopp .btn{padding-inline:.52rem}.halv .otopp .ozoom .ozv{min-width:3.5rem}
 .bred .sbk1{width:20rem}.bred .sbk2{width:18rem}
-@media print{.orgsida:has(.sbt){page:orgs}.sblage,.sbhj,.sbtfn:not(.ok):not(.obs){display:none!important}.sbram{overflow:visible}.sbt{min-width:0;font-size:.8rem;zoom:.9}.sbk1{width:16.5rem!important}.sbk2{width:7.5rem!important}.sbt thead b{font-size:.92rem}.sbt thead button{padding:.25rem .1rem}.sbt thead th,.sbt tbody th{position:static}.sbtitel{display:block;font-weight:600;margin:.2rem 0 .8rem}.sbt td,.sbt tbody th button{height:auto;min-height:0;padding-block:.14rem}.sbt tbody th small{display:inline;margin-left:.4rem}.sbt i{width:.9rem;height:.9rem}.sbt tr{break-inside:avoid}.sbt .sbext tr:first-child th{padding-top:.5rem}.sbt,.sbt *,.sbforkl *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.orgsida:has(.sbt){page:orgs}.sblage,.sbhj,.sbtfn:not(.ok):not(.obs){display:none!important}.sbram{overflow:visible}.sbt{min-width:0;font-size:.8rem;zoom:.9}.sbk1{width:16.5rem!important}.sbk2{width:8.8rem!important}.sbt thead b{font-size:.92rem}.sbt thead button{padding:.25rem .1rem}.sbt thead th,.sbt tbody th{position:static}.sbtitel{display:block;font-weight:600;margin:.2rem 0 .8rem}.sbt td,.sbt tbody th button{height:auto;min-height:0;padding-block:.14rem}.sbt tbody th small{display:inline;margin-left:.4rem}.sbt i{width:.9rem;height:.9rem}.sbt tr{break-inside:avoid}.sbt .sbext tr:first-child th{padding-top:.5rem}.sbt,.sbt *,.sbforkl *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+.sbt thead .sbplus{border-top:.45rem solid transparent}.sbt thead .sbplus button{border:2px dashed var(--b3);border-radius:.4rem;height:auto;width:auto;margin:.35rem 0 0 .7rem;padding:.35rem .7rem}.sbt thead .sbplus b{font-size:1rem}
+.sbpanel>.btn{clear:both;margin-top:.2rem}
+@media print{.sbt .sbplus button,.sbpanel>.btn{display:none}}
+/* Många talgrupper: rubrikerna vrids, så att alla får plats */
+.sbt.tatt{min-width:calc(24rem + var(--kol)*2.5rem)}.sbt.tatt thead th[style]{vertical-align:bottom}.sbt.tatt thead th[style] button{writing-mode:vertical-rl;transform:rotate(180deg);width:auto;height:11rem;margin:0 auto;text-align:left;padding:.3rem .1rem;overflow:hidden}.sbt.tatt thead b,.sbt.tatt thead small{white-space:nowrap}.sbt.tatt thead em{display:none}
+@media print{.sbt.fler{min-width:0;zoom:.84}.sbt.fler thead th[style]{vertical-align:bottom}.sbt.fler thead th[style] button{writing-mode:vertical-rl;transform:rotate(180deg);width:auto;height:11rem;margin:0 auto;text-align:left;padding:.3rem .1rem;overflow:hidden}.sbt.fler thead b,.sbt.fler thead small{white-space:nowrap}.sbt.fler thead em{display:none}}
+
+/* ---------- Genomgång av layouten ---------- */
+/* Linjen för nu går bakom texten */
+.tlager .nu{width:.16rem}.gig b,.gig span{background-color:inherit;box-shadow:0 0 0 .12rem transparent}.gig{background-clip:padding-box}.vt>*{position:relative;z-index:4}
+.hp2 time small{display:block;font-size:.92rem;font-weight:500;line-height:1.1}.hp2.sen time small{background:none;padding:0;color:inherit}
+.utk{background:none!important;border:1px solid currentColor;font-size:.92rem;font-weight:500;opacity:.85}
+/* Ärendets högra spalt */
+.hoger>header{flex-wrap:wrap;gap:.1rem .8rem}.hoger h1{white-space:nowrap;font-size:1.7rem}.hoger .exph{white-space:nowrap}.hoger>header>span:not(.exph){order:3;flex:1 0 100%}
+.folj{gap:.4rem .35rem}.folj span{flex:1 0 100%}
+/* Rapporten */
+.rapport .exrad{margin-bottom:1rem}.halv .rptre section:last-child{grid-column:1/-1}.halv .rptre section:last-child .rpstaplar{columns:2;column-gap:2.5rem}.rpstap{break-inside:avoid}.rptre section:last-child .rpstap{grid-template-columns:4.2rem minmax(0,1fr) 2rem}
+/* Scenariot i övningen */
+.ovred textarea{min-width:20rem;width:100%;resize:vertical;line-height:1.25}.ovred td{vertical-align:top}
+.halv .ovred,.halv .ovred tbody,.smal .ovred,.smal .ovred tbody{display:block}.halv .ovred thead,.smal .ovred thead{display:none}
+.halv .ovred tr{display:grid;grid-template-columns:5rem 8.5rem minmax(0,1fr) minmax(0,1fr) 6rem;gap:.4rem .6rem;padding:.8rem 0;border-bottom:1px solid #c9d6e3}.halv .ovred td{padding:0;border:0;min-width:0}.halv .ovred td:nth-child(5){grid-column:1/4}.halv .ovred td:nth-child(6){grid-column:4/6}.halv .ovred td:nth-child(7){grid-column:5;grid-row:1;align-self:end}
+.smal .ovred tr{display:grid;gap:.5rem;padding:.9rem 0;border-bottom:2px solid #c9d6e3}.smal .ovred td{padding:0;border:0}
+.halv .ovred td[data-l]::before,.smal .ovred td[data-l]::before{content:attr(data-l);display:block;font-weight:600;font-size:.95rem}.halv .ovred td>:is(input,select,textarea),.smal .ovred td>:is(input,select,textarea){width:100%;min-width:0}
+/* Schemat */
+.schema .topp2{margin-bottom:.8rem}.schscener{margin:.7rem 0 0}
+/* Hel skärm: status och tider ligger närmare det de hör till */
+.bred .inre:has(.arlista),.bred .inre.schema{max-width:78rem}
+.bred .ins{max-width:96rem;columns:2;column-gap:4.5rem}.bred .ins .block{break-inside:avoid}.bred .ins .kopstatus{column-span:all}
+/* Vädersidan på halv skärm */
+.halv .vtopp{grid-template-columns:1fr 1fr}.halv .vtopp>:last-child{grid-column:1/-1}
+/* Mobil */
+.smal .rad{align-items:stretch}.smal .ur{font-size:1.9rem;min-width:0;padding:.6rem .4rem .6rem 1rem}.smal .nytt{font-size:1.05rem;padding:0 .8rem}.smal .opknapp{margin:.45rem .4rem}
+.smal .ar b,.smal .ar small{white-space:normal;overflow:visible}.smal .vad{flex-wrap:wrap;gap:.6rem .8rem}
+.smal .prog>header{flex-wrap:wrap}.smal .prog>header>span:not(.tlnav){display:none}.smal .prog .tlnav{order:3}.smal .namn{font-size:.9rem;overflow-wrap:anywhere}
+.dvanster .res header .knapp:not(.mer){display:none}.dvanster .res header .mer{margin-left:auto}
+.bred .ins .block{margin-top:0}
+.smal .ar{grid-template-columns:auto auto minmax(0,1fr)}.smal .ar .st{grid-column:3;display:flex;gap:.6rem;align-items:baseline;justify-content:flex-start;text-align:left}.smal .ar .st small{display:inline}
+/* Roller och sambandsplan som flikar */
+.orgflik button{background:none;border:2px solid transparent;border-bottom:0;margin-bottom:-2px;padding:.45rem 1.1rem;font-size:1.08rem;font-weight:600}.orgflik button:hover{background:var(--ice)}.orgflik button[aria-current]{border-color:var(--navy);background:#fff;border-bottom:2px solid #fff}
+#sida .orgflik{margin:.5rem 0 .8rem}
+@media print{.orgflik{display:none!important}}
