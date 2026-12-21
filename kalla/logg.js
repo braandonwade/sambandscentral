@@ -7,7 +7,7 @@ function flikrad(lista, akt) { return `<nav class="underflik" aria-label="Del av
 const arFlikar = akt => flikrad([['arenden', 'Ärenden'], ['logg', 'Loggbok'], ['rapport', 'Rapport']], akt);
 const rutFlikar = akt => flikrad([['rutiner', 'Rutiner'], ['utrop', 'Utrop']], akt);
 
-let lgSok = '', lgAlla = false;
+let lgSok = '', lgAlla = false, lgMax = 300; /* så många rader visas innan man ber om fler */
 function loggPost(text, tid) { const p = { id: id(), tid: tid || iso(), text, ...(opIni() ? { av: opIni() } : {}) }; S.logg.push(p); return p; }
 /* Klockslag som skrivs in gäller i dag, eller i går om tiden ligger långt fram */
 function loggTid(kl_) { const m = tolkKl(kl_); if (m == null) return null; const d = new Date(); d.setHours(0, m, 0, 0); if (d.getTime() - Date.now() > 6 * TIM) d.setDate(d.getDate() - 1); return d.toISOString(); }
@@ -23,7 +23,7 @@ function vLogg() {
   <p class="ing">För det som ska dokumenteras men inte är ett ärende, till exempel besked från polisen, beslut från staben eller radiotrafik. Lämna klockslaget tomt för att använda tiden nu.</p>
   <div class="lgform"><input id="lgkl" inputmode="decimal" maxlength="5" placeholder="${kl(Date.now())}" aria-label="Klockslag, tomt betyder nu" autocomplete="off"><input id="lgtext" maxlength="400" placeholder="Vad har hänt eller beslutats?" aria-label="Vad har hänt eller beslutats" autocomplete="off"><button class="btn pri" data-lglogga>Logga</button></div>
   <div class="lgfilter"><input id="lgsok" type="search" placeholder="Sök i loggboken" aria-label="Sök i loggboken" value="${esc(lgSok)}"><label class="ochk"><input type="checkbox" id="lgalla" ${lgAlla ? 'checked' : ''}> Visa även händelser i ärenden</label><button class="btn" data-lgexcel ${r.length ? '' : 'disabled'}>Excel</button></div>
-  ${perDag(r, l => l.tid).map(([d, x]) => `<h2 class="dagrub">${dagRub(d)}</h2><ul class="logg lgbok">${x.map(l => `<li class="${l.ar ? 'lgar' : ''}"><time>${kl(ms(l.tid))}</time><small class="av">${esc(l.av || '')}</small><span>${l.ar ? `<a href="#arende/${l.ar.id}">Ärende ${l.ar.nr}</a> ` : ''}${esc(l.text)}</span></li>`).join('')}</ul>`).join('') || `<p class="ing">${lgSok ? 'Inget i loggboken matchar sökningen.' : 'Loggboken är tom.'}</p>`}</div>`;
+  ${perDag(r.slice(0, lgMax), l => l.tid).map(([d, x]) => `<h2 class="dagrub">${dagRub(d)}</h2><ul class="logg lgbok">${x.map(l => `<li class="${l.ar ? 'lgar' : ''}"><time>${kl(ms(l.tid))}</time><small class="av">${esc(l.av || '')}</small><span>${l.ar ? `<a href="#arende/${l.ar.id}">Ärende ${l.ar.nr}</a> ` : ''}${esc(l.text)}</span></li>`).join('')}</ul>`).join('') || `<p class="ing">${lgSok ? 'Inget i loggboken matchar sökningen.' : 'Loggboken är tom.'}</p>`}${r.length > lgMax ? `<button class="btn lagg" data-lgfler>Visa fler, ${r.length - lgMax} äldre händelser till</button>` : ''}</div>`;
 }
 function logga_() {
   const t = $('#lgtext'), k = $('#lgkl'), text = t.value.trim(); if (!text) return t.focus();
@@ -42,6 +42,7 @@ const platsval = () => { const l = snabbplatser(); return l.length ? `<div class
 $('#sida').addEventListener('click', e => {
   const b = e.target.closest?.('button'); if (!b) return; const d = b.dataset;
   if ('plval' in d) { const i = $('#nplats'); if (i) { i.value = d.plval; ny.plats = d.plval; alla$('[data-plval]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#nbesk')?.focus(); } return; }
+  if ('lgfler' in d) { lgMax += 700; return rita(); }
   if ('lglogga' in d) return logga_();
   if ('lgexcel' in d) { try { loggExcel(); } catch (f) { console.error(f); toast('Exporten misslyckades. Försök igen.'); } }
 });

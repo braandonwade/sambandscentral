@@ -9,7 +9,8 @@ const MIN = 6e4, TIM = 36e5, p2 = n => String(n).padStart(2, '0');
 const lok = d => { d = new Date(d); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 const ms = s => s ? new Date(s).getTime() : NaN, iso = () => new Date().toISOString();
 const kl = t => { const d = new Date(t); return isNaN(d) ? '–' : `${p2(d.getHours())}.${p2(d.getMinutes())}`; };
-const klDag = t => new Date(t).toDateString() === new Date().toDateString() || Math.abs(t - Date.now()) < 8 * TIM ? kl(t) : new Date(t).toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' }) + ' ' + kl(t);
+const DAGF = new Intl.DateTimeFormat('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' }), dagTxt = t => DAGF.format(new Date(t));
+const klDag = t => new Date(t).toDateString() === new Date().toDateString() || Math.abs(t - Date.now()) < 8 * TIM ? kl(t) : dagTxt(t) + ' ' + kl(t);
 const langd = m => m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${Math.round(m / 1440)} dygn`;
 const omTid = t => { const m = Math.round((t - Date.now()) / MIN); return m === 0 ? 'nu' : m < 0 ? `${langd(-m)} sen` : `om ${langd(m)}`; };
 const sedan = t => langd(Math.max(0, Math.floor((Date.now() - t) / MIN)));
@@ -23,7 +24,7 @@ const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 
 function tomt() {
   return { v: 3, rv: 11, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
-    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
+    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
     scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), talgrupper: nyaTalgrupper(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 const avtryck = r => { let h = 5381; for (const c of JSON.stringify([r.namn, r.steg.map(n => [n.id, n.f || '', n.h || '', n.g, n.s || '', n.p || '', n.r, String(n.t || ''), n.a])])) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h; };

@@ -56,7 +56,6 @@ const vemText = n => [[n.namn, n.tel].filter(Boolean).join(' '), S.talgrupper.fi
 /* Den som har en roll just nu, till åtgärder i rutinerna */
 const vemNu = w => { const r = rollerI(w); if (r.length === 1 && namnFor(r[0]).includes(String(w).trim().toLowerCase())) return vemText(r[0]); return r.map(n => { const v = vemText(n); return v ? `${n.roll} ${v}` : ''; }).filter(Boolean).join('; '); };
 
-const dagTxt = t => new Date(t).toLocaleDateString('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' });
 /* ---------- Visning ---------- */
 let oSok = '', oSkarm = false, oPassa = true, oByter = '', oMeny = false, oVy = 'trad', oVyTrad = 'trad', oVisaM = false, oHjalp = false, oVisadVald = '', oZoom = null; /* oZoom null = anpassa efter skärmen */
 const traff = n => { const q = oSok.trim().toLowerCase(); return !!q && [n.roll, n.alias, n.kanal, n.namn, n.tel].some(x => String(x || '').toLowerCase().includes(q)); };

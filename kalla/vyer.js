@@ -197,13 +197,12 @@ function vRutin(i) {
 }
 /* ---------- Tabeller och inställningar ---------- */
 const opt = (o, v) => (Array.isArray(o) ? o.map(x => [x, x]) : Object.entries(o)).map(([k, n]) => `<option value="${esc(k)}" ${String(v ?? '') === k ? 'selected' : ''}>${esc(n) || 'Inte angivet'}</option>`).join('');
-const nasta = () => lok(Math.ceil(Date.now() / TIM) * TIM);
 const TAB = {
   scener: { ny: 'Lägg till scen', gor: () => ({ namn: '' }), kol: [['namn', 'Scen', 'text', 16]] },
 };
 function tabell(k) {
-  const t = TAB[k], r = [...S[k]]; if (t.sort) r.sort((a, b) => !!a.klar - !!b.klar || String(a[t.sort]).localeCompare(String(b[t.sort])));
-  return `<div class="tw"><table><thead><tr>${t.kol.map(c => `<th>${c[1]}</th>`).join('')}${(t.efter || []).map(x => `<th>${x}</th>`).join('')}<th></th></tr></thead><tbody>${r.map(x => `<tr data-t="${k}" data-id="${x.id}" class="${x.klar ? 'arklar' : ''}">${t.kol.map(c => `<td>${typeof c[2] === 'function' ? `<select data-f="${c[0]}" aria-label="${c[1]}">${opt(c[2](), x[c[0]])}</select>` : `<input data-f="${c[0]}" aria-label="${c[1]}" type="${c[2]}" ${c[2] === 'number' ? 'min="0"' : ''} value="${esc(x[c[0]])}" ${c[3] ? `style="min-width:${c[3]}rem"` : ''}>`}</td>`).join('')}${t.cell ? t.cell(x) : ''}<td>${t.knapp ? t.knapp(x) : ''} <button class="btn liten" data-bort>Ta bort</button></td></tr>`).join('') || '<tr><td colspan="9">Inget inlagt ännu.</td></tr>'}</tbody></table></div><button class="btn lagg" data-ny="${k}">${t.ny}</button>`;
+  const t = TAB[k];
+  return `<div class="tw"><table><thead><tr>${t.kol.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${S[k].map(x => `<tr data-t="${k}" data-id="${x.id}">${t.kol.map(c => `<td><input data-f="${c[0]}" aria-label="${c[1]}" type="${c[2]}" value="${esc(x[c[0]])}" style="min-width:${c[3]}rem"></td>`).join('')}<td> <button class="btn liten" data-bort>Ta bort</button></td></tr>`).join('') || '<tr><td colspan="9">Inget inlagt ännu.</td></tr>'}</tbody></table></div><button class="btn lagg" data-ny="${k}">${t.ny}</button>`;
 }
 const block = (rub, txt, inne, i = '') => `<section class="block" ${i ? `id="${i}"` : ''}><h2>${rub}</h2>${txt ? `<p>${txt}</p>` : ''}${inne}</section>`;
 /* Inställningar i flikar, sorterade efter vad man vill göra. Den senast öppna fliken kommer ihåg. */
@@ -225,7 +224,7 @@ function vLage() { $('.dlg')?.remove(); const d = document.createElement('dialog
 
 /* ---------- Rita ---------- */
 const VY = { '': vOversikt, nytt: vNytt, arende: vArende, arenden: vArenden, rutiner: vRutiner, rutin: vRutin, redigera: vRedigera, schema: vSchema, logg: vLogg, rapport: vRapport, utrop: vUtrop, vader: vVader, ovning: vOvning, org: vOrg, installningar: vInst };
-let forra = '', nere = false, vantar = false;
+let forra = '', ritad = '', nere = false, vantar = false;
 function rita(tyst) {
   const [v, i] = vag(), f = document.activeElement, skriver = f && $('#sida').contains(f) && /INPUT|TEXTAREA|SELECT/.test(f.tagName);
   ritaRad(); if (tyst && nere) { vantar = true; return; } if (tyst && (skriver || (v && !['arende', 'arenden', 'org'].includes(v)))) return;
@@ -233,7 +232,8 @@ function rita(tyst) {
   const nyckel = rutt, samma = nyckel === forra, y = $('#sida').scrollTop, ly = $('.lista')?.scrollTop, hy = $('.dhoger')?.scrollTop, orull = ['.orgvanster', '.orgpanel'].map(q => $(q)?.scrollTop), sbx = $('.sbram')?.scrollLeft;
   const fk = samma && f && $('#sida').contains(f) ? (f.id ? '#' + f.id : [...f.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('')) : '', rid = f?.closest?.('[data-id]')?.dataset.id;
   matt(); const delad = form === 'bred' && innerWidth >= 1500 && ['nytt', 'arende', 'rutin'].includes(v) && (v !== 'arende' || arende(i)); document.body.classList.toggle('dela', delad);
-  try { $('#sida').innerHTML = delad ? `<div class="delad"><div class="dvanster">${vOversikt()}</div><div class="dhoger"><a class="dstang" href="#oversikt">Stäng</a>${VY[v](i)}</div></div>` : (VY[v] || vOversikt)(i); if (delad && v === 'arende') $(`.dvanster a.ar[href="#arende/${CSS.escape(i)}"]`)?.classList.add('aktiv'); } catch (f) { console.error(f); $('#sida').innerHTML = '<div class="inre"><h1>Sidan gick inte att visa</h1><p class="ing">Dina uppgifter är kvar. Gå till översikten, eller spara en fil under Inställningar.</p></div>'; return; } document.title = `${oppna().length ? `(${oppna().length}) ` : ''}${FLIKAR.find(x => x[0] === v)?.[1] || (v === 'arende' ? 'Ärende ' + (arende(i)?.nr ?? '') : 'Sambandscentral')}`;
+  /* Bakgrundsuppdateringar byter bara ut sidan om något, eller fönstrets storlek, har ändrats */
+  try { const html = delad ? `<div class="delad"><div class="dvanster">${vOversikt()}</div><div class="dhoger"><a class="dstang" href="#oversikt">Stäng</a>${VY[v](i)}</div></div>` : (VY[v] || vOversikt)(i); nu = `${innerWidth} ${innerHeight} ${html}`; if (tyst && samma && nu === ritad && v !== 'org') return; ritad = nu; $('#sida').innerHTML = html; if (delad && v === 'arende') $(`.dvanster a.ar[href="#arende/${CSS.escape(i)}"]`)?.classList.add('aktiv'); } catch (f) { console.error(f); ritad = ''; $('#sida').innerHTML = '<div class="inre"><h1>Sidan gick inte att visa</h1><p class="ing">Dina uppgifter är kvar. Gå till översikten, eller spara en fil under Inställningar.</p></div>'; return; } document.title = `${oppna().length ? `(${oppna().length}) ` : ''}${FLIKAR.find(x => x[0] === v)?.[1] || (v === 'arende' ? 'Ärende ' + (arende(i)?.nr ?? '') : 'Sambandscentral')}`;
   ovningRad(); kanter(); if (v === 'redigera') { ritaFlode(); $('#duk')?.scrollTo(ed.x, ed.y); } if (v === 'org') { orgEfter(); if (sbx && $('.sbram')) $('.sbram').scrollLeft = sbx; const [a, b] = orull; if (a && $('.orgvanster')) $('.orgvanster').scrollTop = a; if (b && samma && $('.orgpanel')) $('.orgpanel').scrollTop = b; } if (!v || delad) passa(); if (v === 'installningar') visaKopior(); if (samma) { $('#sida').scrollTop = y; if (hy && $('.dhoger')) $('.dhoger').scrollTop = hy; if (ly && $('.lista')) $('.lista').scrollTop = ly; if (fk) try { $((rid ? `[data-id="${rid}"] ` : '') + fk)?.focus({ preventScroll: true }); } catch { } }
   else { $('#sida').scrollTop = 0; if (v === 'nytt') $('#nplats').focus(); if (v === 'schema' && i) $('#' + CSS.escape(i))?.scrollIntoView(); }
   forra = nyckel;
@@ -278,7 +278,7 @@ function andra(e) {
   const t = e.target, d = t.dataset, [v, vi] = vag(), tr = t.closest('tr[data-id]');
   if (t.id === 'artyp') { arTyp = t.value; return rita(); } if (t.id === 'arprio') { arPrio = t.value; return rita(); }
   if (t.id === 'fil') { const f = t.files[0]; t.value = ''; f?.text().then(x => { let n = null; try { n = stada(JSON.parse(x)); } catch { } if (!n) return toast('Filen gick inte att läsa. Välj en fil som sparats härifrån.'); taKopia('Före inläsning'); const u = angerbart('Filen är inläst.'); S = n; spara(); rita(); u(); }); return; }
-  if (tr && d.f) { const r = S[tr.dataset.t].find(x => x.id === tr.dataset.id); if (!r) return; r[d.f] = t.type === 'number' && d.f !== 'antal' ? hel(t.value) : t.value; if (d.f === 'a' && ms(r.e) <= ms(r.a)) { r.e = lok(ms(r.a) + TIM); $('[data-f=e]', tr).value = r.e; } spara(); if (['a', 'e', 'sc'].includes(d.f)) krock(tr.dataset.t, r); if (tr.dataset.t === 'resurser' && t.type === 'number') { const l = $('.led', tr); l.textContent = lediga(r); l.classList.toggle('v2', lediga(r) <= 0); } return; }
+  if (tr && d.f) { const r = S[tr.dataset.t].find(x => x.id === tr.dataset.id); if (r) { r[d.f] = t.value; spara(); } return; }
   if (d.not) { const a = v === 'arende' ? arende(vi) : S.utkast.find(x => x.rutin === vi), l = a && notis(a, d.not); if (!l) return; const ny = t.value.trim(); if (ny === (l.not || '')) return; if (l.not) l.hist = [...(l.hist || []), { tid: iso(), not: l.not, ...(opIni() ? { av: opIni() } : {}) }]; l.not = ny; a.upd = iso(); spara(); $('.logg').innerHTML = loggLista(a); return; }
   if (v === 'rutin') { const a = S.utkast.find(x => x.rutin === vi); if (a && d.af) { a[d.af] = t.value.trim(); spara(); } return; }
   if (v === 'arende') { const a = arende(vi); if (d.af) { const fore = a[d.af] || '', ny = t.value.trim(); a[d.af] = ny; if (d.af === 'prio') logga(a, `Prioritet: ${t.value.toLowerCase()}`); else if (fore && fore !== ny) logga(a, `Ändrat ${{ plats: 'plats', besk: 'vad som har hänt', anm: 'kom in via' }[d.af] || d.af}: ”${fore}” till ”${ny || '(tomt)'}”`); a.upd = iso(); spara(); ritaRad(); if (d.af === 'prio') rita(); } if ('byt' in d && t.value) { starta(a, t.value); logga(a, `Startade rutinen ${rutin(t.value).namn}`); spara(); rita(); } return; }
@@ -305,9 +305,7 @@ $('#sida').addEventListener('keydown', e => { if (vag()[0] === 'redigera') edTan
 $('#sida').addEventListener('pointerdown', edPek);
 addEventListener('storage', e => { if (e.key === NYCKEL || e.key === LIVE) { las(); const f = document.activeElement; rita(/INPUT|TEXTAREA|SELECT/.test(f?.tagName)); } });
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || $('dialog[open]')) return; if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (/^[1-9]$/.test(e.key)) $(`[data-svar="${e.key - 1}"]`)?.click(); else if (e.key === 'n') { e.preventDefault(); ga('nytt'); } else if (e.key === 'l') { e.preventDefault(); ga('logg'); setTimeout(() => $('#lgtext')?.focus()); } else if (e.key === 'u') { e.preventDefault(); ga('utrop'); } else if (e.key === 'Escape') ga(''); });
-const vaken = () => { if (document.visibilityState === 'visible') navigator.wakeLock?.request('screen')?.catch(() => { }); };
-document.addEventListener('visibilitychange', vaken); vaken();
-rita(); document.fonts?.ready.then(() => { rita(true); ritaFlode(); }); hamta();
+rita(); document.fonts?.ready.then(() => { ritad = ''; rita(true); ritaFlode(); }); hamta();
 let sist = ''; setInterval(() => { const k = kl(Date.now()); if (k !== sist) { sist = k; rita(true); } }, 1000); setInterval(() => hamta(), 30000);
 
 /* Flytta schemat på översikten: knappar, mushjul eller dra i sidled */
