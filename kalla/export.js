@@ -1,5 +1,7 @@
 /* ---------- Export till Excel och PDF, skapas helt i webbläsaren ---------- */
-const oppetI = a => Math.max(0, Math.round(((a.stat === 'Avslutat' ? ms(a.upd) : Date.now()) - ms(a.oppnad)) / MIN));
+/* När ärendet avslutades. En anteckning i efterhand ändrar inte tiden. */
+const stangd = a => a.logg.findLast(l => l.text === 'Ärendet avslutat')?.tid || a.upd;
+const oppetI = a => Math.max(0, Math.round(((a.stat === 'Avslutat' ? ms(stangd(a)) : Date.now()) - ms(a.oppnad)) / MIN));
 const exNamn = l => l.length === 1 ? `arende-${l[0].nr}-${stampel()}` : `arenden-${stampel()}`;
 const crcT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
 function zip(filer) {

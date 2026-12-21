@@ -1,5 +1,5 @@
 /* ---------- Schema: artistprogram och att göra, en dag i taget ----------
-   Ett festivaldygn räknas från 06.00, så att en spelning 00.30 hör till kvällen innan.
+   Ett evenemangsdygn räknas från 06.00, så att en spelning 00.30 hör till kvällen innan.
    Raderna visas som lista. Ett klick fäller ut raden så att den går att ändra. */
 const DAGBRYT = 6;
 let sch = { dag: '', oppen: '', kaskad: true };
@@ -79,10 +79,10 @@ function vSchema(i) {
   const flikar = `<div class="dagflik">${dagar.map(x => { const [s, h] = antal(x); return `<button data-sch="dag" data-v="${x}" aria-pressed="${x === d}">${esc(dagNamn(x))}<small>${s} ${s === 1 ? 'spelning' : 'spelningar'} · ${h} att göra</small></button>`; }).join('')}</div>`;
   const scener = [...S.scener, ...(spel.some(g => !S.scener.some(s => s.id === g.sc)) ? [{ id: '', namn: 'Utan scen' }] : [])];
   const prog = !S.scener.length
-    ? `<div class="schtom"><p>Lägg in festivalens scener först. De går att ändra under Inställningar.</p><div class="snabb"><input id="nyscen" data-snabb="scen" placeholder="Scenens namn, till exempel Huvudscenen" autocomplete="off"><button class="btn pri" data-sch="snabb" data-v="scen">Lägg till scen</button></div></div>${spel.length ? `<ul class="schlista">${spel.map(g => schSpelRad(g, nu)).join('')}</ul>` : ''}`
+    ? `<div class="schtom"><p>Lägg in evenemangets scener först. De går att ändra under Inställningar.</p><div class="snabb"><input id="nyscen" data-snabb="scen" placeholder="Scenens namn, till exempel Huvudscenen" autocomplete="off"><button class="btn pri" data-sch="snabb" data-v="scen">Lägg till scen</button></div></div>${spel.length ? `<ul class="schlista">${spel.map(g => schSpelRad(g, nu)).join('')}</ul>` : ''}`
     : scener.map(s => { const l = spel.filter(g => s.id ? g.sc === s.id : !S.scener.some(x => x.id === g.sc)); return `<section class="schscen"><h3>${esc(s.namn)}<small>${l.length ? `${l.length} ${l.length === 1 ? 'spelning' : 'spelningar'}` : 'Inga spelningar'}</small></h3><ul class="schlista">${l.map(g => schSpelRad(g, nu)).join('')}</ul>${s.id ? `<div class="snabb"><input id="snabb-${esc(s.id)}" data-snabb="${esc(s.id)}" placeholder="Lägg till på ${esc(s.namn)}, till exempel 21.45 Artistnamn" aria-label="Ny spelning på ${esc(s.namn)}: klockslag och artist" autocomplete="off"><button class="btn" data-sch="snabb" data-v="${esc(s.id)}">Lägg till</button></div>` : ''}</section>`; }).join('');
   const att = `<ul class="schlista">${hall.map(h => schHallRad(h, nu)).join('') || '<li class="schinget">Inget att göra den här dagen.</li>'}</ul><div class="snabb"><input id="snabb-hall" data-snabb="hall" placeholder="Klockslag och vad som ska göras, till exempel 21.00 Kontrollera utryckningsvägar" aria-label="Ny hållpunkt: klockslag och vad som ska göras" autocomplete="off"><input id="snabb-ansv" class="ansvin" data-snabb="hall" placeholder="Ansvarig" aria-label="Ansvarig" autocomplete="off"><button class="btn" data-sch="snabb" data-v="hall">Lägg till</button></div>`;
-  const scrad = S.scener.length ? `<p class="schscener">Scener: ${S.scener.map(s => `<b>${esc(s.namn)}</b>`).join(', ')} <a href="#installningar">Ändra under Inställningar</a></p>` : '';
+  const scrad = S.scener.length ? `<p class="schscener">Scener: ${S.scener.map(s => `<b>${esc(s.namn)}</b>`).join(', ')} <a href="#installningar/evenemanget">Ändra under Inställningar</a></p>` : '';
   return `<div class="inre schema"><h1>Schema</h1>${runsheetBlock()}${scrad}${flikar}
   ${block('Artistprogram', 'Klicka på en spelning för att ändra den. Färgen visar artistanalysen.', prog)}
   ${block('Att göra', 'Hållpunkter för sådant som ska utföras. De ligger kvar på översikten tills någon bockar av dem.', att, 'hall')}</div>`;

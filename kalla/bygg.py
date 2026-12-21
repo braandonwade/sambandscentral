@@ -43,15 +43,19 @@ const VERSION = '{ver}';
 {r('org.js')}
 {r('runsheet.js')}
 {r('drift.js')}
+{r('kopior.js')}
 {r('schema.js')}
 {r('logg.js')}
 {r('utrop.js')}
 {r('vader.js')}
 {r('rapport.js')}
 {r('ovning.js')}
+{r('exempel.js')}
 {r('vyer.js')}
 egna.push(radnr());</script>
 </body>
 </html>
 '''
 open(UT,'w',encoding='utf8').write(h);print(UT,len(h))
+# Sidan läser version.txt för att se om det finns en nyare version
+open(os.path.join(os.path.dirname(os.path.abspath(UT)),'version.txt'),'w',encoding='utf8').write(ver+'\n')

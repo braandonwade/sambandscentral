@@ -68,7 +68,7 @@ function runsheetBlock() {
   return `<section class="block runimp"><h2>Läs in ${esc(r.fil)}</h2><p>Jag hittade <b>${r.spel.length} spelningar</b> och <b>${r.hall.length} hållpunkter</b> för ${r.dagar.map(dagTxt).join(', ')}.</p>
   <div class="rutn"><label class="b4">Scen för artisterna<select id="runsc">${opt({ ...Object.fromEntries(S.scener.map(s => [s.id, s.namn])), '+': 'Ny scen: Huvudscenen' }, sc ? sc.id : '+')}</select></label>
   <label class="b4">Nuvarande schema<select id="runsatt">${opt({ ersatt: 'Ersätt artistprogram och att göra', lagg: 'Lägg till i det som finns' }, S.spel.length || S.hall.length ? 'ersatt' : 'lagg')}</select></label>
-  <label class="ochk b4"><input type="checkbox" id="rundat" ${S.inst.start !== lok(d0).slice(0, 10) ? 'checked' : ''}> Sätt festivalen till ${dagTxt(d0)}–${dagTxt(dn)}</label></div>
+  <label class="ochk b4"><input type="checkbox" id="rundat" ${S.inst.start !== lok(d0).slice(0, 10) ? 'checked' : ''}> Sätt evenemanget till ${dagTxt(d0)}–${dagTxt(dn)}</label></div>
   <details><summary>Visa vad som läses in</summary><table class="runtab"><thead><tr><th>När</th><th>Ansvarig</th><th>Händelse</th></tr></thead><tbody>${r.hall.map(h => `<tr><td>${dagTxt(ms(h.tid))} ${kl(ms(h.tid))}${h.slut ? '–' + kl(ms(h.slut)) : ''}</td><td>${esc(h.ansv)}</td><td>${esc(h.namn)}</td></tr>`).join('')}</tbody></table></details>
   <p class="lagg"><button class="btn pri" data-runok>Läs in</button> <button class="btn" data-runavbryt>Avbryt</button></p></section>`;
 }

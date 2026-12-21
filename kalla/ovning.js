@@ -42,7 +42,7 @@ function startaOvning(sid) {
 function avslutaOvning() { if (!S.ovning) return; S.ovning.slut ||= iso(); S.ovning.injekt.forEach(i => { if (!i.visad) i.ejvisad = true; }); spara(); ga('ovning/resultat'); }
 function aterga() {
   const v = ovVerklig || (LAGRING ? stada(lasJ(VERKLIG)) : null); if (!v) return toast('De riktiga uppgifterna hittades inte. Läs in din senaste sparade fil under Inställningar.');
-  S = v; ovVerklig = null; try { localStorage.removeItem(VERKLIG); } catch { } spara(); ga('installningar'); toast('Övningen är avslutad och de riktiga uppgifterna är tillbaka.');
+  S = v; ovVerklig = null; try { localStorage.removeItem(VERKLIG); } catch { } spara(); ga('installningar/ovning'); toast('Övningen är avslutad och de riktiga uppgifterna är tillbaka.');
 }
 /* Kopplar ärendet som skapas till händelsen som operatören just tog emot */
 function ovningKoppla(a) { const o = S.ovning; if (!o?.aktiv) return; const i = o.injekt.find(x => x.id === o.aktiv); if (i) { i.arende = a.id; i.skapad = iso(); } o.aktiv = ''; }
@@ -90,7 +90,7 @@ function vOvning(i) {
   }
   const sc = S.scenarier.find(x => x.id === i); if (!sc) return vInst();
   const rut = Object.fromEntries(S.rutiner.map(r => [r.id, r.namn])), tid = sc.tempo === 'tid';
-  return `<div class="inre"><header class="topp2"><h1>Scenario</h1><a class="btn" href="#installningar">Tillbaka</a><button class="btn pri" data-ovnstart="${sc.id}" ${S.ovning ? 'disabled' : ''}>Starta övningen</button></header>
+  return `<div class="inre"><header class="topp2"><h1>Scenario</h1><a class="btn" href="#installningar/ovning">Tillbaka</a><button class="btn pri" data-ovnstart="${sc.id}" ${S.ovning ? 'disabled' : ''}>Starta övningen</button></header>
   <div class="rutn ovhuv"><label class="b3">Namn<input data-ovs="namn" value="${esc(sc.namn)}" maxlength="80"></label><label class="b3">Tempo<select data-ovs="tempo">${opt({ foljd: 'I följd: nästa när ärendet är avslutat', tid: 'Efter tid: vid bestämda minuter' }, tid ? 'tid' : 'foljd')}</select></label></div>
   <p class="ing">${tid ? 'Varje rad kommer in som ett samtal eller anrop när så många minuter har gått sedan övningen startade.' : 'Första raden kommer in direkt när övningen startar. Nästa kommer så fort operatören har avslutat ärendet för den förra.'} Operatören ser vem det är och vad som sägs, men inte vilken rutin som förväntas.</p>
   <div class="tw"><table class="ovred"><thead><tr><th>${tid ? 'Minut' : 'Ordning'}</th><th>Kommer in via</th><th>Från</th><th>Plats</th><th>Vad som sägs</th><th>Förväntad rutin</th><th></th></tr></thead><tbody>${[...sc.injekt].sort((a, b) => a.min - b.min).map(j => `<tr data-ovi="${j.id}"><td><input data-ovf="min" type="number" min="0" max="600" value="${esc(j.min)}" aria-label="${tid ? 'Minut' : 'Ordning'}"></td><td><select data-ovf="kanal" aria-label="Kommer in via">${opt(ANMALT.slice(1), j.kanal)}</select></td><td><input data-ovf="fran" value="${esc(j.fran)}" maxlength="60" aria-label="Från"></td><td><input data-ovf="plats" value="${esc(j.plats)}" maxlength="80" aria-label="Plats"></td><td><input data-ovf="text" value="${esc(j.text)}" maxlength="300" aria-label="Vad som sägs"></td><td><select data-ovf="rutin" aria-label="Förväntad rutin">${opt(rut, j.rutin)}</select></td><td><button class="btn liten" data-ovnrbort="${j.id}">Ta bort</button></td></tr>`).join('')}</tbody></table></div>
@@ -102,7 +102,7 @@ function ovningExcel() {
     { namn: 'Händelser', rader: [['Minut', 'Kom in via', 'Från', 'Plats', 'Händelse', 'Kom in', 'Mottagen', 'Sekunder till svar', 'Sekunder till ärende', 'Sekunder till avslutat', 'Förväntad rutin', 'Vald rutin', 'Rätt rutin', 'Ärende', 'Status'], ...r.rad.map(x => [x.i.min, x.i.kanal, x.i.fran, x.i.plats, x.i.text, D(x.i.visad), D(x.i.mottagen), x.svar ?? '', x.till ?? '', x.klar ?? '', rutNamn(x.i.rutin), x.a ? rutNamn(x.a.rutin) : '', x.a ? (x.ratt ? 'Ja' : 'Nej') : '', x.a ? x.a.nr : '', x.a ? x.a.stat : ''])], bredd: [7, 10, 20, 20, 50, 17, 17, 10, 10, 10, 24, 24, 8, 7, 10] },
     { namn: 'Ärenden', rader: [['Nr', 'Typ', 'Plats', 'Prioritet', 'Status', 'Öppnat', 'Åtgärder och anteckningar'], ...S.arenden.map(a => [a.nr, a.typ, a.plats, a.prio, a.stat, D(a.oppnad), a.logg.map(l => `${kl(ms(l.tid))} ${l.text}${l.not ? ` (${l.not})` : ''}`).join('\n')])], bredd: [6, 24, 24, 10, 10, 17, 90] }]);
 }
-const ovningBlock = () => block('Övning', 'Träna operatörerna med ett scenario där händelser kommer in vid bestämda tider. De riktiga uppgifterna sparas undan under övningen och kommer tillbaka efteråt.', S.ovning
+const ovningBlock = () => block('Starta en övning', 'Träna operatörerna med ett scenario där händelser kommer in vid bestämda tider. De riktiga uppgifterna sparas undan under övningen och kommer tillbaka efteråt.', S.ovning
   ? `<p>${S.ovning.slut ? 'En övning är avslutad men inte stängd.' : 'En övning pågår.'} <a class="btn" href="#ovning/resultat">Visa resultatet</a></p>`
   : `<div class="rutn"><label class="b4">Scenario<select id="ovval">${opt(Object.fromEntries(S.scenarier.map(s => [s.id, `${s.namn}, ${s.injekt.length} händelser${s.tempo === 'tid' ? ', efter tid' : ', i följd'}`])), S.scenarier[0]?.id)}</select></label></div><p class="lagg"><button class="btn pri" data-ovnstart ${S.scenarier.length ? '' : 'disabled'}>Starta övningen</button> <button class="btn" data-ovnandra ${S.scenarier.length ? '' : 'disabled'}>Ändra scenariot</button> <button class="btn" data-ovnny>Nytt scenario</button></p>`);
 
@@ -119,7 +119,7 @@ addEventListener('click', e => {
   const sc = S.scenarier.find(x => x.id === vag()[1]);
   if ('ovnrad' in d && sc) { const m = Math.max(0, ...sc.injekt.map(x => +x.min || 0)); sc.injekt.push({ id: 'i' + id(), min: sc.injekt.length ? m + (sc.tempo === 'tid' ? 5 : 1) : 1, kanal: 'Radio', fran: '', plats: '', text: '', rutin: S.rutiner[0]?.id || '' }); spara(); rita(); return alla$('[data-ovf="text"]').at(-1)?.focus(); }
   if ('ovnrbort' in d && sc) { sc.injekt = sc.injekt.filter(x => x.id !== d.ovnrbort); spara(); return rita(); }
-  if ('ovnsbort' in d && sc) { const u = angerbart('Scenariot är borttaget.', 'scenarier'); S.scenarier = S.scenarier.filter(x => x !== sc); spara(); ga('installningar'); return u(); }
+  if ('ovnsbort' in d && sc) { const u = angerbart('Scenariot är borttaget.', 'scenarier'); S.scenarier = S.scenarier.filter(x => x !== sc); spara(); ga('installningar/ovning'); return u(); }
 });
 $('#sida').addEventListener('change', e => {
   const t = e.target, sc = S.scenarier.find(x => x.id === vag()[1]); if (!sc || vag()[0] !== 'ovning') return;

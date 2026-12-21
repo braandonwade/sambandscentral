@@ -1,7 +1,7 @@
 {
   "name": "Sambandscentral",
   "short_name": "Sambandscentral",
-  "description": "Operatörsverktyg för sambandscentralen på Västerås Cityfestival",
+  "description": "Operatörsverktyg för sambandscentralen vid evenemang",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

@@ -26,26 +26,6 @@ function tomt() {
     inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
     scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
-function exempel() {
-  const s = tomt(), b = Math.round(Date.now() / (15 * MIN)) * 15 * MIN, t = m => lok(b + m * MIN), n = m => new Date(Date.now() + m * MIN).toISOString();
-  s.exempel = true; s.inst.start = lok(b - 1440 * MIN).slice(0, 10);
-  s.scener = [{ id: 'sc1', namn: 'Mimerscenen' }, { id: 'sc2', namn: 'Fiskartorget' }, { id: 'sc3', namn: 'Stora torget' }];
-  const g = (sc, artist, a, e, klass, antal) => s.spel.push({ id: id(), sc, artist, a: t(a), e: t(e), klass, antal });
-  g('sc1', 'Vita Segel', -75, -15, 'gul', 3500); g('sc1', 'Norra Linjen', 30, 120, 'rod', 11000); g('sc1', 'Midnattsexpressen', 165, 240, 'org', 7000);
-  g('sc2', 'Sena Timmen', -30, 30, 'gron', 900); g('sc2', 'Elsa och Bryggan', 60, 130, 'org', 4000); g('sc2', 'Halvmåne', 160, 220, 'gul', 2000);
-  g('sc3', 'Trio Mälarbris', -45, 15, 'gron', 400); g('sc3', 'Kvarterets storband', 75, 135, 'gul', 1200);
-  const h = (namn, m, ansv) => s.hall.push({ id: id(), namn, tid: t(m), ansv, klar: '' });
-  h('Kontrollera utryckningsvägar', -15, 'Väktare'); h('Flytta ordningsvakter till Mimerscenen', 15, 'Vaktchef'); h('Avstämning med Polisen', 45, 'Säkerhetschef');
-  h('Stoppa insläpp vid full publik', 60, 'Publikvärdar'); h('Byt batterier i radio', 90, 'Operatör'); h('Skiftbyte ordningsvakter', 150, 'Vaktchef'); h('Serveringen stänger', 225, 'Arrangör');
-  s.org = grundOrg(); const p = (roll, namn, tel, kanal) => { const x = s.org.find(q => q.roll === roll); if (kanal) x.kanal = kanal; x.namn = namn; x.tel = tel; };
-  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02', 'Ledning 1'); p('Operatörer', 'Ali Nordin', '070-100 10 04', 'Samband 1');
-  p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05', 'Ordning 1'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06', 'Värdar 1'); p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07', 'Sjukvård 1'); p('Scen', 'Kim Strand', '070-100 10 08'); s.org.find(q => q.roll === 'Polisens insatschef').kanal = 'Polis 1';
-  const a = (rutin, typ, plats, besk, anm, prio, stat, o, u, folj, res, steg, logg) => s.arenden.push({ id: id(), nr: s.nr++, rutin, typ, plats, besk, anm, prio, stat, oppnad: n(o), upd: n(u), folj: folj == null ? '' : n(folj), res, logg: logg.map(([m, text]) => ({ tid: n(m), text })), guide: steg && { r: rutin, s: steg, vag: [], gjort: {} } });
-  a('teknik', 'El eller teknik', 'Stora torget', 'Elverk 2 stannar', 'Telefon', 'Medel', 'Väntar', -48, -24, -9, {}, 'atgard', [[-48, 'Ärendet öppnat'], [-24, 'Site meddelad, tekniker väntar på reservdel']]);
-  a('sjuk', 'Sjuk eller skadad', 'Mimerscenen, höger sida', 'Person har ramlat', 'Radio', 'Hög', 'Pågår', -6, -4, 3, {}, 'allvarlig', [[-6, 'Ärendet öppnat'], [-4, 'Röda korset meddelat']]);
-  a('trangsel', 'Trängsel', 'Entrén vid Mimerscenen', 'Kön når gångbanan', 'Radio', 'Låg', 'Ny', -2, -2, 8, {}, 'start', [[-2, 'Ärendet öppnat']]);
-  return s;
-}
 const avtryck = r => { let h = 5381; for (const c of JSON.stringify([r.namn, r.steg.map(n => [n.id, n.f || '', n.h || '', n.g, n.s || '', n.p || '', n.r, String(n.t || ''), n.a])])) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h; };
 const SAKNAD_6 = 966647067;
 const GAMMAL_SAKNAD = 636383122;
@@ -91,9 +71,12 @@ function stada(x) {
   if (rv < 6) ersatt('saknad', GAMMAL_SAKNAD, 'Någon saknas, nytt förslag', 'search');
   if (rv === 6) ersatt('saknad', SAKNAD_6, 'Någon saknas, nytt förslag', 'search');
   if (rv < 11 && (q => !q || avtryck(q) !== avtryck(t.rutiner.find(m => m.id === 'vader')))(s.rutiner.find(q => q.id === 'vader'))) ersatt('vader', GAMMAL_VADER, 'Åska, vind, skyfall eller värme, nytt förslag', 'cloud-lightning');
-  if (rv < 8 && Array.isArray(s.org) && s.org.length && [GAMLA_GRUND, GAMLA_GRUND.replace('|Kommunikatör', '')].includes(s.org.map(n => n?.roll).join('|')) && (s.exempel || !s.org.some(n => n?.namn || n?.tel))) s.org = grundOrg(s.resurser || []); // orörd grundorganisation: byt till festivalens organisation
+  if (rv < 8 && Array.isArray(s.org) && s.org.length && [GAMLA_GRUND, GAMLA_GRUND.replace('|Kommunikatör', '')].includes(s.org.map(n => n?.roll).join('|')) && (s.exempel || !s.org.some(n => n?.namn || n?.tel))) s.org = grundOrg(s.resurser || []); // orörd grundorganisation: byt till evenemangets organisation
   if (rv < 9 && Array.isArray(s.org)) { const sak = s.org.find(n => n?.roll === 'Säkerhetschef'); if (sak) s.org.forEach(n => { if (n && n.under === sak.id && !('sida' in n) && ['Biträdande säkerhetschef', 'Stabschef trygghets- och ledningscentral', 'Tjänsteman i beredskap'].includes(n.roll)) n.sida = true; }); } // stödfunktioner som i säkerhetsorganisationen
   if (rv < 10 && Array.isArray(s.org)) s.org.forEach(n => { if (n && !n.fri && /^(stabschef )?trygghets- och ledningscentral$/i.test(String(n.roll).trim())) { n.fri = true; n.under = ''; n.sida = false; n.stod = []; } }); // trygghets- och ledningscentralen stöttar hela organisationen
+  /* Verktyget används för alla slags evenemang. Byter bara grundtexterna, inte sådant som någon har skrivit själv. */
+  s.rutiner.forEach(r => r.steg.forEach(n => { if (typeof n.s === 'string') n.s = n.s.replaceAll('ringer från festivalens sambandscentral', 'ringer från evenemangets sambandscentral').replaceAll('] under festivalen. [', '] under evenemanget. [').replaceAll('] under festivalen. Senast', '] under evenemanget. Senast'); }));
+  s.org.forEach(n => { if (n.ansvar === 'Leder festivalen och ansvarar för programmet.') n.ansvar = 'Leder evenemanget och ansvarar för programmet.'; if (n.alias === 'Festivalledning' && !JSON.stringify(s.rutiner).includes('Festivalledning')) n.alias = 'Evenemangsledning'; });
   if (rv < 7 && !s.inst.platser['farliga platser i området']) s.inst.platser['farliga platser i området'] = 'Svartån';
   if (rv < 2) { // namn på stegen, och nytt innehåll i steget för medvetslös om ingen har ändrat det
     const g = { brand: { lage: 'Det brinner, rädda och larma', sprider: 'Branden går inte att släcka', vanta: 'Väntar på räddningstjänsten', slackt: 'Branden är släckt' }, brak: { pagar: 'Pågår bråket?', ingrip: 'Ordningsvakter ingriper', skada: 'Kontrollera skador', efter: 'Avslut efter bråk' }, pdv: { led: 'Polisen leder insatsen', led2: 'Insatsen pågår' }, saknad: { direkt: 'Barn eller sårbar vuxen, polisen direkt', sok: 'Sökning i området', eskalera: 'Inte hittad, polisen leder', hittad: 'Personen är hittad' } };
@@ -113,6 +96,7 @@ function las() {
   const ra = LAGRING ? localStorage.getItem(NYCKEL) : null; try { S = stada(lasJ(NYCKEL)); } catch (e) { console.error(e); S = null; }
   if (!S && ra) try { localStorage.setItem('sambandsskarm-raddad', ra); } catch { } // går uppgifterna inte att läsa sparas en kopia innan något skrivs över
   if (!S) { const g = lasJ(GAMMAL); S = g && !g.exempel ? stada(g) : null; if (!S) S = exempel(); spara(); }
+  { const n = nyttExempel(S); if (n !== S) { S = n; spara(); } }
   live = lasJ(LIVE) || {};
 }
 /* Ändringar samlas ihop och sparas efter en kort stund. Allt sparas direkt när sidan stängs eller döljs. */

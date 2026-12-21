@@ -1,5 +1,5 @@
 /* ---------- Väder ----------
-   Prognosen kommer från SMHI och hämtas var tionde minut, för festivalområdets position (lat och lon i inställningarna).
+   Prognosen kommer från SMHI och hämtas var tionde minut, för evenemangsområdets position (lat och lon i inställningarna).
    Vädret visas som bilder: symbol, vindpil och färg. Färgen följer vindgränsen i inställningarna, regnmängden och åskrisken.
    Avståndet till åskan finns inte i SMHI:s öppna data. Operatören anger det själv, från blixtkarta eller personalen. */
 
@@ -49,7 +49,7 @@ function vadKort(nu) {
   if (!v || !farsk('smhi')) return `<a class="vad" href="#vader"><span>${vaderText()}</span>${chip}<small class="vprog">Väder ›</small></a>`;
   const sex = d.filter(x => x.t >= v.t).slice(0, 6), maxby = Math.max(...sex.map(x => +x.by || 0)), nb = byNiva(maxby);
   const askPrognos = !ask && sex.find(x => askNiva(x) === 2);
-  return `<a class="vad vbild" href="#vader" title="Väder för festivalområdet. Klicka för prognos.">
+  return `<a class="vad vbild" href="#vader" title="Väder för evenemangsområdet. Klicka för prognos.">
   <span class="vnu">${vIkon(v.sym, v.t)}<b>${Math.round(v.temp)}°</b></span>
   <span class="vvind n${nb}">${vPil(v.rikt)}<span><b>${Math.round(maxby)}</b><small>byar m/s<br>${Math.round(v.v)} m/s ${vFran(v.rikt)}</small></span></span>
   <span class="v6" aria-label="Kommande sex timmar">${sex.map(x => `<span class="vc n${vNiva(x)}" title="${kl(x.t)}: ${esc(SYM[x.sym] || '')}, byar ${Math.round(x.by)} m/s${+x.mm >= .1 ? ', ' + mmTxt(x.mm) + ' mm' : ''}"><small>${p2(new Date(x.t).getHours())}</small>${vIkon(x.sym, x.t)}<i class="vr" style="--h:${Math.min(1, (+x.mm || 0) / 4)}"></i><em class="b${byNiva(x.by)}">${Math.round(x.by)}</em></span>`).join('')}</span>
@@ -108,7 +108,7 @@ function vDagkort(d, nu) {
     const t12 = new Date(`${k}T12:00`).getTime(), tmp = l.map(x => x.temp).filter(isFinite), by = Math.max(...l.map(x => +x.by || 0)), mm = l.reduce((s, x) => s + (+x.mm || 0), 0), ask = l.filter(x => askNiva(x)), sol = solned(t12);
     const typ = (l.find(x => new Date(x.t).getHours() === 15) || l.find(x => new Date(x.t).getHours() >= 12) || l[0]), n = Math.max(...l.map(vNiva));
     const fest = S.inst.start ? Math.floor((new Date(k) - new Date(S.inst.start)) / 864e5) + 1 : 0;
-    return `<section class="vkort n${n}"><h2>${['I dag', 'I morgon', 'I övermorgon'][i]} <small>${esc(dagTxt(t12))}${fest >= 1 && fest <= +S.inst.dagar ? `, festivaldag ${fest}` : ''}</small></h2>
+    return `<section class="vkort n${n}"><h2>${['I dag', 'I morgon', 'I övermorgon'][i]} <small>${esc(dagTxt(t12))}${fest >= 1 && fest <= +S.inst.dagar ? `, evenemangsdag ${fest}` : ''}</small></h2>
     <div class="vkrad">${vIkon(typ.sym, t12)}<p class="vkt"><b>${tmp.length ? Math.round(Math.max(...tmp)) : '–'}°</b><span>lägst ${tmp.length ? Math.round(Math.min(...tmp)) : '–'}°</span></p></div>
     <ul class="vkl"><li class="n${byNiva(by)}"><span>Byar</span><b>${Math.round(by)} m/s</b></li><li class="n${regnNiva(Math.max(...l.map(x => +x.mm || 0)))}"><span>Regn</span><b>${mm >= .1 ? mmTxt(mm) + ' mm' : 'Uppehåll'}</b></li><li class="n${ask.length ? Math.max(...ask.map(askNiva)) : 0}"><span>Åskrisk</span><b>${ask.length ? `${kl(ask[0].t)}–${kl(ask.at(-1).t + TIM)}` : 'Ingen'}</b></li>${sol ? `<li><span>Solen ner</span><b>${kl(sol)}</b></li>` : ''}</ul></section>`;
   }).join('');
@@ -127,13 +127,13 @@ function vVader() {
   const rut = [['aska', 'Åska', ask?.niva >= 1 || askP], ['vind', 'Vind', byNiva(byMax) >= 1], ['regn', 'Skyfall', regnP], ['varme', 'Värme', varm]];
   const rutKort = `<section class="vpanel"><h2>Starta väderrutinen</h2><p class="tips">Skapar ett ärende och går direkt till rätt steg.${ask ? ` Åska startar på nivån ${ASKLAGE[ask.niva][1].toLowerCase()}.` : ''}</p>
     <div class="vrut">${rut.map(([k, t, ak]) => `<button class="btn ${ak ? 'pri' : ''}" data-vstart="${k}">${t}</button>`).join('')}</div>
-    <p class="tips">${g ? `Vindgräns ${g} m/s.` : 'Ingen vindgräns är inlagd. Färgerna utgår från 14 och 20 m/s i byarna tills du lägger in gränsen.'} <a href="#installningar">Ändra under Inställningar</a></p></section>`;
+    <p class="tips">${g ? `Vindgräns ${g} m/s.` : 'Ingen vindgräns är inlagd. Färgerna utgår från 14 och 20 m/s i byarna tills du lägger in gränsen.'} <a href="#installningar/evenemanget">Ändra under Inställningar</a></p></section>`;
   return `<div class="inre vsida"><header class="topp2"><h1>Väder</h1><span class="tips">${live.smhi?.ok ? `Från SMHI, hämtat ${klDag(live.smhi.ok)}` : ''}</span><button class="btn" data-hamta>Hämta nu</button></header>
   ${varn.map(w => `<div class="varn ljus v${{ YELLOW: 1, ORANGE: 2, RED: 3 }[w.niva] || 1}"><b>${{ YELLOW: 'Gul', ORANGE: 'Orange', RED: 'Röd' }[w.niva] || ''} varning från SMHI: ${esc(w.hand)}</b><p>${esc(w.nsv || '')}, från ${klDag(w.fran)}${w.till ? ` till ${klDag(w.till)}` : ''}</p></div>`).join('')}
   <div class="vtopp">${nuKort}${askKort}${rutKort}</div>
   ${fram.length > 2 ? `<section class="vdiagram"><h2>De närmaste ${fram.length} timmarna</h2><p class="tips vfork"><span class="f1">Håll koll</span><span class="f2">Agera</span><span class="fp">Programtid</span> Pilarna visar vart vinden blåser.</p>${vDiagram(fram, nu)}</section>` : `<p class="ing">${vaderText()}</p>`}
   ${d.length ? `<div class="vkorten">${vDagkort(d, nu)}</div><details class="vtimme"><summary>Timme för timme</summary>${vTabell(fram)}</details>` : ''}
-  <p class="tips">Prognosen gäller festivalområdet. Gul färg: byar över 80 procent av vindgränsen, minst 1 mm regn i timmen eller viss åskrisk. Röd färg: över vindgränsen, minst 4 mm i timmen eller åska i prognosen.</p></div>`;
+  <p class="tips">Prognosen gäller evenemangsområdet. Gul färg: byar över 80 procent av vindgränsen, minst 1 mm regn i timmen eller viss åskrisk. Röd färg: över vindgränsen, minst 4 mm i timmen eller åska i prognosen.</p></div>`;
 }
 const vTabell = l => `<table class="vtab"><thead><tr><th>Tid</th><th>Väder</th><th class="h">Temp</th><th>Vind, m/s</th><th>Byar</th><th>Nederbörd</th><th>Åskrisk</th></tr></thead><tbody>${l.map(x => `<tr class="${x.t <= Date.now() && Date.now() < x.t + TIM ? 'vnu' : ''}"><td>${klDag(x.t)}</td><td>${vIkon(x.sym, x.t, 'liten')} ${esc(SYM[x.sym] || '')}</td><td class="h">${isFinite(x.temp) ? Math.round(x.temp) + '°' : ''}</td><td>${vPil(x.rikt)} ${isFinite(x.v) ? Math.round(x.v) : ''}</td><td class="n${byNiva(x.by)}">${isFinite(x.by) ? Math.round(x.by) : ''}</td><td class="n${regnNiva(x.mm)}">${+x.mm >= .1 ? mmTxt(x.mm) + ' mm' : ''}</td><td class="n${askNiva(x)}">${isFinite(x.ask) && x.ask !== null ? Math.round(x.ask) + ' %' : askSym(x.sym) ? 'Åska' : ''}</td></tr>`).join('')}</tbody></table>`;
 

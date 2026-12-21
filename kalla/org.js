@@ -2,11 +2,11 @@
 /* Varje roll har en plats i trädet (under), ansvar, mandat, talgrupp och vem som har rollen.
    Alias är andra namn som rutinerna kan använda för rollen. */
 const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', res: '', extern: false, sida: false, linje: false, fri: false, bx: null, by: null, sx: null, sy: null, stod: [], ihop: false, namn: '', tel: '', ...x });
-/* Grundorganisationen följer festivalorganisationen och säkerhetsorganisationen för Västerås Cityfestival */
+/* Grundorganisationen följer evenemangets organisation och säkerhetsorganisationen */
 const GAMLA_GRUND = 'Festivalledning|Säkerhetschef|Operatör|Ordningsvakter|Väktare|Publikvärdar|Sjukvård|Fältande socialsekreterare|Scenansvarig|Teknik|Kommunikatör|Samverkan|Polisens insatschef|Räddningstjänsten|TiB';
 function grundOrg(resurser = []) {
   const o = [], r = (roll, under, x = {}) => { const { rnamn, ...y } = x, n = nyRoll(roll, under, y), q = resurser.find(z => z.namn.toLowerCase() === (rnamn || roll).toLowerCase()); if (q) n.res = q.id; o.push(n); return n.id; };
-  const arr = r('Arrangör', '', { alias: 'Festivalledning', ansvar: 'Leder festivalen och ansvarar för programmet.', beslut: 'Ställa in eller flytta programpunkter.' });
+  const arr = r('Arrangör', '', { alias: 'Evenemangsledning', ansvar: 'Leder evenemanget och ansvarar för programmet.', beslut: 'Ställa in eller flytta programpunkter.' });
   r('Site', arr, { alias: 'Teknik, Tekniker', ansvar: 'Området, bygget, el och teknik.', rnamn: 'Tekniker' });
   const sak = r('Säkerhetschef', arr, { alias: 'Säkerhet', ansvar: 'Leder säkerhetsarbetet och håller kontakten med polisen och räddningstjänsten.', beslut: 'Pausa en scen, stoppa insläppet och utrymma området.' });
   r('Hospitality', arr, { ansvar: 'Artister, gäster och backstage-service.' });

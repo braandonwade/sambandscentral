@@ -573,3 +573,41 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .oinfo a{font-weight:600}
 .ovem{display:grid;grid-template-columns:3fr 2fr;gap:.7rem;background:#fff;padding:.7rem .8rem .1rem;margin:.2rem 0 .9rem}
 .orgpanel .par{align-items:start}.orgpanel .par select,.orgpanel .par input:not([type=checkbox]){height:2.6rem;width:100%}
+
+/* Ny version och säkerhetskopior */
+.nyver,.kopfel{background:var(--ice);color:var(--ink);padding:.45rem 1.5rem;font-weight:600;border-bottom:1px solid var(--ice2)}.nyver .btn,.kopfel .btn{margin-left:.4rem}.kopfel{background:var(--gul)}
+.block h3{margin:1.1rem 0 .4rem}
+.koplista ul{list-style:none;margin:0 0 .6rem}.koplista li{display:flex;align-items:center;gap:.5rem;padding:.4rem 0;border-bottom:1px solid #c9d6e3}.koplista li span{flex:1;min-width:0}.koplista small{display:block;font-size:.92rem;opacity:.8}.koplista .btn{white-space:nowrap}
+.kopvarn{background:var(--gul);padding:.4rem .7rem;font-weight:600}
+.oskr{margin:.4rem 0 .8rem 1.1rem;overflow-wrap:anywhere}
+
+/* Inställningar i flikar */
+.ins{max-width:46rem}.ins .block{margin-bottom:2.2rem}.ins .rutn .b1{min-width:0}
+.insant{font-style:normal;background:var(--gul);font-size:.88rem;font-weight:600;padding:.05rem .5rem;margin-left:.45rem;border-radius:.6rem}.insant:empty{display:none}
+.insrad{display:flex;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid #c9d6e3;margin:0}.insrad>span:first-child{flex:1}.insrad small{display:block;font-weight:400;font-size:.98rem;opacity:.8}
+.enh{display:flex;align-items:center;gap:.5rem;font-weight:400;width:9.5rem}.enh input{width:5.8rem}
+.ins input.saknas{background:#fff8d6}
+.kopstatus{background:var(--ice);padding:.9rem 1.1rem;margin-bottom:1.8rem;min-height:4.4rem}.kopstatus.obs{background:var(--gul)}.kopstatus b{display:block;font-size:1.2rem}
+.underflik[aria-label="Inställningar"]{margin-top:1.1rem;margin-bottom:1.6rem}.underflik[aria-label="Inställningar"] a{padding:.45rem .9rem;font-size:1.08rem}.smal .underflik[aria-label="Inställningar"] a{padding:.4rem .7rem;font-size:1rem}
+.ins .rutn{align-items:end}.ins .rutn input{height:2.5rem}
+
+/* Plats för tresiffriga ärendenummer */
+.ar .nr{min-width:2.7rem;padding-left:.35rem;text-align:right}
+
+/* Dagar som rubriker i ärendelistan och loggboken */
+.dagrub{position:sticky;top:0;z-index:2;background:#fff;font-size:1.2rem;padding:.9rem 0 .4rem;margin:0;display:flex;align-items:baseline;gap:.7rem}.dagrub small{font-weight:400;font-size:.98rem;opacity:.8}
+.logg.lgbok{margin:0 0 .6rem}.logg.lgbok li{grid-template-columns:3.4rem 2.6rem minmax(0,1fr);align-items:baseline}.lgbok .av{font-weight:600}
+/* Urval i ärendelistan */
+.arval{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:-.3rem 0 .6rem}.arval select{width:auto;max-width:17rem;font-size:1rem;padding:.35rem .5rem}.arval select.vald{background:var(--gul);font-weight:600}.arval .btn{padding:.35rem .8rem}.arant{font-weight:600}.exp2{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.arlista .ar{margin-top:.35rem}
+/* Förloppet i ett avslutat ärende */
+.forlopp{max-width:62rem}.forlopp h2{font-size:1.3rem;margin:1.8rem 0 .5rem}.forlopp .topp2{align-items:flex-end;margin-bottom:.4rem}.forlopp .topp2>div{flex:1;min-width:16rem}.fnr{font-weight:600}.fbesk{font-size:1.2rem;margin-bottom:1rem}
+.ftal{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));background:var(--ice);border-left:.5rem solid var(--ice2)}.ftal.hog{border-left-color:var(--rod)}.ftal div{padding:.7rem 1rem}.ftal b{display:block;font-size:1.25rem}.ftal span{font-size:.95rem}
+.flinje{list-style:none}.flinje li{display:grid;grid-template-columns:4.6rem 1.3rem minmax(0,1fr) auto;gap:.8rem;position:relative}.flinje time{font-weight:700;padding:.45rem 0;text-align:right}.flinje small{display:block;font-weight:400;font-size:.92rem;opacity:.8}.flinje span{padding:.45rem 0;overflow-wrap:anywhere}.flinje em{font-style:normal;font-size:.92rem;padding:.55rem 0;opacity:.8}
+.flinje i{position:relative}.flinje i::before{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:2px solid var(--ice2);margin-left:-1px}.flinje li:first-child i::before{top:1rem}.flinje li:last-child i::before{bottom:auto;height:1rem}
+.flinje i::after{content:'';position:absolute;left:50%;top:.75rem;width:.85rem;height:.85rem;margin-left:-.425rem;border-radius:50%;background:#fff;border:2px solid var(--b3)}.fgjort i::after{background:var(--b3)}.fnot i::after{background:var(--navy);border-color:var(--navy)}.ffraga span{font-weight:600}.fnot span{font-weight:600}
+.flinje q{display:block;quotes:none;background:var(--gul);padding:.1rem .45rem;width:fit-content;margin-top:.15rem}
+.fextra{margin-top:1rem}.fextra summary{cursor:pointer;font-weight:600;padding:.3rem 0}.fextra ul{margin:.3rem 0 .3rem 1.2rem}.fextra .rutn{margin-top:.6rem}
+.smal .flinje li{grid-template-columns:3.8rem 1rem minmax(0,1fr) auto;gap:.5rem}
+@media print{.dagrub{position:static}}
+.smal .opknapp .lang{display:none}
