@@ -1,6 +1,6 @@
 # Bygger index.html av källfilerna i den här mappen.
 # Kör: python bygg.py [utfil]   (utan utfil skrivs index.html i den här mappen)
-import base64,datetime,os,sys,zoneinfo
+import base64,datetime,hashlib,os,sys,zoneinfo
 MAPP=os.path.dirname(os.path.abspath(__file__))
 UT=sys.argv[1] if len(sys.argv)>1 else os.path.join(MAPP,'index.html')
 ver=datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Stockholm')).strftime('%Y-%m-%d %H.%M')
@@ -19,7 +19,7 @@ h=f'''<!DOCTYPE html>
 <!-- Sidan får bara kontakta de öppna datakällorna nedan. Inmatade uppgifter lämnar aldrig datorn. -->
 <script>
 /* Spärren gäller när sidan öppnas direkt. I en förhandsvisning lägger visningen in egen kod, som spärren annars stoppar. */
-if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \\'none\\'; script-src \\'unsafe-inline\\'; style-src \\'unsafe-inline\\'; font-src data:; img-src data: \\'self\\'; connect-src \\'self\\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \\'self\\'; manifest-src \\'self\\'; form-action \\'none\\'; base-uri \\'none\\'">');
+if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \\'none\\'; script-src \\'sha256-KODENS-AVTRYCK\\'; style-src \\'unsafe-inline\\'; font-src data:; img-src data: \\'self\\'; connect-src \\'self\\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \\'self\\'; manifest-src \\'self\\'; form-action \\'none\\'; base-uri \\'none\\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\\d+:\\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
 addEventListener('error', e => {{ if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version {ver}'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); }});
@@ -57,6 +57,9 @@ egna.push(radnr());</script>
 </body>
 </html>
 '''
+# Webbläsaren kör bara kod med rätt avtryck. Kod som smugglas in i uppgifterna stoppas, även om en ruta i koden skulle släppa igenom den.
+kod=h[h.rindex('<script>')+8:h.rindex('</script>')]
+h=h.replace('KODENS-AVTRYCK',base64.b64encode(hashlib.sha256(kod.encode('utf8')).digest()).decode())
 open(UT,'w',encoding='utf8').write(h);print(UT,len(h))
 # Sidan läser version.txt för att se om det finns en nyare version
 open(os.path.join(os.path.dirname(os.path.abspath(UT)),'version.txt'),'w',encoding='utf8').write(ver+'\n')

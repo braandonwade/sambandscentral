@@ -45,7 +45,7 @@ Den som har sidan öppen får en rad om att det finns en ny version. Inget byts 
 - I webbläsaren: automatiskt var tionde minut när något har ändrats, och före uppdatering, tömning och inläsning.
 - I en mapp: välj mappen en gång under Inställningar (Chrome eller Edge). Senaste läget sparas vid varje ändring och en egen fil för varje timme.
 
-Kopiorna innehåller allt som är inmatat. Lägg dem aldrig i det här repot.
+Kopiorna är inte krypterade och innehåller allt som är inmatat. Radera allt efter evenemanget under **Inställningar → Systemet → Radera allt från datorn**, och ta bort filerna i mappen för hand. Lägg dem aldrig i det här repot.
 
 ## Bygga på egen dator
 

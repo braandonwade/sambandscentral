@@ -11,10 +11,10 @@
 <!-- Sidan får bara kontakta de öppna datakällorna nedan. Inmatade uppgifter lämnar aldrig datorn. -->
 <script>
 /* Spärren gäller när sidan öppnas direkt. I en förhandsvisning lägger visningen in egen kod, som spärren annars stoppar. */
-if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
+if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-EOasv/3EJeoQkrvQdiqGcY7xnvJ/Dl8p20gU/WiEsd4=\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 23.25'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-21 23.52'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -669,6 +669,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .orgflik button{background:none;border:2px solid transparent;border-bottom:0;margin-bottom:-2px;padding:.45rem 1.1rem;font-size:1.08rem;font-weight:600}.orgflik button:hover{background:var(--ice)}.orgflik button[aria-current]{border-color:var(--navy);background:#fff;border-bottom:2px solid #fff}
 #sida .orgflik{margin:.5rem 0 .8rem}
 @media print{.orgflik{display:none!important}}
+.btn.fara{border-color:var(--rod);color:var(--rod)}.btn.fara:hover{background:var(--rod);color:#fff}
 </style>
 </head>
 <body>
@@ -676,7 +677,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-21 23.25';
+const VERSION = '2026-12-21 23.52';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -928,6 +929,23 @@ function namnFranPass(n) {
   const v = Array.isArray(n.pass) ? n.pass.filter(Boolean) : [], alla = k => [...new Set(v.map(x => String(x[k] || '').trim()).filter(Boolean))].join(', '); delete n.pass;
   if (!n.namn && !n.tel) { n.namn = alla('namn'); n.tel = alla('tel'); }
 }
+/* Uppgifter ur en fil kan vara trasiga eller manipulerade. Nummer ska vara tal, och en tid som inte går att läsa får aldrig stoppa en sida.
+   Tider som måste finnas får närmaste kända tid, och det syns i texten. Övriga blir tomma. */
+const tidOk = t => typeof t === 'string' && !isNaN(ms(t)), OLASLIG = ' (tiden gick inte att läsa)';
+function stadaTider(s) {
+  const text = (o, k) => { for (const f of k) o[f] = o[f] == null || typeof o[f] === 'object' ? '' : String(o[f]); }, valfri = (o, k) => { for (const f of k) if (o[f] != null && o[f] !== '' && !tidOk(o[f])) o[f] = ''; };
+  const rader = (l, fore) => l.filter(r => r && typeof r === 'object').map(r => { if (r.hist != null) r.hist = (Array.isArray(r.hist) ? r.hist : []).filter(h => h && typeof h === 'object'); r.text = String(r.text ?? ''); if (tidOk(r.tid)) fore = r.tid; else { r.tid = fore; r.text += OLASLIG; } r.hist?.forEach(h => { if (!tidOk(h.tid)) h.tid = r.tid; }); return r; });
+  const nu = iso(); let nr = Math.max(0, ...s.arenden.map(a => hel(a.nr)));
+  s.arenden.forEach(a => { a.nr = hel(a.nr) || ++nr; });
+  [...s.arenden, ...s.utkast].forEach(a => { text(a, ['typ', 'plats', 'besk', 'anm']); if (!tidOk(a.oppnad)) a.oppnad = a.logg.find(l => tidOk(l?.tid))?.tid || (tidOk(a.upd) ? a.upd : nu); a.logg = rader(a.logg, a.oppnad); if (!tidOk(a.upd)) a.upd = a.logg.at(-1)?.tid || a.oppnad; valfri(a, ['folj']);
+    if (a.guide) { const g = a.guide; if (typeof g !== 'object') { a.guide = null; return; } if (!Array.isArray(g.vag)) g.vag = []; g.vag = g.vag.filter(Array.isArray); if (typeof g.gjort !== 'object') g.gjort = {}; } });
+  s.logg = rader(s.logg, s.logg.find(l => tidOk(l.tid))?.tid || nu);
+  s.spel.forEach(g => { text(g, ['artist']); valfri(g, ['a', 'e']); }); s.hall.forEach(h => { text(h, ['namn', 'ansv', 'info']); valfri(h, ['tid', 'slut', 'klar']); }); s.scener.forEach(c => text(c, ['namn']));
+  valfri(s, ['meddTid']); text(s, ['lageText', 'medd']); valfri(s.aska, ['tid']); valfri(s.op, ['sedan']); s.pass = s.pass.filter(p => tidOk(p.fran)); s.pass.forEach(p => valfri(p, ['till']));
+  valfri(s.inst, ['start']); for (const [k, v] of Object.entries(tomt().inst)) if (typeof v === 'number' && !isFinite(parseFloat(s.inst[k]))) s.inst[k] = v; text(s.inst, ['namn']);
+  if (s.ovning) { const o = s.ovning; text(o, ['namn', 'aktiv']); if (!tidOk(o.start)) o.start = nu; valfri(o, ['slut']); o.injekt = o.injekt.filter(i => i && typeof i === 'object'); o.injekt.forEach(i => { i.min = hel(i.min); text(i, ['text']); valfri(i, ['visad', 'mottagen', 'skapad']); }); }
+  s.rutiner.forEach(r => { r.namn = String(r.namn ?? 'Rutin'); r.steg.forEach(n => { if (n.t && !(+n.t > 0)) n.t = ''; for (const f of ['f', 'h', 's', 'p', 'rub']) if (n[f] != null && typeof n[f] !== 'string') n[f] = ''; }); });
+}
 function stada(x) {
   if (!x || typeof x !== 'object' || !Array.isArray(x.spel) || !Array.isArray(x.arenden)) return null;
   /* En rutin som inte är ändrad sparas bara med sitt id och hämtas från koden */
@@ -974,12 +992,16 @@ function stada(x) {
     if (n && n.f === 'Har sjukvården tagit över?' && JSON.stringify(n.a) === '[["Ja","efter"],["Nej, personen slutar andas normalt","hjartstopp"]]') { n.f = m.f; n.a = m.a; n.h ||= m.h; r.fast = ''; }
   }
   [...s.arenden, ...s.utkast].forEach(a => { if (!STATUS.includes(a.stat)) a.stat = 'Pågår'; if (!PRIO.includes(a.prio)) a.prio = 'Medel'; a.logg = Array.isArray(a.logg) ? a.logg : []; a.res = a.res && typeof a.res === 'object' ? a.res : {}; if (a.guide) { a.guide.vag ||= []; a.guide.gjort ||= {}; } });
-  s.nr = Math.max(hel(s.nr), 1, ...s.arenden.map(a => hel(a.nr) + 1));
+  stadaTider(s);
+  /* Äldre exempeldata hade telefonnummer som kan tillhöra någon. Serien 070-174 06 05 till 99 är reserverad för påhittade personer. */
+  s.org.forEach(n => { if (/^070-100 10 (0[1-9]|10)$/.test(n.tel)) n.tel = exTel(+n.tel.slice(-2)); });
+  s.nr = Math.max(hel(s.nr), 1, ...s.arenden.map(a => a.nr + 1));
   return s;
 }
 /* Förhandsvisningar och hårt låsta webbläsare blockerar lagring. Då fungerar sidan, men inget sparas. */
 const LAGRING = (() => { try { localStorage.setItem('sambandsskarm-test', '1'); localStorage.removeItem('sambandsskarm-test'); return true; } catch { return false; } })();
-let S, live = {}, sparFel = false;
+let S, live = {}, sparFel = false, raderar = false;
+const exTel = n => `070-174 06 ${p2(n + 4)}`;
 const lasJ = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 function las() {
   const ra = LAGRING ? localStorage.getItem(NYCKEL) : null; try { S = stada(lasJ(NYCKEL)); } catch (e) { console.error(e); S = null; }
@@ -991,7 +1013,7 @@ function las() {
 /* Ändringar samlas ihop och sparas efter en kort stund. Allt sparas direkt när sidan stängs eller döljs. */
 const LAGTAK = 5e6; let sparTimer = 0, lagStorlek = 0, lagVarnad = false;
 function sparaNu() {
-  clearTimeout(sparTimer); sparTimer = 0; if (!LAGRING || !S) return;
+  clearTimeout(sparTimer); sparTimer = 0; if (!LAGRING || !S || raderar) return;
   try { const j = JSON.stringify(packa(S)); localStorage.setItem(NYCKEL, j); lagStorlek = j.length; sparFel = false; if (typeof filSpara === 'function') filSpara();
     if (lagStorlek > LAGTAK * .7 && !lagVarnad) { lagVarnad = true; setTimeout(() => toast('Lagringen börjar bli full. Spara en kopia till fil under Inställningar och töm gamla ärenden.')); } }
   catch { sparFel = true; }
@@ -1874,6 +1896,7 @@ const kopData = () => S.ovning ? (LAGRING ? localStorage.getItem(VERKLIG) : null
 function taKopia(skal, text) {
   let data; try { data = text ?? kopData(); } catch { } if (!data) return Promise.resolve(false);
   return kopKo = kopKo.then(async () => {
+    if (raderar) return false;
     const o = JSON.parse(data); if (o.exempel) return false;
     const l = await kopLista(); if (l[0] && await kopTx('readonly', (_, d) => d.get(l[0].id)) === data) return true;
     const nu = Math.max(Date.now(), (l[0]?.id || 0) + 1), ny_ = { id: nu, skal, ver: VERSION, ar: o.arenden?.length || 0, logg: o.logg?.length || 0 };
@@ -1881,6 +1904,19 @@ function taKopia(skal, text) {
     const bort = [], timmar = new Set(); l.forEach((k, i) => { const h = Math.floor(k.id / 36e5), auto = k.skal === 'Automatisk'; if (nu - k.id > 7 * 864e5 || i >= KOPMAX || (auto && nu - k.id > 6 * 36e5 && timmar.has(h))) bort.push(k.id); else timmar.add(h); });
     await kopTx('readwrite', (a, d) => { a.put(ny_); d.put(data, nu); bort.forEach(k => { a.delete(k); d.delete(k); }); }); kopFel = false; visaKopior(); return true;
   }).catch(x => { console.error(x); kopFel = true; visaKopior(); return false; });
+}
+/* Raderar allt på den här datorn, även kopiorna. Går inte att ångra. Filer i en vald mapp kan sidan inte veta om någon behöver, så de lämnas. */
+async function raderaAllt() {
+  const m = FIL.h?.name;
+  if (!await fraga('Radera allt från datorn?', `<p>Allt som är inmatat i verktyget tas bort: ärenden, loggbok, schema, organisation, talgrupper, inställningar och egna ändringar i rutinerna. Även alla säkerhetskopior i webbläsaren raderas.</p><p><b>Det går inte att ångra.</b> Spara till fil först om något ska arkiveras.</p>${m ? `<p>Filerna i mappen ${esc(m)} ligger kvar. Radera dem själv om de inte behövs.</p>` : ''}`, 'Avbryt', 'Radera allt')) return;
+  raderar = true; clearTimeout(sparTimer); ny = { ...ny, plats: '', besk: '' }; let fel = false;
+  FIL.h = null; FIL.status = 'ingen'; await kopKo;
+  try { await kopTx('readwrite', (l, d) => { l.clear(); d.clear(); }); } catch (x) { console.error(x); fel = true; }
+  if (FILSTOD) try { await idb(s => s.clear()); } catch (x) { console.error(x); fel = true; }
+  const bort = l => Object.keys(l).filter(k => k.startsWith('sambandsskarm-') && ![NYCKEL, VERNYCKEL].includes(k)).forEach(k => l.removeItem(k)); /* huvuduppgifterna skrivs över med tomma nedan */
+  if (LAGRING) try { bort(localStorage); bort(sessionStorage); } catch (x) { console.error(x); fel = true; }
+  if (fel) { raderar = false; return toast('Allt gick inte att radera. Rensa webbplatsens data i webbläsarens inställningar.'); }
+  S = stada(tomt()); ovVerklig = null; ed.hist = []; runLast = null; sok = lgSok = oSok = ''; raderar = false; sparaNu(); ga('installningar/systemet'); $('.toast')?.remove(); toast('Allt är raderat från den här datorn.');
 }
 async function visaKopior() {
   if (!$('.koplista')) return; let l = null; try { l = await kopLista(); } catch { } const p = $('.koplista'); if (!p) return;
@@ -2595,8 +2631,8 @@ function exempel() {
   punkter(imorgon);
 
   s.org = grundOrg(); const p = (roll, namn, tel) => { const x = s.org.find(q => q.roll === roll); x.namn = namn; x.tel = tel; };
-  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02'); p('Operatörer', 'Ali Nordin', '070-100 10 04'); p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06');
-  p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07'); p('Scen', 'Kim Strand', '070-100 10 08'); p('Tjänsteman i beredskap', 'Per Hallin', '070-100 10 09'); s.org.find(q => q.roll === 'Polisens insatschef').tel = '070-100 10 10';
+  p('Arrangör', 'Maria Holm', '070-174 06 05'); p('Säkerhetschef', 'Jonas Ek', '070-174 06 06'); p('Operatörer', 'Ali Nordin', '070-174 06 08'); p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-174 06 09'); p('Publiksäkerhetschef', 'Oskar Lund', '070-174 06 10');
+  p('Arbetsledare Röda korset', 'Lena Vik', '070-174 06 11'); p('Scen', 'Kim Strand', '070-174 06 12'); p('Tjänsteman i beredskap', 'Per Hallin', '070-174 06 13'); s.org.find(q => q.roll === 'Polisens insatschef').tel = '070-174 06 14';
   exPlan(s);
 
   /* Operatörerna byter av varandra */
@@ -2867,7 +2903,7 @@ const INSVY = {
   platser: () => `${block('Platser och avstånd i rutinerna', 'Guiden skriver ut uppgifterna i åtgärderna. Det som saknas markeras med gult.', `<div class="rutn">${PLATSER.map(p => `<label class="b3">${p[0].toUpperCase() + p.slice(1)}<input data-pl="${p}" value="${esc(S.inst.platser[p])}" class="${S.inst.platser[p] ? '' : 'saknas'}"></label>`).join('')}</div>`)}${block('Fler snabbval i nytt ärende', 'Scenerna och platserna ovan visas redan som knappar när ett nytt ärende skapas. Lägg till fler här, en per rad.', `<textarea data-snabbpl rows="5" aria-label="Fler platser för snabbval, en per rad" placeholder="Entré 1&#10;Entré 2&#10;Serveringen">${esc((S.inst.snabbplatser || []).join('\n'))}</textarea>`)}`,
   kopior: () => `<div class="kopstatus"></div>${block('Gå tillbaka till en tidigare kopia', 'Kopior tas automatiskt var tionde minut när något har ändrats, och före varje uppdatering, tömning och inläsning.', '<div class="koplista"></div>')}${block('Mapp på datorn', '', filPanel())}${block('Flytta till en annan dator', 'Spara allt till en fil och läs in den på den andra datorn. Filen innehåller även era rutiner.', '<p><button class="btn" data-export>Spara till fil</button> <button class="btn" data-import>Läs in från fil</button></p><input type="file" id="fil" accept=".json" hidden>')}${LAGRING && localStorage.getItem('sambandsskarm-raddad') ? block('Räddad kopia', 'Vid ett tillfälle gick sparade uppgifter inte att läsa. De finns kvar i den här kopian.', '<p><button class="btn" data-raddad>Ladda ner kopian</button></p>') : ''}`,
   ovning: () => ovningBlock(),
-  systemet: () => `${systemBlock()}${block('Väder och VMA', '', `${Object.entries(KALLA).map(([k, q]) => `<p>${q.namn}: ${live[k]?.ok ? `hämtat ${klDag(live[k].ok)}${farsk(k) ? '' : ', för gammalt'}` : 'inte hämtat'}${live[k]?.fel ? ', senaste försöket misslyckades' : ''}</p>`).join('')}<p class="lagg"><button class="btn" data-hamta>Hämta nu</button></p>`)}${block('Version', '', `<p>${VERSION}</p>`)}${block('Börja om', 'Tömmer schema, ärenden, loggbok och namnen på dem som har rollerna. Rutiner, roller, platser och evenemangets namn finns kvar.', '<p><button class="btn" data-tom>Töm allt</button> <button class="btn" data-ex>Läs in exempeldata</button></p>')}` };
+  systemet: () => `${systemBlock()}${block('Väder och VMA', '', `${Object.entries(KALLA).map(([k, q]) => `<p>${q.namn}: ${live[k]?.ok ? `hämtat ${klDag(live[k].ok)}${farsk(k) ? '' : ', för gammalt'}` : 'inte hämtat'}${live[k]?.fel ? ', senaste försöket misslyckades' : ''}</p>`).join('')}<p class="lagg"><button class="btn" data-hamta>Hämta nu</button></p>`)}${block('Version', '', `<p>${VERSION}</p>`)}${block('Börja om', 'Tömmer schema, ärenden, loggbok och namnen på dem som har rollerna. Rutiner, roller, platser och evenemangets namn finns kvar.', '<p><button class="btn" data-tom>Töm allt</button> <button class="btn" data-ex>Läs in exempeldata</button></p>')}${block('Radera allt från datorn', 'Använd efter evenemanget eller när datorn ska lämnas vidare. Till skillnad från Töm allt raderas även säkerhetskopiorna i webbläsaren, och det går inte att ångra.', '<p><button class="btn fara" data-radera>Radera allt från datorn</button></p>')}` };
 function vInst(i) {
   const f = INSVY[i] ? i : INSVY[insFlik] ? insFlik : 'evenemanget'; if (f !== insFlik) { insFlik = f; try { localStorage.setItem('sambandsskarm-insflik', f); } catch { } }
   return `<div class="inre"><h1>Inställningar</h1>${S.exempel ? '<p class="exrad">Exempeldata visas. <button class="btn liten" data-tom>Töm och börja med egna uppgifter</button></p>' : ''}<nav class="underflik" aria-label="Inställningar">${Object.entries(INSFLIKAR).map(([k, n]) => `<a href="#installningar/${k}" ${k === f ? 'aria-current="page"' : ''}>${n}${k === 'platser' ? `<em class="insant">${insAnt()}</em>` : ''}</a>`).join('')}</nav><div class="ins">${INSVY[f]()}</div></div>`;
@@ -2921,7 +2957,8 @@ function klick(e) {
   if ('export' in d) return ladda(`sambandscentral-${stampel()}.json`, JSON.stringify(S, null, 1), 'application/json');
   if ('raddad' in d) return ladda(`raddad-${stampel()}.json`, localStorage.getItem('sambandsskarm-raddad'), 'application/json');
   if ('import' in d) return $('#fil').click();
-  if ('tom' in d) { if (!S.exempel && !d.ja) return fraga('Töm allt?', `<p>Det här tas bort: ${S.arenden.length} ärenden, ${S.logg.length} rader i loggboken, ${S.spel.length} spelningar, ${S.hall.length} saker att göra, scenerna och namnen på dem som har rollerna.</p><p>En säkerhetskopia tas först.</p>`, 'Avbryt', 'Töm allt').then(ja => { if (ja) { b.dataset.ja = '1'; b.click(); delete b.dataset.ja; } }); taKopia('Före tömning'); const u = angerbart('Allt är tömt.'), o = S; S = { ...tomt(), inst: { ...o.inst, start: '' }, rutiner: o.rutiner, org: o.org.map(n => ({ ...n, res: '', namn: '', tel: '', ...(o.exempel ? { tg: {}, kanal: '', tfnNas: false } : {}) })), talgrupper: o.exempel ? nyaTalgrupper() : o.talgrupper }; klar(); return u(); }
+  if ('radera' in d) return raderaAllt();
+  if ('tom' in d) { if (!S.exempel && !d.ja) return fraga('Töm allt?', `<p>Det här tas bort: ${S.arenden.length} ärenden, ${S.logg.length} rader i loggboken, ${S.spel.length} spelningar, ${S.hall.length} saker att göra, scenerna och namnen på dem som har rollerna.</p><p>En säkerhetskopia tas först och finns kvar i webbläsaren.</p>`, 'Avbryt', 'Töm allt').then(ja => { if (ja) { b.dataset.ja = '1'; b.click(); delete b.dataset.ja; } }); taKopia('Före tömning'); const u = angerbart('Allt är tömt.'), o = S; S = { ...tomt(), inst: { ...o.inst, start: '' }, rutiner: o.rutiner, org: o.org.map(n => ({ ...n, res: '', namn: '', tel: '', ...(o.exempel ? { tg: {}, kanal: '', tfnNas: false } : {}) })), talgrupper: o.exempel ? nyaTalgrupper() : o.talgrupper }; klar(); return u(); }
   if ('ex' in d) { if (!S.exempel && !d.ja) return fraga('Ersätta era uppgifter med exempeldata?', '<p>Schema, ärenden, loggbok och organisation byts ut. En säkerhetskopia tas först.</p>', 'Avbryt', 'Läs in exempeldata').then(ja => { if (ja) { b.dataset.ja = '1'; b.click(); delete b.dataset.ja; } }); taKopia('Före exempeldata'); const u = angerbart('Exempeldata har ersatt dina uppgifter.'), o = S; S = { ...exempel(), rutiner: o.rutiner }; S.arenden.forEach(a => { if (!steget(a.guide)) a.guide = null; }); klar(); return u(); }
   if ('hamta' in d) { b.textContent = 'Hämtar…'; hamta(true).then(() => rita()); }
 }

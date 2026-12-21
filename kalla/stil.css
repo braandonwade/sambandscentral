@@ -648,3 +648,4 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .orgflik button{background:none;border:2px solid transparent;border-bottom:0;margin-bottom:-2px;padding:.45rem 1.1rem;font-size:1.08rem;font-weight:600}.orgflik button:hover{background:var(--ice)}.orgflik button[aria-current]{border-color:var(--navy);background:#fff;border-bottom:2px solid #fff}
 #sida .orgflik{margin:.5rem 0 .8rem}
 @media print{.orgflik{display:none!important}}
+.btn.fara{border-color:var(--rod);color:var(--rod)}.btn.fara:hover{background:var(--rod);color:#fff}

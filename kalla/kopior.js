@@ -13,6 +13,7 @@ const kopData = () => S.ovning ? (LAGRING ? localStorage.getItem(VERKLIG) : null
 function taKopia(skal, text) {
   let data; try { data = text ?? kopData(); } catch { } if (!data) return Promise.resolve(false);
   return kopKo = kopKo.then(async () => {
+    if (raderar) return false;
     const o = JSON.parse(data); if (o.exempel) return false;
     const l = await kopLista(); if (l[0] && await kopTx('readonly', (_, d) => d.get(l[0].id)) === data) return true;
     const nu = Math.max(Date.now(), (l[0]?.id || 0) + 1), ny_ = { id: nu, skal, ver: VERSION, ar: o.arenden?.length || 0, logg: o.logg?.length || 0 };
@@ -20,6 +21,19 @@ function taKopia(skal, text) {
     const bort = [], timmar = new Set(); l.forEach((k, i) => { const h = Math.floor(k.id / 36e5), auto = k.skal === 'Automatisk'; if (nu - k.id > 7 * 864e5 || i >= KOPMAX || (auto && nu - k.id > 6 * 36e5 && timmar.has(h))) bort.push(k.id); else timmar.add(h); });
     await kopTx('readwrite', (a, d) => { a.put(ny_); d.put(data, nu); bort.forEach(k => { a.delete(k); d.delete(k); }); }); kopFel = false; visaKopior(); return true;
   }).catch(x => { console.error(x); kopFel = true; visaKopior(); return false; });
+}
+/* Raderar allt på den här datorn, även kopiorna. Går inte att ångra. Filer i en vald mapp kan sidan inte veta om någon behöver, så de lämnas. */
+async function raderaAllt() {
+  const m = FIL.h?.name;
+  if (!await fraga('Radera allt från datorn?', `<p>Allt som är inmatat i verktyget tas bort: ärenden, loggbok, schema, organisation, talgrupper, inställningar och egna ändringar i rutinerna. Även alla säkerhetskopior i webbläsaren raderas.</p><p><b>Det går inte att ångra.</b> Spara till fil först om något ska arkiveras.</p>${m ? `<p>Filerna i mappen ${esc(m)} ligger kvar. Radera dem själv om de inte behövs.</p>` : ''}`, 'Avbryt', 'Radera allt')) return;
+  raderar = true; clearTimeout(sparTimer); ny = { ...ny, plats: '', besk: '' }; let fel = false;
+  FIL.h = null; FIL.status = 'ingen'; await kopKo;
+  try { await kopTx('readwrite', (l, d) => { l.clear(); d.clear(); }); } catch (x) { console.error(x); fel = true; }
+  if (FILSTOD) try { await idb(s => s.clear()); } catch (x) { console.error(x); fel = true; }
+  const bort = l => Object.keys(l).filter(k => k.startsWith('sambandsskarm-') && ![NYCKEL, VERNYCKEL].includes(k)).forEach(k => l.removeItem(k)); /* huvuduppgifterna skrivs över med tomma nedan */
+  if (LAGRING) try { bort(localStorage); bort(sessionStorage); } catch (x) { console.error(x); fel = true; }
+  if (fel) { raderar = false; return toast('Allt gick inte att radera. Rensa webbplatsens data i webbläsarens inställningar.'); }
+  S = stada(tomt()); ovVerklig = null; ed.hist = []; runLast = null; sok = lgSok = oSok = ''; raderar = false; sparaNu(); ga('installningar/systemet'); $('.toast')?.remove(); toast('Allt är raderat från den här datorn.');
 }
 async function visaKopior() {
   if (!$('.koplista')) return; let l = null; try { l = await kopLista(); } catch { } const p = $('.koplista'); if (!p) return;

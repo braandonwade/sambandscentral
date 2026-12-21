@@ -41,6 +41,23 @@ function namnFranPass(n) {
   const v = Array.isArray(n.pass) ? n.pass.filter(Boolean) : [], alla = k => [...new Set(v.map(x => String(x[k] || '').trim()).filter(Boolean))].join(', '); delete n.pass;
   if (!n.namn && !n.tel) { n.namn = alla('namn'); n.tel = alla('tel'); }
 }
+/* Uppgifter ur en fil kan vara trasiga eller manipulerade. Nummer ska vara tal, och en tid som inte går att läsa får aldrig stoppa en sida.
+   Tider som måste finnas får närmaste kända tid, och det syns i texten. Övriga blir tomma. */
+const tidOk = t => typeof t === 'string' && !isNaN(ms(t)), OLASLIG = ' (tiden gick inte att läsa)';
+function stadaTider(s) {
+  const text = (o, k) => { for (const f of k) o[f] = o[f] == null || typeof o[f] === 'object' ? '' : String(o[f]); }, valfri = (o, k) => { for (const f of k) if (o[f] != null && o[f] !== '' && !tidOk(o[f])) o[f] = ''; };
+  const rader = (l, fore) => l.filter(r => r && typeof r === 'object').map(r => { if (r.hist != null) r.hist = (Array.isArray(r.hist) ? r.hist : []).filter(h => h && typeof h === 'object'); r.text = String(r.text ?? ''); if (tidOk(r.tid)) fore = r.tid; else { r.tid = fore; r.text += OLASLIG; } r.hist?.forEach(h => { if (!tidOk(h.tid)) h.tid = r.tid; }); return r; });
+  const nu = iso(); let nr = Math.max(0, ...s.arenden.map(a => hel(a.nr)));
+  s.arenden.forEach(a => { a.nr = hel(a.nr) || ++nr; });
+  [...s.arenden, ...s.utkast].forEach(a => { text(a, ['typ', 'plats', 'besk', 'anm']); if (!tidOk(a.oppnad)) a.oppnad = a.logg.find(l => tidOk(l?.tid))?.tid || (tidOk(a.upd) ? a.upd : nu); a.logg = rader(a.logg, a.oppnad); if (!tidOk(a.upd)) a.upd = a.logg.at(-1)?.tid || a.oppnad; valfri(a, ['folj']);
+    if (a.guide) { const g = a.guide; if (typeof g !== 'object') { a.guide = null; return; } if (!Array.isArray(g.vag)) g.vag = []; g.vag = g.vag.filter(Array.isArray); if (typeof g.gjort !== 'object') g.gjort = {}; } });
+  s.logg = rader(s.logg, s.logg.find(l => tidOk(l.tid))?.tid || nu);
+  s.spel.forEach(g => { text(g, ['artist']); valfri(g, ['a', 'e']); }); s.hall.forEach(h => { text(h, ['namn', 'ansv', 'info']); valfri(h, ['tid', 'slut', 'klar']); }); s.scener.forEach(c => text(c, ['namn']));
+  valfri(s, ['meddTid']); text(s, ['lageText', 'medd']); valfri(s.aska, ['tid']); valfri(s.op, ['sedan']); s.pass = s.pass.filter(p => tidOk(p.fran)); s.pass.forEach(p => valfri(p, ['till']));
+  valfri(s.inst, ['start']); for (const [k, v] of Object.entries(tomt().inst)) if (typeof v === 'number' && !isFinite(parseFloat(s.inst[k]))) s.inst[k] = v; text(s.inst, ['namn']);
+  if (s.ovning) { const o = s.ovning; text(o, ['namn', 'aktiv']); if (!tidOk(o.start)) o.start = nu; valfri(o, ['slut']); o.injekt = o.injekt.filter(i => i && typeof i === 'object'); o.injekt.forEach(i => { i.min = hel(i.min); text(i, ['text']); valfri(i, ['visad', 'mottagen', 'skapad']); }); }
+  s.rutiner.forEach(r => { r.namn = String(r.namn ?? 'Rutin'); r.steg.forEach(n => { if (n.t && !(+n.t > 0)) n.t = ''; for (const f of ['f', 'h', 's', 'p', 'rub']) if (n[f] != null && typeof n[f] !== 'string') n[f] = ''; }); });
+}
 function stada(x) {
   if (!x || typeof x !== 'object' || !Array.isArray(x.spel) || !Array.isArray(x.arenden)) return null;
   /* En rutin som inte är ändrad sparas bara med sitt id och hämtas från koden */
@@ -87,12 +104,16 @@ function stada(x) {
     if (n && n.f === 'Har sjukvården tagit över?' && JSON.stringify(n.a) === '[["Ja","efter"],["Nej, personen slutar andas normalt","hjartstopp"]]') { n.f = m.f; n.a = m.a; n.h ||= m.h; r.fast = ''; }
   }
   [...s.arenden, ...s.utkast].forEach(a => { if (!STATUS.includes(a.stat)) a.stat = 'Pågår'; if (!PRIO.includes(a.prio)) a.prio = 'Medel'; a.logg = Array.isArray(a.logg) ? a.logg : []; a.res = a.res && typeof a.res === 'object' ? a.res : {}; if (a.guide) { a.guide.vag ||= []; a.guide.gjort ||= {}; } });
-  s.nr = Math.max(hel(s.nr), 1, ...s.arenden.map(a => hel(a.nr) + 1));
+  stadaTider(s);
+  /* Äldre exempeldata hade telefonnummer som kan tillhöra någon. Serien 070-174 06 05 till 99 är reserverad för påhittade personer. */
+  s.org.forEach(n => { if (/^070-100 10 (0[1-9]|10)$/.test(n.tel)) n.tel = exTel(+n.tel.slice(-2)); });
+  s.nr = Math.max(hel(s.nr), 1, ...s.arenden.map(a => a.nr + 1));
   return s;
 }
 /* Förhandsvisningar och hårt låsta webbläsare blockerar lagring. Då fungerar sidan, men inget sparas. */
 const LAGRING = (() => { try { localStorage.setItem('sambandsskarm-test', '1'); localStorage.removeItem('sambandsskarm-test'); return true; } catch { return false; } })();
-let S, live = {}, sparFel = false;
+let S, live = {}, sparFel = false, raderar = false;
+const exTel = n => `070-174 06 ${p2(n + 4)}`;
 const lasJ = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 function las() {
   const ra = LAGRING ? localStorage.getItem(NYCKEL) : null; try { S = stada(lasJ(NYCKEL)); } catch (e) { console.error(e); S = null; }
@@ -104,7 +125,7 @@ function las() {
 /* Ändringar samlas ihop och sparas efter en kort stund. Allt sparas direkt när sidan stängs eller döljs. */
 const LAGTAK = 5e6; let sparTimer = 0, lagStorlek = 0, lagVarnad = false;
 function sparaNu() {
-  clearTimeout(sparTimer); sparTimer = 0; if (!LAGRING || !S) return;
+  clearTimeout(sparTimer); sparTimer = 0; if (!LAGRING || !S || raderar) return;
   try { const j = JSON.stringify(packa(S)); localStorage.setItem(NYCKEL, j); lagStorlek = j.length; sparFel = false; if (typeof filSpara === 'function') filSpara();
     if (lagStorlek > LAGTAK * .7 && !lagVarnad) { lagVarnad = true; setTimeout(() => toast('Lagringen börjar bli full. Spara en kopia till fil under Inställningar och töm gamla ärenden.')); } }
   catch { sparFel = true; }

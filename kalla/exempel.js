@@ -52,8 +52,8 @@ function exempel() {
   punkter(imorgon);
 
   s.org = grundOrg(); const p = (roll, namn, tel) => { const x = s.org.find(q => q.roll === roll); x.namn = namn; x.tel = tel; };
-  p('Arrangör', 'Maria Holm', '070-100 10 01'); p('Säkerhetschef', 'Jonas Ek', '070-100 10 02'); p('Operatörer', 'Ali Nordin', '070-100 10 04'); p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-100 10 05'); p('Publiksäkerhetschef', 'Oskar Lund', '070-100 10 06');
-  p('Arbetsledare Röda korset', 'Lena Vik', '070-100 10 07'); p('Scen', 'Kim Strand', '070-100 10 08'); p('Tjänsteman i beredskap', 'Per Hallin', '070-100 10 09'); s.org.find(q => q.roll === 'Polisens insatschef').tel = '070-100 10 10';
+  p('Arrangör', 'Maria Holm', '070-174 06 05'); p('Säkerhetschef', 'Jonas Ek', '070-174 06 06'); p('Operatörer', 'Ali Nordin', '070-174 06 08'); p('Arbetsledare ordningsvakter', 'Elin Sjö', '070-174 06 09'); p('Publiksäkerhetschef', 'Oskar Lund', '070-174 06 10');
+  p('Arbetsledare Röda korset', 'Lena Vik', '070-174 06 11'); p('Scen', 'Kim Strand', '070-174 06 12'); p('Tjänsteman i beredskap', 'Per Hallin', '070-174 06 13'); s.org.find(q => q.roll === 'Polisens insatschef').tel = '070-174 06 14';
   exPlan(s);
 
   /* Operatörerna byter av varandra */
