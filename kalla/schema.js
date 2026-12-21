@@ -64,6 +64,7 @@ function schHallForm(h) {
   <label class="b1">När<input id="f-${i}-tid" data-sf="tid" inputmode="decimal" value="${isNaN(t) ? '' : kl(t)}" placeholder="21.00"></label>
   <label class="b1">Till<input id="f-${i}-slut" data-sf="slut" inputmode="decimal" value="${isNaN(sl) ? '' : kl(sl)}" placeholder="Valfritt"></label>
   <label class="b2">Dag${dagVal(i, isNaN(t) ? sch.dag : dagAv(t))}</label>
+  <label class="b2">Påminn, minuter före<input id="f-${i}-pam" data-sf="pam" type="number" min="0" value="${esc(h.pam ?? '')}" placeholder="${esc(S.inst.hallpam)} (standard)"></label>
   <label class="b6">Övrig information<input id="f-${i}-info" data-sf="info" value="${esc(h.info)}" autocomplete="off"></label></div>
   <p class="schknappar"><button class="btn pri" data-sch="stang">Klar</button><button class="btn" data-sch="skjut" data-v="15">Skjut upp 15 min</button><button class="btn" data-sch="bort">Ta bort hållpunkten</button></p></div>`;
 }
@@ -138,7 +139,8 @@ $('#sida').addEventListener('change', e => {
   const t = e.target, f = t.dataset?.sf; if (!f || vag()[0] !== 'schema') return;
   if (f === 'kaskad') { sch.kaskad = t.checked; return; }
   const { typ, r } = schRad(t); if (!r) return; const st = ST[typ], fore = r[f];
-  if (['artist', 'namn', 'ansv', 'info'].includes(f)) r[f] = t.value.trim();
+  if (f === 'pam') { const v = parseInt(t.value, 10); r.pam = v >= 0 ? v : ''; t.value = r.pam; }
+  else if (['artist', 'namn', 'ansv', 'info'].includes(f)) r[f] = t.value.trim();
   else if (f === 'sc' || f === 'antal') r[f] = t.value;
   else if (f === 'dag') { const a = ms(r[st.a]); if (isNaN(a)) r[st.a] = lok(vidKl(t.value, 20 * 60)); else { const ny = vidKl(t.value, minAv(a)), dt = ny - a; r[st.a] = lok(ny); if (ms(r[st.e])) r[st.e] = lok(ms(r[st.e]) + dt); } sch.dag = t.value; }
   else {

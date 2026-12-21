@@ -23,7 +23,7 @@ const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 
 function tomt() {
   return { v: 3, rv: 11, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
-    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, vind: '', platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
+    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, marginal: 20, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
     scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 function exempel() {
@@ -73,6 +73,7 @@ function stada(x) {
   s.scenarier.forEach(c => { c.namn = String(c.namn || 'Scenario'); c.injekt = (Array.isArray(c.injekt) ? c.injekt : []).filter(j => j && typeof j === 'object').map(j => ({ ...j, id: arId(j.id) ? j.id : 'i' + id(), min: hel(j.min), text: String(j.text ?? '') })); });
   s.ovning = s.ovning && typeof s.ovning === 'object' && Array.isArray(s.ovning.injekt) ? s.ovning : null;
   if (Array.isArray(x.org) && x.org.length && x.org.every(n => !n || !('alias' in n))) { const g = grundOrg(); x.org.forEach(n => { const m = n && g.find(q => q.roll === n.roll); if (m) { n.alias = m.alias; n.extern = m.extern; } }); } // äldre organisation: lägg till andra namn som rutinerna använder
+  s.hall.forEach(h => { h.pam = h.pam === '' || h.pam == null || !(+h.pam >= 0) ? '' : Math.round(+h.pam); });
   s.aska = s.aska && [0, 1, 2, 3, 4].includes(+s.aska.niva) ? { niva: +s.aska.niva, tid: String(s.aska.tid || '') } : { niva: 0, tid: '' }; s.inst.vind = +s.inst.vind > 0 ? +s.inst.vind : '';
   s.op = s.op && typeof s.op === 'object' ? { ini: String(s.op.ini || '').slice(0, 6), sedan: String(s.op.sedan || '') } : { ini: '', sedan: '' }; s.pass = Array.isArray(s.pass) ? s.pass.filter(p => p && p.ini).map(p => ({ ini: String(p.ini).slice(0, 6), fran: String(p.fran || ''), till: String(p.till || '') })) : [];
   s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; n.fx = isFinite(n.fx) && n.fx !== null ? Math.max(0, +n.fx) : null; n.fy = isFinite(n.fy) && n.fy !== null ? Math.max(0, +n.fy) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; n.pass = (Array.isArray(n.pass) ? n.pass : []).filter(p => p && typeof p === 'object').map(p => ({ id: arId(p.id) ? p.id : id(), namn: String(p.namn ?? ''), tel: String(p.tel ?? ''), a: String(p.a ?? ''), e: String(p.e ?? '') })); });
@@ -160,6 +161,9 @@ function solned(d) { // solnedgång enligt den vanliga solekvationen
   const c = (Math.sin(-.833 * r) - Math.sin(S.inst.lat * r) * Math.sin(de)) / (Math.cos(S.inst.lat * r) * Math.cos(de));
   return Math.abs(c) > 1 ? null : (T + Math.acos(c) / r / 360 - 2440587.5) * 864e5;
 }
+/* En hållpunkt under Att göra påminner (blinkar) ett antal minuter innan den ska göras */
+const hallPam = h => h.pam === '' || h.pam == null ? (+S.inst.hallpam >= 0 ? +S.inst.hallpam : 10) : +h.pam;
+const hallSnart = (h, nu) => { const t = ms(h.tid); return !h.klar && hallPam(h) > 0 && nu >= t - hallPam(h) * MIN && nu < t; };
 function toppar() {
   const m = (+S.inst.marginal || 20) * MIN, g = S.spel.filter(x => ['gul', 'org', 'rod'].includes(x.klass) && ms(x.e)).sort((a, b) => ms(a.e) - ms(b.e)), ut = []; let gr = [];
   const klar = () => { if (!gr.length) return; const sc = new Set(gr.map(x => x.sc)); if (sc.size > 1 || gr.some(x => x.klass === 'rod')) ut.push({ a: ms(gr[0].e), e: ms(gr.at(-1).e) + 20 * MIN, sc: [...sc].map(i => S.scener.find(q => q.id === i)?.namn || 'Okänd scen'), antal: gr.every(x => num(x.antal)) ? gr.reduce((s, x) => s + num(x.antal), 0) : null }); gr = []; };

@@ -554,3 +554,10 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .varn.v2{border-left-color:var(--org)}.varn.v3{border-left-color:var(--rod)}
 .vblixt{width:.9rem;height:1.1rem;fill:currentColor}
 .dvanster .vvind small{display:none}.dvanster .vbild{gap:.7rem}.dvanster .vvind b{font-size:1.8rem}
+/* Påminnelse under Att göra: blinkar strax innan det är dags */
+.hp2.snart{background:var(--gulk);color:var(--ink);margin:0 -.6rem;padding-inline:.6rem;border-radius:.2rem}.hp2.snart small{color:inherit}.hp2.snart .bock{border-color:currentColor}
+.hp2.blink{animation:hblink 1s steps(1,end) infinite}
+@keyframes hblink{50%{background:transparent;color:#fff;box-shadow:inset 0 0 0 .18rem var(--gulk)}}
+.hp2.blink:hover{animation-play-state:paused}
+.hsnart{background:var(--gulk);color:var(--ink);font-weight:700;padding:.05rem .5rem;border-radius:.2rem;animation:hblink 1s steps(1,end) infinite}
+@media (prefers-reduced-motion:reduce){.hp2.blink,.hsnart{animation:none;outline:.2rem solid #fff}}
