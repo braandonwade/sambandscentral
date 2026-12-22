@@ -1,18 +1,19 @@
 /* ---------- Organisation ---------- */
 /* Varje roll har en plats i trädet (under), ansvar, mandat, talgrupp och vem som har rollen.
    Alias är andra namn som rutinerna kan använda för rollen. */
+const UASANSVAR = 'Söker och ger lägesbild från luften. Kontaktas direkt av operatören.';
 const nyRoll = (roll, under = '', x = {}) => ({ id: id(), roll, under, alias: '', ansvar: '', beslut: '', kanal: '', tg: {}, tfnNas: false, res: '', extern: false, sida: false, linje: false, fri: false, bx: null, by: null, sx: null, sy: null, stod: [], ihop: false, namn: '', tel: '', ...x });
 /* Grundorganisationen följer evenemangets organisation och säkerhetsorganisationen */
 const GAMLA_GRUND = 'Festivalledning|Säkerhetschef|Operatör|Ordningsvakter|Väktare|Publikvärdar|Sjukvård|Fältande socialsekreterare|Scenansvarig|Teknik|Kommunikatör|Samverkan|Polisens insatschef|Räddningstjänsten|TiB';
 function grundOrg(resurser = []) {
   const o = [], r = (roll, under, x = {}) => { const { rnamn, ...y } = x, n = nyRoll(roll, under, y), q = resurser.find(z => z.namn.toLowerCase() === (rnamn || roll).toLowerCase()); if (q) n.res = q.id; o.push(n); return n.id; };
   const arr = r('Arrangör', '', { alias: 'Evenemangsledning', ansvar: 'Leder evenemanget och ansvarar för programmet.', beslut: 'Ställa in eller flytta programpunkter.' });
-  r('Site', arr, { alias: 'Teknik, Tekniker', ansvar: 'Området, bygget, el och teknik.', rnamn: 'Tekniker' });
+  r('Site', arr, { alias: 'Teknik, Tekniker, Elektriker', ansvar: 'Området, bygget, el och teknik.', rnamn: 'Tekniker' });
   const sak = r('Säkerhetschef', arr, { alias: 'Säkerhet', ansvar: 'Leder säkerhetsarbetet och håller kontakten med polisen och räddningstjänsten.', beslut: 'Pausa en scen, stoppa insläppet och utrymma området.' });
   r('Hospitality', arr, { ansvar: 'Artister, gäster och backstage-service.' });
   r('Knalleansvarig', arr, { ansvar: 'Knallar och försäljare på området.' });
   r('Kommunikation', arr, { alias: 'Kommunikatör', ansvar: 'Information till publiken, sociala medier och kontakt med media.' });
-  const scen = r('Scen', arr, { alias: 'Scenansvarig', ansvar: 'Leder arbetet på scenerna och läser upp meddelanden till publiken.', beslut: 'Pausa scenen på säkerhetschefens begäran.' });
+  const scen = r('Scen', arr, { alias: 'Scenansvarig, Scenchef', ansvar: 'Leder arbetet på scenerna och läser upp meddelanden till publiken.', beslut: 'Pausa scenen på säkerhetschefens begäran.' });
   r('Front of house', scen, { ansvar: 'Publikytan framför scenen.' });
   r('Biträdande säkerhetschef', sak, { sida: true, ansvar: 'Ersätter säkerhetschefen och stöttar i ledningen.' });
   const tlc = r('Stabschef trygghets- och ledningscentral', '', { fri: true, alias: 'Stabschef, Sambandscentral', ansvar: 'Leder arbetet i trygghets- och ledningscentralen.' });
@@ -21,12 +22,13 @@ function grundOrg(resurser = []) {
   const pub = r('Publiksäkerhetschef', sak, { alias: 'Publikvärdar', ansvar: 'Leder publiksäkerheten, entréerna och publikvärdarna.', rnamn: 'Publikvärdar' });
   for (const [g, a] of [['Entré 1', 'Leder entré 1.'], ['Entré 2', 'Leder entré 2.'], ['Entré 3', 'Leder entré 3.'], ['Dike', 'Leder arbetet i diket framför scenen.'], ['Backstage/VIP', 'Leder bevakningen av backstage och VIP-området.']]) r('Gruppchef ' + g, pub, { ansvar: a });
   r('Gruppchef jour/bevakning', pub, { alias: 'Väktare', ansvar: 'Bevakar utgångar, utryckningsvägar, avspärrningar och området nattetid.', rnamn: 'Väktare' });
-  r('Frivilliga beredskapsgruppen', pub, { ansvar: 'Frivilliga som stöttar publiksäkerheten.' });
+  r('Frivilliga beredskapsgruppen', pub, { alias: 'FBG', ansvar: 'Frivilliga som stöttar publiksäkerheten.' });
   r('Arbetsledare ordningsvakter', sak, { alias: 'Ordningsvakter, Vaktchef', ansvar: 'Leder ordningsvakterna: ordning, avvisning och ingripanden.', rnamn: 'Ordningsvakter' });
   r('Arbetsledare ordningsvakter servering', sak, { ansvar: 'Leder ordningsvakterna i serveringarna.' });
   r('Arbetsledare Röda korset', sak, { alias: 'Sjukvård', ansvar: 'Leder sjukvården: första hjälpen och omhändertagande av sjuka och skadade.', rnamn: 'Sjukvårdslag' });
   r('Arbetsledare fältande socialsekreterare', sak, { alias: 'Fältande socialsekreterare', ansvar: 'Leder arbetet med ensamma barn och unga som behöver stöd.', rnamn: 'Fältande socialsekreterare' });
   r('Arbetsledare MAP', sak, { ansvar: '' });
+  r('UAS-resurs', sak, { alias: 'Drönare', ansvar: UASANSVAR });
   const sam = r('Samverkan', '', { extern: true, ansvar: 'Myndigheter som sambandscentralen håller kontakt med.' });
   r('Polisens insatschef', sam, { alias: 'Polisen', ansvar: 'Leder polisens arbete på plats.' });
   r('Räddningstjänsten', sam, { ansvar: 'Räddningsledare vid brand, olycka och sökning i vatten.' });
@@ -45,7 +47,7 @@ const ext = n => n.extern || anor(n).some(x => x.extern);
 const namnFor = n => [n.roll, ...n.alias.split(',')].map(x => x.trim().toLowerCase()).filter(Boolean);
 
 /* Kopplingen till rutinerna. En ansvarig i en rutin kan nämna flera roller, till exempel "Arrangör eller säkerhetschef". */
-const GENERELL = /personal|den som|närmaste/i;
+const GENERELL = /personal|den som|närmaste|^ansvarig arbetsledare$/i;
 const delar = w => String(w).split(/,| eller | och | i samråd med | annars | vid akut fara/i).map(x => x.trim()).filter(x => x && !GENERELL.test(x));
 const ordI = (namn, w) => new RegExp(`(^|[^a-zåäöé])${namn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(en|n|et|na)?($|[^a-zåäöé])`, 'i').test(w);
 const rollerI = w => { const t = String(w).trim().toLowerCase(), exakt = S.org.filter(n => namnFor(n).includes(t)); return exakt.length ? exakt : S.org.filter(n => namnFor(n).some(x => ordI(x, w))); };

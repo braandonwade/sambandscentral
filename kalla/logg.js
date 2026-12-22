@@ -36,7 +36,9 @@ function loggExcel() {
 }
 
 /* ---------- Snabbval av platser i Nytt ärende ---------- */
-const snabbplatser = () => [...new Set([...S.scener.map(s => s.namn), ...(S.inst.snabbplatser || []), ...Object.values(S.inst.platser)].map(x => String(x || '').trim()).filter(Boolean))];
+/* Uppräkningar av flera platser passar inte som svar på var något har hänt */
+const UPPRAKNING = ['hjärtstartare', 'brandsläckare', 'inryckningsvägar'], platsVarden = () => Object.entries(S.inst.platser).filter(([k]) => !UPPRAKNING.includes(k)).map(x => x[1]);
+const snabbplatser = () => [...new Set([...S.scener.map(s => s.namn), ...(S.inst.snabbplatser || []), ...platsVarden()].map(x => String(x || '').trim()).filter(Boolean))];
 const platsval = () => { const l = snabbplatser(); return l.length ? `<div class="platsval" role="group" aria-label="Välj plats">${l.map(p => `<button type="button" data-plval="${esc(p)}">${esc(p)}</button>`).join('')}</div>` : ''; };
 
 $('#sida').addEventListener('click', e => {

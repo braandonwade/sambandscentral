@@ -120,7 +120,7 @@ function passa() {
 }
 
 /* ---------- Nytt ärende ---------- */
-const vNytt = () => `<div class="nyar"><h1>Nytt ärende</h1><div class="falten"><label>Var är det?<input id="nplats" value="${esc(ny.plats)}" maxlength="80" autocomplete="off" list="platslista"></label><label>Vad säger den som ringer?<input id="nbesk" value="${esc(ny.besk)}" maxlength="200" autocomplete="off"></label><label>Kom in via<select id="nanm">${opt(ANMALT.slice(1), ny.anm)}</select></label></div>${platsval()}<datalist id="platslista">${[...new Set([...S.scener.map(s => s.namn), ...Object.values(S.inst.platser).filter(Boolean), ...S.arenden.map(a => a.plats)])].filter(Boolean).map(p => `<option value="${esc(p)}">`).join('')}</datalist>
+const vNytt = () => `<div class="nyar"><h1>Nytt ärende</h1><div class="falten"><label>Var är det?<input id="nplats" value="${esc(ny.plats)}" maxlength="80" autocomplete="off" list="platslista"></label><label>Vad säger den som ringer?<input id="nbesk" value="${esc(ny.besk)}" maxlength="200" autocomplete="off"></label><label>Kom in via<select id="nanm">${opt(ANMALT.slice(1), ny.anm)}</select></label></div>${platsval()}<datalist id="platslista">${[...new Set([...S.scener.map(s => s.namn), ...platsVarden().filter(Boolean), ...S.arenden.map(a => a.plats)])].filter(Boolean).map(p => `<option value="${esc(p)}">`).join('')}</datalist>
   <h2>Vad har hänt?</h2><div class="val">${S.rutiner.map(r => `<button data-skapa="${r.id}" class="${r.akut ? 'akut' : ''}">${ikonFor(r)}<span>${esc(r.namn)}</span></button>`).join('')}</div><p class="tips">Valet öppnar ärendet och startar guiden. Du kan fylla i plats och beskrivning efteråt. Skriv inte namn, personnummer eller uppgifter om någons hälsa.</p></div>`;
 
 /* ---------- Guide ---------- */

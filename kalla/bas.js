@@ -23,14 +23,14 @@ const STATUS = ['Ny', 'Pågår', 'Väntar', 'Avslutat'], PRIO = ['Låg', 'Medel'
 const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 
 function tomt() {
-  return { v: 3, rv: 11, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
+  return { v: 3, rv: 16, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
     inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
     scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), talgrupper: nyaTalgrupper(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 const avtryck = r => { let h = 5381; for (const c of JSON.stringify([r.namn, r.steg.map(n => [n.id, n.f || '', n.h || '', n.g, n.s || '', n.p || '', n.r, String(n.t || ''), n.a])])) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h; };
 const SAKNAD_6 = 966647067;
 const GAMMAL_SAKNAD = 636383122;
-const GAMMAL_VADER = 3933190063;
+const GAMMAL_VADER = 3933190063, GAMMAL_SJUK = 2510300942, GAMMAL_BERUS = 1108213055, GAMMAL_BRAND2 = 675398003, GAMMAL_SAKNAD2 = 3291802897, GAMMAL_BARN = 2953856733, GAMMAL_PDV2 = 1955667880, GAMMAL_BRAK2 = 2365591835;
 const GAMMAL_PDV = 1963629323;
 const GAMMAL_BRAK = 1704008085;
 const GAMMAL_BRAND = 1812872793;
@@ -67,7 +67,7 @@ function stada(x) {
     const R = { 'Sjukvård': 'sjuk', Ordning: 'brak', Brand: 'brand', 'Trängsel': 'trangsel', 'Borttappat barn': 'saknad', Teknik: 'teknik', Trafik: 'trafik', 'Väder': 'vader' };
     let nr = 1; x = { ...x, v: 3, rutiner: t.rutiner, hall: x.hall, resurser: (x.resurser || []).map(r => ({ ...r, ur: Math.max(0, hel(r.tot) - hel(r.lediga)), kontakt: '' })), arenden: x.arenden.filter(Boolean).map(a => ({ id: a.id, nr: nr++, typ: a.typ, rutin: R[a.typ] || 'ovrigt', plats: a.plats, besk: a.not, prio: a.prio, stat: a.stat === 'Avslutad' ? 'Avslutat' : a.stat === 'Väntar på åtgärd' ? 'Väntar' : a.stat, oppnad: a.oppnad, upd: a.upd, logg: [{ tid: a.oppnad, text: 'Ärendet öppnat' }] })), nr };
   }
-  const rv = x.rv || 1, s = { ...t, ...x, rv: 11, talgrupper: x.talgrupper }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
+  const rv = x.rv || 1, s = { ...t, ...x, rv: 16, talgrupper: x.talgrupper }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
   if (!Array.isArray(x.org)) s.org = grundOrg(Array.isArray(s.resurser) ? s.resurser.filter(r => r && typeof r.namn === 'string') : []);
   for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'logg', 'utrop', 'scenarier', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
   s.spel.forEach(g => { if (!(g.klass in KLASS)) g.klass = ''; });
@@ -82,13 +82,27 @@ function stada(x) {
   s.org.forEach(n => { for (const k of ['roll', 'under', 'alias', 'ansvar', 'beslut', 'kanal', 'res', 'namn', 'tel']) n[k] = String(n[k] ?? ''); n.extern = !!n.extern; n.sida = !!n.sida; n.linje = !!n.linje && !n.sida; n.fri = !!n.fri; delete n.fx; delete n.fy; for (const k of ['bx', 'by', 'sx', 'sy']) n[k] = isFinite(n[k]) && n[k] !== null ? Math.max(0, +n[k]) : null; n.stod = Array.isArray(n.stod) ? n.stod.map(String) : []; if (n.fri) { n.under = ''; n.sida = false; n.linje = false; } n.ihop = !!n.ihop; delete n.resNamn; namnFranPass(n); });
   s.rutiner.forEach(r => { r.steg = (Array.isArray(r.steg) ? r.steg : []).filter(n => n && arId(n.id)); r.steg.forEach(n => { for (const k of ['g', 'r', 'a']) n[k] = Array.isArray(n[k]) ? n[k] : []; n.g = n.g.map(t => String(t ?? '')); n.r = n.r.filter(t => typeof t === 'string'); n.a = n.a.filter(Array.isArray); n.gi = n.g.map((_, i) => arId(n.gi?.[i]) ? n.gi[i] : String(i)); }); }); s.rutiner = s.rutiner.filter(r => r.steg.length); if (!s.rutiner.length) s.rutiner = t.rutiner;
   /* Nya rutiner ersätter de gamla om ingen har ändrat dem, annars läggs de bredvid */
-  const ersatt = (rid, gammal, namn, ikon) => { const i = s.rutiner.findIndex(q => q.id === rid), m = t.rutiner.find(q => q.id === rid); if (i < 0 || avtryck(s.rutiner[i]) !== gammal) s.rutiner.push({ ...m, id: rid + '2', namn, ikon }); else s.rutiner[i] = { ...m, ikon: s.rutiner[i].ikon }; };
+  const ersatt = (rid, gammal, namn, ikon) => { const i = s.rutiner.findIndex(q => q.id === rid), m = t.rutiner.find(q => q.id === rid); if (i < 0 || avtryck(s.rutiner[i]) !== gammal) {
+      /* Finns ett tidigare förslag som ingen har ändrat byts det ut. Annars får det nya ett eget nummer. */
+      const forra = s.rutiner.filter(q => new RegExp(`^${rid}\\d+$`).test(q.id)), som = a => forra.find(q => avtryck({ ...q, namn: m.namn }) === a); if (som(avtryck(m))) return;
+      const byt = som(gammal); if (byt) { Object.assign(byt, { ...m, id: byt.id, namn, ikon }); return; }
+      let k = 2; while (s.rutiner.some(q => q.id === rid + k)) k++; s.rutiner.push({ ...m, id: rid + k, namn, ikon }); } else s.rutiner[i] = { ...m, ikon: s.rutiner[i].ikon }; };
   if (rv < 3) ersatt('brand', GAMMAL_BRAND, 'Brand eller rök, nytt förslag', 'flame');
   if (rv < 4) ersatt('brak', GAMMAL_BRAK, 'Bråk eller våld, nytt förslag', 'swords');
   if (rv < 5) ersatt('pdv', GAMMAL_PDV, 'Pågående dödligt våld, nytt förslag', 'siren');
   if (rv < 6) ersatt('saknad', GAMMAL_SAKNAD, 'Någon saknas, nytt förslag', 'search');
   if (rv === 6) ersatt('saknad', SAKNAD_6, 'Någon saknas, nytt förslag', 'search');
   if (rv < 11 && (q => !q || avtryck(q) !== avtryck(t.rutiner.find(m => m.id === 'vader')))(s.rutiner.find(q => q.id === 'vader'))) ersatt('vader', GAMMAL_VADER, 'Åska, vind, skyfall eller värme, nytt förslag', 'cloud-lightning');
+  if (rv < 16) { // rutinerna efter genomgången i december 2026. Första talet är versionen då rutinen byttes.
+    for (const [, rid, gammal, namn, ikon] of [[12, 'sjuk', GAMMAL_SJUK, 'Sjuk eller skadad, nytt förslag', 'heart-pulse'], [12, 'berus', GAMMAL_BERUS, 'Berusad eller påverkad, nytt förslag', 'beer'], [13, 'brand', GAMMAL_BRAND2, 'Brand eller rök, nytt förslag', 'flame'], [14, 'brak', GAMMAL_BRAK2, 'Bråk eller våld, nytt förslag', 'swords'], [15, 'pdv', GAMMAL_PDV2, 'Pågående dödligt våld, nytt förslag', 'siren'], [16, 'saknad', GAMMAL_SAKNAD2, 'Någon saknas, nytt förslag', 'user-search'], [16, 'barn', GAMMAL_BARN, 'Ensamt barn hittat, nytt förslag', 'baby']].filter(x => rv < x[0])) {
+      const ny = avtryck(t.rutiner.find(q => q.id === rid)), har = () => { const q = s.rutiner.find(q => q.id === rid); return !!q && avtryck(q) === ny; }; if (!har()) ersatt(rid, gammal, namn, ikon);
+      /* Åtgärderna har bytt plats. Ett öppet ärende får därför bocka av på nytt, så att ingen bock hamnar på fel åtgärd. Loggen behålls. */
+      /* Finns inte steget kvar börjar guiden om från första steget. */
+      if (har()) s.arenden.forEach(a => { if (a.guide?.r === rid && a.guide.s && !s.rutiner.find(q => q.id === rid).steg.some(n => n.id === a.guide.s)) a.guide.s = 'start'; if (a.stat !== 'Avslutat' && a.guide?.gjort) for (const k of Object.keys(a.guide.gjort)) if (k.startsWith(rid + ':')) delete a.guide.gjort[k]; });
+    }
+    if (rv < 16 && s.org.length && !s.org.some(n => /uas|drönar/i.test(n.roll + ' ' + n.alias))) { const sak = s.org.find(n => n.roll === 'Säkerhetschef'); s.org.push(nyRoll('UAS-resurs', sak ? sak.id : '', { alias: 'Drönare', ansvar: UASANSVAR })); }
+    if (Array.isArray(s.org)) s.org.forEach(n => { if (n?.alias === 'Scenansvarig') n.alias = 'Scenansvarig, Scenchef'; if (n?.alias === 'Teknik, Tekniker') n.alias += ', Elektriker'; if (n?.roll === 'Frivilliga beredskapsgruppen' && !n.alias) n.alias = 'FBG'; });
+  }
   if (rv < 8 && Array.isArray(s.org) && s.org.length && [GAMLA_GRUND, GAMLA_GRUND.replace('|Kommunikatör', '')].includes(s.org.map(n => n?.roll).join('|')) && (s.exempel || !s.org.some(n => n?.namn || n?.tel))) s.org = grundOrg(s.resurser || []); // orörd grundorganisation: byt till evenemangets organisation
   if (rv < 9 && Array.isArray(s.org)) { const sak = s.org.find(n => n?.roll === 'Säkerhetschef'); if (sak) s.org.forEach(n => { if (n && n.under === sak.id && !('sida' in n) && ['Biträdande säkerhetschef', 'Stabschef trygghets- och ledningscentral', 'Tjänsteman i beredskap'].includes(n.roll)) n.sida = true; }); } // stödfunktioner som i säkerhetsorganisationen
   if (rv < 10 && Array.isArray(s.org)) s.org.forEach(n => { if (n && !n.fri && /^(stabschef )?trygghets- och ledningscentral$/i.test(String(n.roll).trim())) { n.fri = true; n.under = ''; n.sida = false; n.stod = []; } }); // trygghets- och ledningscentralen stöttar hela organisationen
