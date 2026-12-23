@@ -14,6 +14,7 @@ Allt som skrivs in sparas bara i webbläsaren på den dator som används. Inget 
 | `kalla/utrop.js` | Färdiga utrop att läsa upp, på svenska och engelska |
 | `kalla/vader.js` | Väderprognos för i dag och i morgon |
 | `kalla/rapport.js` | Dagrapport och statistik, med export till Excel och PDF |
+| `kalla/analys.js` | Analys för utvärdering: väntetider, tryck timme för timme, tidsåtgång och ärenden att gå igenom |
 | `kalla/ovning.js` | Övningsläge med scenarier och resultat |
 | `kalla/rutiner.js` | Grundrutinerna (frågor, svar och åtgärder) |
 | `kalla/bas.js` | Lagring, uppdatering av sparade uppgifter, väder och VMA |

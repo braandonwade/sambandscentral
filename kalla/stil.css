@@ -649,3 +649,21 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 #sida .orgflik{margin:.5rem 0 .8rem}
 @media print{.orgflik{display:none!important}}
 .btn.fara{border-color:var(--rod);color:var(--rod)}.btn.fara:hover{background:var(--rod);color:#fff}
+/* Analys */
+.analys{--sen:#da5523}.andel{margin-top:2rem}.andel h2{font-size:1.35rem;margin:0 0 .7rem}.andel h2 small{background:var(--navy);color:#fff;padding:0 .45rem;font-size:1rem}
+.ansvar{list-style:none;background:var(--ice);padding:.9rem 1.2rem;font-size:1.15rem;line-height:1.4}.ansvar li{max-width:75ch}.ansvar li+li{margin-top:.5rem}
+.anprad{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.8rem;align-items:end}.anprad+.anprad:not(.anaxel){margin-top:1rem}.anpnamn{padding-bottom:.2rem}.anpnamn b{font-size:1.15rem}.anpnamn span{display:block;font-size:.95rem}.anpnamn .ansen{color:#b03c10;font-weight:600}
+.ankol{display:flex}.ankol>div{flex:1;min-width:0;display:flex;flex-direction:column-reverse;align-items:center;gap:.1rem;min-height:2.6rem;padding-bottom:.25rem;border-bottom:2px solid var(--navy)}.ankol>.angr{border-right:2px dashed var(--sen)}
+.ankol a{flex:none;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--b3)}.ankol a.sen{background:var(--sen)}.ankol a:hover{outline:.15rem solid var(--navy);outline-offset:.05rem}
+.anaxel .ankol>div{border:0;min-height:0;display:block;text-align:center;padding-top:.2rem;font-size:.95rem;white-space:nowrap}
+.anforkl{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.6rem;font-size:.95rem}.anforkl i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:var(--b3);margin-right:.4rem;vertical-align:-.05rem}.anforkl i.sen{background:var(--sen)}.anforkl i.utrop{background:var(--navy);border-radius:0;width:.3rem}.anforkl i.byte{background:var(--gron);border-radius:0;width:.3rem}
+.andygn+.andygn{margin-top:1.6rem}.andygn h3{font-size:1.1rem;margin-bottom:.4rem}
+.antrad{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.8rem;align-items:center;margin-top:.3rem}.antrad>span{font-size:.95rem;line-height:1.15;overflow-wrap:anywhere}.antrad>div{display:flex;position:relative;min-width:0}.antrad>div>div{flex:1;min-width:0;text-align:center}
+.anhog{align-items:end}.anstol{display:flex;flex-direction:column;justify-content:flex-end;padding:0 .12rem}.anstol i{display:flex;flex-direction:column;justify-content:flex-end;background:var(--b3)}.anstol u{display:block;background:var(--sen)}
+.anvarm{background:color-mix(in srgb,var(--b3) var(--v),#eef3f8);padding:.25rem 0;border:1px solid #fff;font-weight:600}.anvarm.mork{color:#fff}
+.anlager>div{height:1.5rem;background:#eef3f8}.anlager em{position:absolute;top:0;height:100%;font-style:normal}.anspel{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:.1rem .3rem;font-size:.9rem;border-right:1px solid #fff;background:#c9d6e4;color:var(--ink)}.anspel.gron{background:var(--gron)}.anspel.gul{background:var(--gulk)}.anspel.org{background:var(--org)}.anspel.rod{background:var(--rod);color:#fff}
+.anhand{width:.3rem;margin-left:-.15rem;background:var(--navy)}.anhand.byte{background:var(--gron)}
+.anram{overflow-x:auto}.antab{width:100%;border-collapse:collapse}.antab th{text-align:left;font-size:.95rem;padding:.35rem .5rem;border-bottom:2px solid var(--navy);vertical-align:bottom}.antab td{padding:.35rem .5rem;border-bottom:1px solid #e1e9f1;vertical-align:top}.antab .h{text-align:right;font-variant-numeric:tabular-nums}
+.anandel{display:inline-block;width:6rem;margin-right:.5rem;background:#eef3f8;vertical-align:-.05rem}.anandel i{display:block;height:.8rem;background:var(--b3)}
+@media print{#utskrift .analys *{print-color-adjust:exact;-webkit-print-color-adjust:exact}#utskrift .analys{font-size:10pt}#utskrift .andel{margin-top:6mm}#utskrift .andygn,#utskrift .anprick,#utskrift .ansvar{break-inside:avoid}#utskrift .andel h2,#utskrift .andygn h3{break-after:avoid}#utskrift .ansvar{padding:3mm 4mm;margin:0 0 3mm;font-size:11pt}#utskrift .antab .h{text-align:right}#utskrift .antab tbody tr:nth-child(even){background:none}#utskrift .analys a{color:inherit;text-decoration:none}}
+.anej{white-space:nowrap}

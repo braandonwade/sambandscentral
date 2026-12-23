@@ -3,8 +3,11 @@
    Ett evenemangsdygn räknas från 06.00, som i schemat. */
 let rpDag = '';
 const median = l => { const s = l.filter(x => x != null && isFinite(x)).sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
-/* Första åtgärden: det första som loggas i ärendet efter att det öppnades */
-const forstaAtg = a => { const l = a.logg.find(x => x.text !== 'Ärendet öppnat' && ms(x.tid) >= ms(a.oppnad)); return l ? Math.max(0, Math.round((ms(l.tid) - ms(a.oppnad)) / MIN)) : null; };
+/* Första åtgärden: den första avbockade åtgärden eller egna anteckningen innan ärendet avslutas.
+   Sådant som programmet skriver själv räknas inte, och inte heller svar på rutinens frågor eller åtgärder som ångrades. */
+const AUTORAD = /^(Ärendet (öppnat|avslutat|öppnat igen)$|Rutinen klar, |(Prioritet|Status|Ångrat|Gick tillbaka till): |Ändrat (plats|vad som har hänt|kom in via|\w+): |Startade rutinen |.+\? .)/;
+const arAtgard = (l, i, logg) => l.k ? /^Klart: /.test(l.text) && !logg.slice(i + 1).some(x => x.text === 'Ångrat: ' + l.text.slice(7)) : !!l.egen || !AUTORAD.test(l.text);
+const forstaAtg = a => { const n = a.logg.findIndex(x => x.text === 'Ärendet avslutat'), fore = n < 0 ? a.logg : a.logg.slice(0, n), l = fore.find((x, i) => arAtgard(x, i, fore) && ms(x.tid) >= ms(a.oppnad)); return l ? Math.max(0, Math.round((ms(l.tid) - ms(a.oppnad)) / MIN)) : null; };
 const minTxt = m => m == null ? '–' : langd(Math.round(m));
 function rapportData() {
   const dagar = schDagar(); if (!rpDag && S.exempel) rpDag = dagar[0]; /* exemplets första dag är klar */

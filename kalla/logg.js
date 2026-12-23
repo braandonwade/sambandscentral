@@ -4,7 +4,7 @@
 
 /* Flikar inom en sida, till exempel Ärenden, Loggbok och Rapport */
 function flikrad(lista, akt) { return `<nav class="underflik" aria-label="Del av sidan">${lista.map(([h, t]) => `<a href="#${h}" ${h === akt ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`; }
-const arFlikar = akt => flikrad([['arenden', 'Ärenden'], ['logg', 'Loggbok'], ['rapport', 'Rapport']], akt);
+const arFlikar = akt => flikrad([['arenden', 'Ärenden'], ['logg', 'Loggbok'], ['rapport', 'Rapport'], ['analys', 'Analys']], akt);
 const rutFlikar = akt => flikrad([['rutiner', 'Rutiner'], ['utrop', 'Utrop']], akt);
 
 let lgSok = '', lgAlla = false, lgMax = 300; /* så många rader visas innan man ber om fler */

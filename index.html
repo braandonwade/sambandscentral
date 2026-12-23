@@ -11,10 +11,10 @@
 <!-- Sidan får bara kontakta de öppna datakällorna nedan. Inmatade uppgifter lämnar aldrig datorn. -->
 <script>
 /* Spärren gäller när sidan öppnas direkt. I en förhandsvisning lägger visningen in egen kod, som spärren annars stoppar. */
-if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-/93fjaHrMv9CXAygEuInFjbIWunQ/GhdNBLG8iRqlIY=\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
+if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-cXyUd9OqpMPkb0Ed+sZO6p1+MUN+UocC9YIZqdNn9tQ=\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-23 00.56'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-23 15.25'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -670,6 +670,24 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 #sida .orgflik{margin:.5rem 0 .8rem}
 @media print{.orgflik{display:none!important}}
 .btn.fara{border-color:var(--rod);color:var(--rod)}.btn.fara:hover{background:var(--rod);color:#fff}
+/* Analys */
+.analys{--sen:#da5523}.andel{margin-top:2rem}.andel h2{font-size:1.35rem;margin:0 0 .7rem}.andel h2 small{background:var(--navy);color:#fff;padding:0 .45rem;font-size:1rem}
+.ansvar{list-style:none;background:var(--ice);padding:.9rem 1.2rem;font-size:1.15rem;line-height:1.4}.ansvar li{max-width:75ch}.ansvar li+li{margin-top:.5rem}
+.anprad{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.8rem;align-items:end}.anprad+.anprad:not(.anaxel){margin-top:1rem}.anpnamn{padding-bottom:.2rem}.anpnamn b{font-size:1.15rem}.anpnamn span{display:block;font-size:.95rem}.anpnamn .ansen{color:#b03c10;font-weight:600}
+.ankol{display:flex}.ankol>div{flex:1;min-width:0;display:flex;flex-direction:column-reverse;align-items:center;gap:.1rem;min-height:2.6rem;padding-bottom:.25rem;border-bottom:2px solid var(--navy)}.ankol>.angr{border-right:2px dashed var(--sen)}
+.ankol a{flex:none;width:var(--dot);height:var(--dot);border-radius:50%;background:var(--b3)}.ankol a.sen{background:var(--sen)}.ankol a:hover{outline:.15rem solid var(--navy);outline-offset:.05rem}
+.anaxel .ankol>div{border:0;min-height:0;display:block;text-align:center;padding-top:.2rem;font-size:.95rem;white-space:nowrap}
+.anforkl{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin-top:.6rem;font-size:.95rem}.anforkl i{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;background:var(--b3);margin-right:.4rem;vertical-align:-.05rem}.anforkl i.sen{background:var(--sen)}.anforkl i.utrop{background:var(--navy);border-radius:0;width:.3rem}.anforkl i.byte{background:var(--gron);border-radius:0;width:.3rem}
+.andygn+.andygn{margin-top:1.6rem}.andygn h3{font-size:1.1rem;margin-bottom:.4rem}
+.antrad{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.8rem;align-items:center;margin-top:.3rem}.antrad>span{font-size:.95rem;line-height:1.15;overflow-wrap:anywhere}.antrad>div{display:flex;position:relative;min-width:0}.antrad>div>div{flex:1;min-width:0;text-align:center}
+.anhog{align-items:end}.anstol{display:flex;flex-direction:column;justify-content:flex-end;padding:0 .12rem}.anstol i{display:flex;flex-direction:column;justify-content:flex-end;background:var(--b3)}.anstol u{display:block;background:var(--sen)}
+.anvarm{background:color-mix(in srgb,var(--b3) var(--v),#eef3f8);padding:.25rem 0;border:1px solid #fff;font-weight:600}.anvarm.mork{color:#fff}
+.anlager>div{height:1.5rem;background:#eef3f8}.anlager em{position:absolute;top:0;height:100%;font-style:normal}.anspel{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:.1rem .3rem;font-size:.9rem;border-right:1px solid #fff;background:#c9d6e4;color:var(--ink)}.anspel.gron{background:var(--gron)}.anspel.gul{background:var(--gulk)}.anspel.org{background:var(--org)}.anspel.rod{background:var(--rod);color:#fff}
+.anhand{width:.3rem;margin-left:-.15rem;background:var(--navy)}.anhand.byte{background:var(--gron)}
+.anram{overflow-x:auto}.antab{width:100%;border-collapse:collapse}.antab th{text-align:left;font-size:.95rem;padding:.35rem .5rem;border-bottom:2px solid var(--navy);vertical-align:bottom}.antab td{padding:.35rem .5rem;border-bottom:1px solid #e1e9f1;vertical-align:top}.antab .h{text-align:right;font-variant-numeric:tabular-nums}
+.anandel{display:inline-block;width:6rem;margin-right:.5rem;background:#eef3f8;vertical-align:-.05rem}.anandel i{display:block;height:.8rem;background:var(--b3)}
+@media print{#utskrift .analys *{print-color-adjust:exact;-webkit-print-color-adjust:exact}#utskrift .analys{font-size:10pt}#utskrift .andel{margin-top:6mm}#utskrift .andygn,#utskrift .anprick,#utskrift .ansvar{break-inside:avoid}#utskrift .andel h2,#utskrift .andygn h3{break-after:avoid}#utskrift .ansvar{padding:3mm 4mm;margin:0 0 3mm;font-size:11pt}#utskrift .antab .h{text-align:right}#utskrift .antab tbody tr:nth-child(even){background:none}#utskrift .analys a{color:inherit;text-decoration:none}}
+.anej{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -677,7 +695,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-23 00.56';
+const VERSION = '2026-12-23 15.25';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -2158,7 +2176,7 @@ $('#sida').addEventListener('change', e => {
 
 /* Flikar inom en sida, till exempel Ärenden, Loggbok och Rapport */
 function flikrad(lista, akt) { return `<nav class="underflik" aria-label="Del av sidan">${lista.map(([h, t]) => `<a href="#${h}" ${h === akt ? 'aria-current="page"' : ''}>${t}</a>`).join('')}</nav>`; }
-const arFlikar = akt => flikrad([['arenden', 'Ärenden'], ['logg', 'Loggbok'], ['rapport', 'Rapport']], akt);
+const arFlikar = akt => flikrad([['arenden', 'Ärenden'], ['logg', 'Loggbok'], ['rapport', 'Rapport'], ['analys', 'Analys']], akt);
 const rutFlikar = akt => flikrad([['rutiner', 'Rutiner'], ['utrop', 'Utrop']], akt);
 
 let lgSok = '', lgAlla = false, lgMax = 300; /* så många rader visas innan man ber om fler */
@@ -2409,8 +2427,11 @@ document.addEventListener('click', e => {
    Ett evenemangsdygn räknas från 06.00, som i schemat. */
 let rpDag = '';
 const median = l => { const s = l.filter(x => x != null && isFinite(x)).sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
-/* Första åtgärden: det första som loggas i ärendet efter att det öppnades */
-const forstaAtg = a => { const l = a.logg.find(x => x.text !== 'Ärendet öppnat' && ms(x.tid) >= ms(a.oppnad)); return l ? Math.max(0, Math.round((ms(l.tid) - ms(a.oppnad)) / MIN)) : null; };
+/* Första åtgärden: den första avbockade åtgärden eller egna anteckningen innan ärendet avslutas.
+   Sådant som programmet skriver själv räknas inte, och inte heller svar på rutinens frågor eller åtgärder som ångrades. */
+const AUTORAD = /^(Ärendet (öppnat|avslutat|öppnat igen)$|Rutinen klar, |(Prioritet|Status|Ångrat|Gick tillbaka till): |Ändrat (plats|vad som har hänt|kom in via|\w+): |Startade rutinen |.+\? .)/;
+const arAtgard = (l, i, logg) => l.k ? /^Klart: /.test(l.text) && !logg.slice(i + 1).some(x => x.text === 'Ångrat: ' + l.text.slice(7)) : !!l.egen || !AUTORAD.test(l.text);
+const forstaAtg = a => { const n = a.logg.findIndex(x => x.text === 'Ärendet avslutat'), fore = n < 0 ? a.logg : a.logg.slice(0, n), l = fore.find((x, i) => arAtgard(x, i, fore) && ms(x.tid) >= ms(a.oppnad)); return l ? Math.max(0, Math.round((ms(l.tid) - ms(a.oppnad)) / MIN)) : null; };
 const minTxt = m => m == null ? '–' : langd(Math.round(m));
 function rapportData() {
   const dagar = schDagar(); if (!rpDag && S.exempel) rpDag = dagar[0]; /* exemplets första dag är klar */
@@ -2464,6 +2485,112 @@ function rapportPdf() {
 }
 $('#sida').addEventListener('change', e => { if (e.target.id === 'rpdag') { rpDag = e.target.value; rita(); } });
 $('#sida').addEventListener('click', e => { const b = e.target.closest?.('button'); if (!b) return; const f = 'rpexcel' in b.dataset ? rapportExcel : 'rppdf' in b.dataset ? rapportPdf : null; if (f) try { f(); } catch (x) { console.error(x); toast('Exporten misslyckades. Försök igen.'); } });
+
+/* ---------- Analys för utvärdering ----------
+   Svarar på fyra frågor: hanterades det viktigaste först, när var trycket störst, vad band resurser
+   och vilka ärenden ska gås igenom. Allt räknas fram här i webbläsaren med fasta regler. */
+let anGrans = 5;
+const AN_FA = 20; /* färre ärenden än så i en jämförelse ger en varning */
+const anTal = n => String(Math.round(n * 10) / 10).replace('.', ',');
+const anAnt = (n, en, fl) => `${n} ${n === 1 ? en : fl}`;
+const anPro = (n, av) => av ? Math.round(100 * n / av) : 0;
+
+function analysData() {
+  const r = rapportData(), nu = Date.now();
+  const ar = r.ar.map((a, i) => {
+    const o = ms(a.oppnad), stangt = a.stat === 'Avslutat', fa = r.fa[i], oppet = oppetI(a);
+    /* Ett ärende som nyss har öppnats är inte sent bara för att ingen har hunnit skriva något */
+    return { a, o, slut: stangt ? Math.max(o, ms(stangd(a))) : nu, stangt, fa, oppet, sen: fa != null && fa > anGrans, utan: fa == null && (stangt || oppet > anGrans) };
+  });
+  const prio = [...PRIO].reverse().map(p => { const l = ar.filter(x => x.a.prio === p), m = l.filter(x => x.fa != null); return { p, l, m, sena: m.filter(x => x.sen).length, utan: l.filter(x => x.utan).length, med: median(m.map(x => x.fa)) }; });
+  const typer = [...ar.reduce((m, x) => m.set(x.a.typ, [...(m.get(x.a.typ) || []), x]), new Map())].map(([namn, l]) => { const s = l.filter(x => x.stangt); return { namn, l, sena: l.filter(x => x.sen).length, med: median(s.map(x => x.oppet)), summa: s.reduce((t, x) => t + x.oppet, 0), klara: s.length }; }).sort((a, b) => b.summa - a.summa || b.l.length - a.l.length);
+  const dagar = perDag(ar, x => x.a.oppnad).map(([d, l]) => ({ d, l, ...anTryck(d, l) })).sort((a, b) => a.d < b.d ? -1 : 1);
+  const folj = ar.filter(x => x.sen || x.utan || x.oppet > 60).sort((x, y) => PRIO.indexOf(y.a.prio) - PRIO.indexOf(x.a.prio) || (y.fa ?? 1e9) - (x.fa ?? 1e9) || x.a.nr - y.a.nr);
+  return { r, ar, prio, typer, dagar, folj, summa: typer.reduce((t, x) => t + x.summa, 0) };
+}
+
+/* Ett dygn timme för timme: nya ärenden, sena ärenden och hur många som var öppna samtidigt */
+function anTryck(d, l) {
+  const fran = Math.floor(Math.min(...l.map(x => x.o)) / TIM) * TIM, dygnSlut = dagStart(d) + (24 + DAGBRYT) * TIM, till = Math.min(dygnSlut, Math.ceil((Math.max(...l.map(x => x.o)) + 1) / TIM) * TIM);
+  const punkter = l.flatMap(x => [[x.o, 1], ...(x.stangt ? [[x.slut, -1]] : [])]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const tim = []; for (let t = fran; t < till; t += TIM) { const n = l.filter(x => x.o >= t && x.o < t + TIM); tim.push({ t, n: n.length, sena: n.filter(x => x.sen).length, oppna: 0 }); }
+  let nu = 0, i = 0, topp = { n: 0, t: fran };
+  for (const h of tim) { h.oppna = nu; while (i < punkter.length && punkter[i][0] < h.t + TIM) { nu += punkter[i][1]; if (nu > h.oppna) h.oppna = nu; if (nu > topp.n) topp = { n: nu, t: punkter[i][0] }; i++; } }
+  return { fran, till, tim, topp };
+}
+
+/* ---------- Svaren i korthet ---------- */
+function anSvar(d) {
+  const ut = [], [hog, ...ovr] = d.prio, om = ovr.flatMap(x => x.m), omSena = ovr.reduce((t, x) => t + x.sena, 0);
+  if (hog.m.length) {
+    const a = anPro(hog.sena, hog.m.length), b = anPro(omSena, om.length);
+    ut.push(`<b>${hog.sena} av ${hog.m.length}</b> ärenden med hög prioritet väntade längre än ${anGrans} minuter på en första åtgärd${om.length ? `. Det är ${a} procent, mot ${b} procent för övriga` : ''}.`);
+  } else ut.push('Det finns inga ärenden med hög prioritet och en noterad åtgärd.');
+  const utan = d.ar.filter(x => x.utan).length; if (utan) ut.push(`<b>${anAnt(utan, 'ärende', 'ärenden')}</b> saknar noterad åtgärd. Tiden till åtgärd går därför inte att räkna ut för ${utan === 1 ? 'det' : 'dem'}.`);
+  const h = d.dagar.flatMap(x => x.tim.map(t => ({ ...t, d: x.d }))).sort((a, b) => b.n - a.n)[0], t = d.dagar.map(x => ({ ...x.topp, d: x.d })).sort((a, b) => b.n - a.n)[0], dag = x => d.dagar.length > 1 ? `${dagNamn(x).toLowerCase()} ` : '';
+  if (h) ut.push(`Flest ärenden kom <b>${dag(h.d)}${kl(h.t)}–${kl(h.t + TIM)}</b> (${h.n}). Som mest var <b>${anAnt(t.n, 'ärende öppet', 'ärenden öppna')}</b> samtidigt, ${dag(t.d)}klockan ${kl(t.t)}.`);
+  const s = d.typer[0]; if (s?.summa) ut.push(`<b>${esc(s.namn)}</b> tog mest tid, ${anPro(s.summa, d.summa)} procent av all tid som ärenden var öppna.`);
+  return ut;
+}
+
+/* ---------- Diagrammen ---------- */
+const anTips = x => esc(`Ärende ${x.a.nr}: ${x.a.typ}${x.a.plats ? ', ' + x.a.plats : ''}. ${x.fa < 1 ? 'Under 1' : x.fa} min till åtgärd, prioritet ${x.a.prio.toLowerCase()}`);
+function anPrickar(d) {
+  const TAK = Math.max(15, anGrans + 5), kol = Array.from({ length: TAK + 2 }, (_, i) => i), i = x => Math.min(x.fa, TAK + 1);
+  const hogst = Math.max(1, ...d.prio.flatMap(p => kol.map(k => p.m.filter(x => i(x) === k).length)));
+  return `<div class="anprick" style="--dot:${Math.max(.22, Math.min(.75, 11 / hogst)).toFixed(3)}rem">${d.prio.map(p => `<div class="anprad"><div class="anpnamn"><b>${p.p}</b><span>${anAnt(p.l.length, 'ärende', 'ärenden')}</span><span>${p.med == null ? '' : `median ${anTal(p.med)} min`}</span>${p.m.length ? `<span class="${p.sena ? 'ansen' : ''}">${p.sena} sena, ${anPro(p.sena, p.m.length)} %</span>` : ''}</div>
+    <div class="ankol">${kol.map(k => `<div class="${k === anGrans ? 'angr' : ''}">${p.m.filter(x => i(x) === k).map(x => `<a href="#arende/${x.a.id}" tabindex="-1" title="${anTips(x)}" class="${x.sen ? 'sen' : ''}"></a>`).join('')}</div>`).join('')}</div></div>`).join('')}
+    <div class="anprad anaxel"><span></span><div class="ankol">${kol.map(k => `<div>${k > TAK ? `>${TAK}` : k === 0 ? '<1' : k === 1 || k % 5 === 0 ? k : ''}</div>`).join('')}</div></div></div>
+    <p class="anforkl"><span><i></i>I tid</span><span><i class="sen"></i>Efter gränsen</span><span>Minuter till första åtgärd. En prick är ett ärende, klicka för att öppna det.</span></p>`;
+}
+function anDygn(x, d) {
+  const L = x.till - x.fran, pos = t => (Math.max(x.fran, Math.min(x.till, t)) - x.fran) / L * 100, maxN = Math.max(1, ...d.dagar.flatMap(q => q.tim.map(h => h.n))), maxO = Math.max(1, ...d.dagar.flatMap(q => q.tim.map(h => h.oppna)));
+  const inom = t => t >= x.fran && t < x.till, spel = S.scener.map(c => [c.namn, S.spel.filter(g => g.sc === c.id && ms(g.a) < x.till && ms(g.e) > x.fran)]).filter(([, l]) => l.length);
+  const hand = [...(S.pass || []).slice(1).map(p => [ms(p.fran), 'Operatörsbyte', 'byte']), ...d.r.lg.filter(l => /^Utrop uppläst/.test(l.text)).map(l => [ms(l.tid), l.text, 'utrop'])].filter(([t]) => inom(t)).sort((a, b) => a[0] - b[0]);
+  const rad = (namn, html, k = '') => `<div class="antrad ${k}"><span>${namn}</span><div>${html}</div></div>`;
+  return `<div class="andygn">${d.dagar.length > 1 ? `<h3>${esc(dagNamn(x.d))}</h3>` : ''}
+    ${rad('Nya ärenden', x.tim.map(h => `<div class="anstol" title="${kl(h.t)}–${kl(h.t + TIM)}: ${h.n} nya, varav ${h.sena} sena"><b>${h.n || ''}</b><i style="height:${h.n / maxN * 6.5}rem"><u style="height:${h.n ? h.sena / h.n * 100 : 0}%"></u></i></div>`).join(''), 'anhog')}
+    ${rad('Öppna samtidigt, som mest', x.tim.map(h => `<div class="anvarm ${h.oppna / maxO > .55 ? 'mork' : ''}" style="--v:${Math.round(h.oppna / maxO * 100)}%">${h.oppna}</div>`).join(''))}
+    ${spel.map(([n, l]) => rad(esc(n), l.map(g => `<em class="anspel ${g.klass || 'ej'}" style="left:${pos(ms(g.a))}%;width:${pos(ms(g.e)) - pos(ms(g.a))}%" title="${esc(`${g.artist || 'Namn saknas'}, ${tidTxt(ms(g.a), ms(g.e))}`)}">${esc(g.artist)}</em>`).join(''), 'anlager')).join('')}
+    ${hand.length ? rad('Händelser', hand.map(([t, n, k]) => `<em class="anhand ${k}" style="left:${pos(t)}%" title="${kl(t)} ${esc(n)}"></em>`).join(''), 'anlager') : ''}
+    ${rad('', x.tim.map(h => `<div>${p2(new Date(h.t).getHours())}</div>`).join(''), 'anaxel')}</div>`;
+}
+const anTabell = (huv, rader) => `<div class="anram"><table class="antab"><thead><tr>${huv.map(([t, h]) => `<th class="${h ? 'h' : ''}">${t}</th>`).join('')}</tr></thead><tbody>${rader.map(r => `<tr>${r.map((c, i) => `<td class="${huv[i][1] ? 'h' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function anVarfor(x) { return [x.sen && 'sen åtgärd', x.utan && 'ingen åtgärd noterad', !x.stangt && 'fortfarande öppet', x.oppet > 60 && x.stangt && 'öppet länge'].filter(Boolean).join(', '); }
+
+/* De tjugo första visas direkt, resten på begäran. I utskriften visas alla. */
+function anLista(d, helt) {
+  if (!d.folj.length) return '<p class="ing">Inga ärenden sticker ut.</p>';
+  const tab = l => anTabell([['Nr', 1], ['Typ och plats'], ['Prioritet'], ['Öppnat'], ['Till åtgärd', 1], ['Öppet', 1], ['Varför']], l.map(x => [x.a.nr, `<a href="#arende/${x.a.id}">${esc(x.a.typ)}${x.a.plats ? ', ' + esc(x.a.plats) : ''}</a>`, x.a.prio, `<span class="anej">${d.dagar.length > 1 ? dagTxt(x.o) + ' ' : ''}${kl(x.o)}</span>`, x.fa == null ? '–' : minTxt(x.fa), `<span class="anej">${langd(x.oppet)}</span>`, anVarfor(x)]));
+  const n = helt || d.folj.length <= 25 ? d.folj.length : 20, resten = d.folj.slice(n);
+  return tab(d.folj.slice(0, n)) + (resten.length ? `<details class="fextra"><summary>Visa ${resten.length} till</summary>${tab(resten)}</details>` : '');
+}
+
+function anDelar(d, helt) {
+  const hogN = d.prio[0].m.length, fa = hogN < AN_FA || d.ar.length - d.prio[0].l.length < AN_FA;
+  const del = (rub, html) => `<section class="andel"><h2>${rub}</h2>${html}</section>`;
+  return `<ul class="ansvar">${anSvar(d).map(t => `<li>${t}</li>`).join('')}</ul>
+  ${fa ? '<p class="tips">Det är få ärenden att jämföra. Enstaka ärenden påverkar procenttalen mycket.</p>' : ''}
+  ${del('Hanterades det viktigaste först?', anPrickar(d))}
+  ${del('När var trycket störst?', d.dagar.map(x => anDygn(x, d)).join('') + `<p class="anforkl"><span><i></i>Nya ärenden</span><span><i class="sen"></i>Varav sena</span>${S.spel.length ? '<span>Spelningarna har färg efter artistanalysen.</span>' : ''}<span><i class="utrop"></i>Utrop</span><span><i class="byte"></i>Operatörsbyte</span></p>`)}
+  ${d.dagar.length > 1 ? del('Skilde sig dagarna åt?', anTabell([['Dag'], ['Ärenden', 1], ['Hög prioritet', 1], ['Sena', 1], ['Andel sena', 1], ['Öppna samtidigt, som mest', 1]], d.dagar.map(x => { const m = x.l.filter(y => y.fa != null), s = m.filter(y => y.sen).length; return [esc(dagNamn(x.d)), x.l.length, x.l.filter(y => y.a.prio === 'Hög').length, s, m.length ? anPro(s, m.length) + ' %' : '–', x.topp.n]; }))) : ''}
+  ${del('Vad tog mest tid?', anTabell([['Typ'], ['Ärenden', 1], ['Sena', 1], ['Öppet, median', 1], ['Öppet, sammanlagt', 1], ['Andel av tiden']], d.typer.map(t => [esc(t.namn), t.l.length, t.sena, t.klara ? minTxt(t.med) : '–', t.klara ? anTim(t.summa) : '–', `<span class="anandel"><i style="width:${d.summa ? t.summa / d.typer[0].summa * 100 : 0}%"></i></span>${anPro(t.summa, d.summa)} %`])) + '<p class="tips">Tiderna gäller avslutade ärenden. De visar hur länge ärendena var öppna, inte hur många som arbetade med dem.</p>')}
+  ${del(`Ärenden att gå igenom <small>${d.folj.length}</small>`, anLista(d, helt))}
+  <p class="tips">Första åtgärd är den första avbockade åtgärden eller egna anteckningen. Det som programmet skriver själv räknas inte, och inte heller svar på frågor i rutinen. Prioriteten är den som ärendet har nu. Ett ärende är öppet länge efter en timme.</p>`;
+}
+const anTim = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const anMark = () => S.ovning ? 'Analysen gäller övningen.' : S.exempel ? 'Analysen bygger på exempeldata.' : '';
+function vAnalys() {
+  const d = analysData(), r = d.r;
+  return `<div class="inre rapport analys"><header class="topp2"><h1>Analys</h1><label class="rpval">Period<select id="rpdag">${opt({ ...Object.fromEntries(r.dagar.map(x => [x, dagNamn(x)])), alla: 'Hela evenemanget' }, r.val)}</select></label><label class="rpval">Sent efter<select id="angrans">${opt(Object.fromEntries([3, 5, 10, 15].map(m => [m, `${m} min`])), anGrans)}</select></label><button class="btn" data-anpdf ${d.ar.length ? '' : 'disabled'}>PDF</button></header>${arFlikar('analys')}
+  ${anMark() ? `<p class="exrad">${anMark()}</p>` : ''}${d.ar.length ? anDelar(d) : '<p class="ing">Det finns inga ärenden att analysera för perioden.</p>'}</div>`;
+}
+function analysPdf() {
+  const d = analysData(), r = d.r;
+  skrivUt(`<div class="analys"><h1>Analys, ${esc(S.inst.namn)}</h1><p>${esc(r.rubrik)}. ${anAnt(d.ar.length, 'ärende', 'ärenden')}. Sent är mer än ${anGrans} minuter till första åtgärd. Utskriven ${lok(Date.now()).replace('T', ' ').replace(':', '.')}. ${anMark()}</p>${anDelar(d, true)}</div>`, `analys-${r.val === 'alla' ? 'hela-evenemanget' : r.val}`);
+}
+$('#sida').addEventListener('change', e => { if (e.target.id === 'angrans') { anGrans = +e.target.value; rita(); } });
+$('#sida').addEventListener('click', e => { if (e.target.closest?.('[data-anpdf]')) try { analysPdf(); } catch (x) { console.error(x); toast('Exporten misslyckades. Försök igen.'); } });
 
 /* ---------- Övningsläge ----------
    Ett scenario med händelser som kommer in vid bestämda tider. Operatören tar emot dem som vanliga ärenden.
@@ -2664,7 +2791,8 @@ function exempel() {
     for (const mal of vagen.split(' ')) { const n = s.rutiner.find(r => r.id === g.r).steg.find(x => x.id === g.s); n.g.forEach((t, i) => { if (slump() < .88) h_.push({ text: `Klart: ${t.split('|')[0].trim().replace(/\{([^}]+)\}/g, '$1')}`, k: `${g.r}:${g.s}:${n.gi[i]}` }); });
       const sv = n.a.find(x => x[1] === mal); if (!sv) break; if (n.f) h_.push({ text: `${n.f} ${sv[0]}` }); g.vag.push([g.r, g.s, sv[0]]); g.s = mal === 'slut' ? '' : mal; }
     const forst = slump() < .12 ? mellan(6, 13) : mellan(.6, 4), t1 = Math.min(oppnad + forst * MIN, (oppnad + slut) / 2), l = [{ tid: isoT(oppnad), text: 'Ärendet öppnat', av: av(oppnad) }];
-    const tider = h_.map((_, i) => i ? slump() : 0).sort((x, y) => x - y); h_.forEach((x, i) => { const t = t1 + tider[i] * (slut - t1 - MIN / 2), post = { tid: isoT(t), ...x, av: av(t) }; if (x.k) { g.gjort[x.k] = post.tid; if (slump() < .07) post.not = valj(['Bekräftat på radio', 'Arbetsledaren är på plats', 'Tog lite tid, mycket folk', 'Löstes direkt']); } l.push(post); });
+    /* Frågorna före den första åtgärden besvaras medan den som ringer berättar */
+    const ff = Math.max(0, h_.findIndex(x => x.k)), tider = h_.map((_, i) => i > ff ? slump() : 0).sort((x, y) => x - y); h_.forEach((x, i) => { const t = i < ff ? oppnad + (t1 - oppnad) * (i + 1) / (ff + 1) : t1 + tider[i] * (slut - t1 - MIN / 2), post = { tid: isoT(t), ...x, av: av(t) }; if (x.k) { g.gjort[x.k] = post.tid; if (slump() < .07) post.not = valj(['Bekräftat på radio', 'Arbetsledaren är på plats', 'Tog lite tid, mycket folk', 'Löstes direkt']); } l.push(post); });
     l.push({ tid: isoT(slut), text: 'Ärendet avslutat', av: av(slut) });
     s.arenden.push({ id: id(), nr: 0, rutin: rid, typ: r0.namn, plats: valj(EXPLATS[valj(platser.split(' '))]), besk: valj(besk), anm: valj(['Radio', 'Radio', 'Radio', 'Telefon', 'Telefon', 'På plats', 'Polisen']), prio, stat: 'Avslutat', oppnad: isoT(oppnad), upd: isoT(slut), folj: '', res: {}, logg: l, guide: g });
   };
@@ -2764,7 +2892,7 @@ addEventListener('scroll', e => { if (e.target?.matches?.('#rad nav, #duk, .trad
 /* Menyn byggs en gång och uppdateras på plats. Byts länkarna ut mitt i ett klick tappar webbläsaren klicket. */
 function ritaRad() {
   const r = $('#rad'); if (!r.firstChild) r.innerHTML = `<header class="rad"><b class="ur"></b><nav>${FLIKAR.map(([h, t]) => `<a href="#${h || 'oversikt'}" data-h="${h}">${t}${h === 'arenden' ? '<em></em>' : ''}</a>`).join('')}</nav><button class="filst" data-kopflik hidden></button><button class="opknapp" data-op></button><a class="nytt" href="#nytt">Nytt ärende</a></header><p class="opfel" hidden>Inget operatörspass är startat, så loggen visar inte vem som gör vad. <button class="btn liten" data-op>Starta pass</button></p><p class="nyver" hidden>Det finns en ny version. Uppdatera när det passar, alla uppgifter följer med. <button class="btn liten" data-uppdatera>Uppdatera nu</button> <button class="btn liten" data-uppsenare>Senare</button></p><p class="kopfel" hidden></p><p class="fel" hidden>Det gick inte att spara, webbläsarens lagring är full. Spara till fil under Inställningar.</p><p class="natfel" hidden>Ingen nätanslutning. Allt du gör sparas på den här datorn. Väder och VMA uppdateras när nätet är tillbaka.</p>${LAGRING ? '' : '<p class="fh">Förhandsvisning. Du kan prova allt, men inget sparas här. Öppna sidan via er länk när ni ska använda den.</p>'}`;
-  const n = oppna().length, nu = vag()[0], akt = { arende: 'arenden', rutin: 'rutiner', redigera: 'rutiner', logg: 'arenden', rapport: 'arenden', utrop: 'rutiner', vader: '', ovning: 'installningar' }[nu] ?? nu, em = $('em', r);
+  const n = oppna().length, nu = vag()[0], akt = { arende: 'arenden', rutin: 'rutiner', redigera: 'rutiner', logg: 'arenden', rapport: 'arenden', analys: 'arenden', utrop: 'rutiner', vader: '', ovning: 'installningar' }[nu] ?? nu, em = $('em', r);
   $('.ur', r).textContent = kl(Date.now()); em.textContent = n; em.hidden = !n; em.className = oppna().some(forsenad) ? 'sen' : ''; $('.fel', r).hidden = !sparFel; const op = $('.opknapp', r); op.innerHTML = S.op?.ini ? `<span class="lang">Operatör </span>${esc(S.op.ini)}` : 'Starta pass'; op.title = S.op?.ini ? `Operatör ${S.op.ini}. Klicka för att byta eller avsluta pass.` : ''; op.classList.toggle('utan', !S.op?.ini); op.hidden = !S.op?.ini && LAGRING; /* utan pass finns knappen i den gula raden */ $('.opfel', r).hidden = !!S.op?.ini || !LAGRING; visaFil();
   alla$('nav a', r).forEach(a => a.dataset.h === akt ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const nv = $('nav', r), ak = $('nav a[aria-current]', r); if (ak && nv.scrollWidth > nv.clientWidth) { const v = ak.offsetLeft - nv.offsetLeft; if (v < nv.scrollLeft) nv.scrollLeft = v; else if (v + ak.offsetWidth > nv.scrollLeft + nv.clientWidth) nv.scrollLeft = v + ak.offsetWidth - nv.clientWidth; } kanter();
@@ -2930,7 +3058,7 @@ function vInst(i) {
 function vLage() { $('.dlg')?.remove(); const d = document.createElement('dialog'); d.className = 'dlg'; d.innerHTML = `<div><h2>Läge och meddelande</h2><div class="statusval">${LAGEN.map((l, i) => `<button type="button" data-l="${i}" aria-pressed="${S.lage === i}">${l}</button>`).join('')}</div><label>Förklaring till läget<input id="lageText" value="${esc(S.lageText)}" maxlength="90"></label><label>Meddelande från staben<input id="medd" value="${esc(S.medd)}" maxlength="160"></label><p><button class="btn pri" data-ok>Spara</button> <button class="btn" data-nej>Avbryt</button></p></div>`; document.body.append(d); let l = S.lage; d.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') d.close('ok'); }; d.onclick = e => { if (e.target.closest('[data-ok]')) return d.close('ok'); if (e.target.closest('[data-nej]')) return d.close(''); const b = e.target.closest('[data-l]'); if (b) { l = +b.dataset.l; alla$('[data-l]', d).forEach(x => x.setAttribute('aria-pressed', x === b)); } }; d.onclose = () => { if (d.returnValue === 'ok') { S.lage = l; S.lageText = $('#lageText', d).value.trim(); const m = $('#medd', d).value.trim(); if (m !== S.medd) { S.medd = m; S.meddTid = m ? iso() : ''; } spara(); rita(); } d.remove(); }; d.showModal(); }
 
 /* ---------- Rita ---------- */
-const VY = { '': vOversikt, nytt: vNytt, arende: vArende, arenden: vArenden, rutiner: vRutiner, rutin: vRutin, redigera: vRedigera, schema: vSchema, logg: vLogg, rapport: vRapport, utrop: vUtrop, vader: vVader, ovning: vOvning, org: vOrg, installningar: vInst };
+const VY = { '': vOversikt, nytt: vNytt, arende: vArende, arenden: vArenden, rutiner: vRutiner, rutin: vRutin, redigera: vRedigera, schema: vSchema, logg: vLogg, rapport: vRapport, analys: vAnalys, utrop: vUtrop, vader: vVader, ovning: vOvning, org: vOrg, installningar: vInst };
 let forra = '', ritad = '', nere = false, vantar = false;
 function rita(tyst) {
   const [v, i] = vag(), f = document.activeElement, skriver = f && $('#sida').contains(f) && /INPUT|TEXTAREA|SELECT/.test(f.tagName);
