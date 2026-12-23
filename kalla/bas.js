@@ -23,7 +23,7 @@ const STATUS = ['Ny', 'Pågår', 'Väntar', 'Avslutat'], PRIO = ['Låg', 'Medel'
 const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 
 function tomt() {
-  return { v: 3, rv: 17, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
+  return { v: 3, rv: 18, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
     inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
     scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), talgrupper: nyaTalgrupper(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
@@ -32,7 +32,7 @@ const SAKNAD_6 = 966647067;
 const GAMMAL_SAKNAD = 636383122;
 const GAMMAL_VADER = 3933190063, GAMMAL_SJUK = 2510300942, GAMMAL_BERUS = 1108213055, GAMMAL_BRAND2 = 675398003, GAMMAL_SAKNAD2 = 3291802897, GAMMAL_BARN = 2953856733, GAMMAL_PDV2 = 1955667880, GAMMAL_BRAK2 = 2365591835;
 const GAMMAL_PDV = 1963629323;
-const GAMMAL_TRANGSEL = 334563205, GAMMAL_FOREMAL = 722549229;
+const GAMMAL_TRANGSEL = 334563205, GAMMAL_FOREMAL = 722549229, GAMMAL_HOT = 1799648914;
 const GAMMAL_BRAK = 1704008085;
 const GAMMAL_BRAND = 1812872793;
 const arId = v => typeof v === 'string' && /^\w+$/.test(v);
@@ -68,7 +68,7 @@ function stada(x) {
     const R = { 'Sjukvård': 'sjuk', Ordning: 'brak', Brand: 'brand', 'Trängsel': 'trangsel', 'Borttappat barn': 'saknad', Teknik: 'teknik', Trafik: 'trafik', 'Väder': 'vader' };
     let nr = 1; x = { ...x, v: 3, rutiner: t.rutiner, hall: x.hall, resurser: (x.resurser || []).map(r => ({ ...r, ur: Math.max(0, hel(r.tot) - hel(r.lediga)), kontakt: '' })), arenden: x.arenden.filter(Boolean).map(a => ({ id: a.id, nr: nr++, typ: a.typ, rutin: R[a.typ] || 'ovrigt', plats: a.plats, besk: a.not, prio: a.prio, stat: a.stat === 'Avslutad' ? 'Avslutat' : a.stat === 'Väntar på åtgärd' ? 'Väntar' : a.stat, oppnad: a.oppnad, upd: a.upd, logg: [{ tid: a.oppnad, text: 'Ärendet öppnat' }] })), nr };
   }
-  const rv = x.rv || 1, s = { ...t, ...x, rv: 17, talgrupper: x.talgrupper }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
+  const rv = x.rv || 1, s = { ...t, ...x, rv: 18, talgrupper: x.talgrupper }; s.inst = { ...t.inst, ...x.inst, platser: { ...t.inst.platser, ...x.inst?.platser } }; s.lage = [0, 1, 2].includes(+s.lage) ? +s.lage : 0;
   if (!Array.isArray(x.org)) s.org = grundOrg(Array.isArray(s.resurser) ? s.resurser.filter(r => r && typeof r.namn === 'string') : []);
   for (const k of ['scener', 'spel', 'hall', 'arenden', 'utkast', 'logg', 'utrop', 'scenarier', 'resurser', 'rutiner', 'org']) s[k] = (Array.isArray(s[k]) ? s[k] : []).filter(r => r && typeof r === 'object').map(r => ({ ...r, id: arId(r.id) ? r.id : id() }));
   s.spel.forEach(g => { if (!(g.klass in KLASS)) g.klass = ''; });
@@ -94,8 +94,8 @@ function stada(x) {
   if (rv < 6) ersatt('saknad', GAMMAL_SAKNAD, 'Någon saknas, nytt förslag', 'search');
   if (rv === 6) ersatt('saknad', SAKNAD_6, 'Någon saknas, nytt förslag', 'search');
   if (rv < 11 && (q => !q || avtryck(q) !== avtryck(t.rutiner.find(m => m.id === 'vader')))(s.rutiner.find(q => q.id === 'vader'))) ersatt('vader', GAMMAL_VADER, 'Åska, vind, skyfall eller värme, nytt förslag', 'cloud-lightning');
-  if (rv < 17) { // rutinerna efter genomgången i december 2026. Första talet är versionen då rutinen byttes.
-    for (const [, rid, gammal, namn, ikon] of [[12, 'sjuk', GAMMAL_SJUK, 'Sjuk eller skadad, nytt förslag', 'heart-pulse'], [12, 'berus', GAMMAL_BERUS, 'Berusad eller påverkad, nytt förslag', 'beer'], [13, 'brand', GAMMAL_BRAND2, 'Brand eller rök, nytt förslag', 'flame'], [14, 'brak', GAMMAL_BRAK2, 'Bråk eller våld, nytt förslag', 'swords'], [15, 'pdv', GAMMAL_PDV2, 'Pågående dödligt våld, nytt förslag', 'siren'], [16, 'saknad', GAMMAL_SAKNAD2, 'Någon saknas, nytt förslag', 'user-search'], [16, 'barn', GAMMAL_BARN, 'Ensamt barn hittat, nytt förslag', 'baby'], [17, 'trangsel', GAMMAL_TRANGSEL, 'Trängsel, nytt förslag', 'users'], [17, 'foremal', GAMMAL_FOREMAL, 'Misstänkt föremål, nytt förslag', 'backpack']].filter(x => rv < x[0])) {
+  if (rv < 18) { // rutinerna efter genomgången i december 2026. Första talet är versionen då rutinen byttes.
+    for (const [, rid, gammal, namn, ikon] of [[12, 'sjuk', GAMMAL_SJUK, 'Sjuk eller skadad, nytt förslag', 'heart-pulse'], [12, 'berus', GAMMAL_BERUS, 'Berusad eller påverkad, nytt förslag', 'beer'], [13, 'brand', GAMMAL_BRAND2, 'Brand eller rök, nytt förslag', 'flame'], [14, 'brak', GAMMAL_BRAK2, 'Bråk eller våld, nytt förslag', 'swords'], [15, 'pdv', GAMMAL_PDV2, 'Pågående dödligt våld, nytt förslag', 'siren'], [16, 'saknad', GAMMAL_SAKNAD2, 'Någon saknas, nytt förslag', 'user-search'], [16, 'barn', GAMMAL_BARN, 'Ensamt barn hittat, nytt förslag', 'baby'], [17, 'trangsel', GAMMAL_TRANGSEL, 'Trängsel, nytt förslag', 'users'], [17, 'foremal', GAMMAL_FOREMAL, 'Misstänkt föremål, nytt förslag', 'backpack'], [18, 'hot', GAMMAL_HOT, 'Hot eller bombhot, nytt förslag', 'bomb']].filter(x => rv < x[0])) {
       const ny = avtryck(t.rutiner.find(q => q.id === rid)), har = () => { const q = s.rutiner.find(q => q.id === rid); return !!q && avtryck(q) === ny; }; if (!har()) ersatt(rid, gammal, namn, ikon);
       /* Åtgärderna har bytt plats. Ett öppet ärende får därför bocka av på nytt, så att ingen bock hamnar på fel åtgärd. Loggen behålls. */
       /* Finns inte steget kvar börjar guiden om från första steget. */
