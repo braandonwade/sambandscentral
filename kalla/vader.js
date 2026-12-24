@@ -5,7 +5,7 @@
 
 /* Nivå 0 = inget att tänka på, 1 = håll koll, 2 = agera */
 const vGrans = () => { const g = +S.inst.vind; return g > 0 ? g : null; };
-const byNiva = by => { const g = vGrans(); by = +by || 0; return g ? (by >= g ? 2 : by >= g * .8 ? 1 : 0) : (by >= 20 ? 2 : by >= 14 ? 1 : 0); };
+const byNiva = by => { const g = vGrans(); by = +by || 0; return g ? (by >= g ? 2 : by >= g * .75 ? 1 : 0) : (by >= 20 ? 2 : by >= 14 ? 1 : 0); };
 const regnNiva = mm => (mm = +mm || 0) >= 4 ? 2 : mm >= 1 ? 1 : 0;
 const askSym = s => s === 11 || s === 21;
 const askNiva = x => askSym(x.sym) || +x.ask >= 30 ? 2 : +x.ask >= 10 ? 1 : 0;
@@ -133,7 +133,7 @@ function vVader() {
   <div class="vtopp">${nuKort}${askKort}${rutKort}</div>
   ${fram.length > 2 ? `<section class="vdiagram"><h2>De närmaste ${fram.length} timmarna</h2><p class="tips vfork"><span class="f1">Håll koll</span><span class="f2">Agera</span><span class="fp">Programtid</span> Pilarna visar vart vinden blåser.</p>${vDiagram(fram, nu)}</section>` : `<p class="ing">${vaderText()}</p>`}
   ${d.length ? `<div class="vkorten">${vDagkort(d, nu)}</div><details class="vtimme"><summary>Timme för timme</summary>${vTabell(fram)}</details>` : ''}
-  <p class="tips">Prognosen gäller evenemangsområdet. Gul färg: byar över 80 procent av vindgränsen, minst 1 mm regn i timmen eller viss åskrisk. Röd färg: över vindgränsen, minst 4 mm i timmen eller åska i prognosen.</p></div>`;
+  <p class="tips">Prognosen gäller evenemangsområdet. Gul färg: byar över 75 procent av vindgränsen, minst 1 mm regn i timmen eller viss åskrisk. Röd färg: över vindgränsen, minst 4 mm i timmen eller åska i prognosen.</p></div>`;
 }
 const vTabell = l => `<table class="vtab"><thead><tr><th>Tid</th><th>Väder</th><th class="h">Temp</th><th>Vind, m/s</th><th>Byar</th><th>Nederbörd</th><th>Åskrisk</th></tr></thead><tbody>${l.map(x => `<tr class="${x.t <= Date.now() && Date.now() < x.t + TIM ? 'vnu' : ''}"><td>${klDag(x.t)}</td><td>${vIkon(x.sym, x.t, 'liten')} ${esc(SYM[x.sym] || '')}</td><td class="h">${isFinite(x.temp) ? Math.round(x.temp) + '°' : ''}</td><td>${vPil(x.rikt)} ${isFinite(x.v) ? Math.round(x.v) : ''}</td><td class="n${byNiva(x.by)}">${isFinite(x.by) ? Math.round(x.by) : ''}</td><td class="n${regnNiva(x.mm)}">${+x.mm >= .1 ? mmTxt(x.mm) + ' mm' : ''}</td><td class="n${askNiva(x)}">${isFinite(x.ask) && x.ask !== null ? Math.round(x.ask) + ' %' : askSym(x.sym) ? 'Åska' : ''}</td></tr>`).join('')}</tbody></table>`;
 
