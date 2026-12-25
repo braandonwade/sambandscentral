@@ -10,10 +10,7 @@ const regnNiva = mm => (mm = +mm || 0) >= 4 ? 2 : mm >= 1 ? 1 : 0;
 const askSym = s => s === 11 || s === 21;
 const askNiva = x => askSym(x.sym) || +x.ask >= 30 ? 2 : +x.ask >= 10 ? 1 : 0;
 const vNiva = x => Math.max(byNiva(x.by), regnNiva(x.mm), askNiva(x));
-const ASKLAGE = [['Ingen åska inom 30 km', 'Ingen åska'], ['Åska 20–30 km bort', '20–30 km'], ['Åska 10–20 km bort', '10–20 km'], ['Åska inom 10 km', 'Inom 10 km'], ['Åska över området', 'Över området']];
-const ASKSTEG = ['aska', 'mattlig', 'betydande', 'hog', 'akut'];
 const BLIXT = '<svg class="vblixt" viewBox="0 0 16 20" aria-hidden="true"><path d="M10 1L2 11h5l-2 8 9-11H9l2-7z"/></svg>';
-const askNu = () => S.aska?.niva ? S.aska : null;
 
 /* Vädersymbol som bild. Natt mellan solnedgång och klockan fyra ger måne i stället för sol. */
 function vIkon(sym, t, kl_ = '') {
@@ -43,17 +40,16 @@ const timmar = () => (data('smhi') || []).filter(x => isFinite(x.t)).sort((a, b)
 
 /* ---------- Översikten ---------- */
 function vadKort(nu) {
-  const d = timmar(), v = d.find(x => x.t > nu - TIM), ask = askNu();
+  const d = timmar(), v = d.find(x => x.t > nu - TIM);
   /* SMHI:s varningar visas redan i larmraden under bandet, så här visas bara åskläget */
-  const chip = [ask ? `<span class="vchip a${ask.niva}">${BLIXT}${ASKLAGE[ask.niva][1]}<small>${ask.tid ? kl(ms(ask.tid)) : ''}</small></span>` : ''].join('');
-  if (!v || !farsk('smhi')) return `<a class="vad" href="#vader"><span>${vaderText()}</span>${chip}<small class="vprog">Väder ›</small></a>`;
+  if (!v || !farsk('smhi')) return `<a class="vad" href="#vader"><span>${vaderText()}</span><small class="vprog">Väder ›</small></a>`;
   const sex = d.filter(x => x.t >= v.t).slice(0, 6), maxby = Math.max(...sex.map(x => +x.by || 0)), nb = byNiva(maxby);
-  const askPrognos = !ask && sex.find(x => askNiva(x) === 2);
+  const askPrognos = sex.find(x => askNiva(x) === 2);
   return `<a class="vad vbild" href="#vader" title="Väder för evenemangsområdet. Klicka för prognos.">
   <span class="vnu">${vIkon(v.sym, v.t)}<b>${Math.round(v.temp)}°</b></span>
   <span class="vvind n${nb}">${vPil(v.rikt)}<span><b>${Math.round(maxby)}</b><small>byar m/s<br>${Math.round(v.v)} m/s ${vFran(v.rikt)}</small></span></span>
   <span class="v6" aria-label="Kommande sex timmar">${sex.map(x => `<span class="vc n${vNiva(x)}" title="${kl(x.t)}: ${esc(SYM[x.sym] || '')}, byar ${Math.round(x.by)} m/s${+x.mm >= .1 ? ', ' + mmTxt(x.mm) + ' mm' : ''}"><small>${p2(new Date(x.t).getHours())}</small>${vIkon(x.sym, x.t)}<i class="vr" style="--h:${Math.min(1, (+x.mm || 0) / 4)}"></i><em class="b${byNiva(x.by)}">${Math.round(x.by)}</em></span>`).join('')}</span>
-  ${chip}${askPrognos ? `<span class="vchip a2">${BLIXT}Åskrisk ${kl(askPrognos.t)}</span>` : ''}</a>`;
+  ${askPrognos ? `<span class="vchip a2">${BLIXT}Åskrisk ${kl(askPrognos.t)}</span>` : ''}</a>`;
 }
 
 /* Väderraden i schemat, en ruta per timme */
@@ -115,22 +111,19 @@ function vDagkort(d, nu) {
 }
 
 function vVader() {
-  const d = timmar(), nu = Date.now(), varn = varnNu(), v = d.find(x => x.t > nu - TIM), ask = askNu(), g = vGrans();
+  const d = timmar(), nu = Date.now(), varn = varnNu(), v = d.find(x => x.t > nu - TIM), g = vGrans();
   const fram = d.filter(x => x.t > nu - TIM).slice(0, 36);
   const sex = fram.slice(0, 6), byMax = sex.length ? Math.max(...sex.map(x => +x.by || 0)) : 0, askP = fram.slice(0, 12).find(x => askNiva(x) === 2), regnP = fram.slice(0, 6).find(x => regnNiva(x.mm) === 2), varm = fram.slice(0, 12).some(x => x.temp >= 27);
   const nuKort = v ? `<section class="vpanel vnukort"><h2>Just nu</h2><div class="vkrad">${vIkon(v.sym, v.t, 'stor')}<p class="vkt"><b>${Math.round(v.temp)}°</b><span>${esc(SYM[v.sym] || '')}</span></p></div>
     <div class="vvind stor n${byNiva(byMax)}">${vPil(v.rikt)}<p><b>${Math.round(v.v)} m/s</b> ${vFran(v.rikt)}<br>Byar nu ${Math.round(v.by)} m/s, högst ${Math.round(byMax)} m/s närmaste sex timmarna</p></div>
     <p class="vnurad">${+v.mm >= .1 ? `Regn ${mmTxt(v.mm)} mm den här timmen.` : 'Uppehåll den här timmen.'}</p></section>` : '';
-  const askKort = `<section class="vpanel"><h2>Åskläge</h2><p class="tips">Avståndet finns inte i SMHI:s öppna data. Ange det från blixtkartan eller från personalen. Det loggas i loggboken.</p>
-    <div class="askval" role="group" aria-label="Åskläge">${ASKLAGE.map(([t, k], i) => `<button class="a${i}" data-aska="${i}" aria-pressed="${(S.aska?.niva || 0) === i}" title="${t}">${k}</button>`).join('')}</div>
-    <p class="tips">${ask ? `Angivet ${klDag(ms(ask.tid))}${ask.niva >= 3 ? '. Håll området stängt tills det har gått 30 minuter efter sista knallen.' : ''}` : askP ? `SMHI:s prognos visar åskrisk från ${kl(askP.t)}.` : ''}</p></section>`;
-  const rut = [['aska', 'Åska', ask?.niva >= 1 || askP], ['vind', 'Vind', byNiva(byMax) >= 1], ['regn', 'Skyfall', regnP], ['varme', 'Värme', varm]];
-  const rutKort = `<section class="vpanel"><h2>Starta väderrutinen</h2><p class="tips">Skapar ett ärende och går direkt till rätt steg.${ask ? ` Åska startar på nivån ${ASKLAGE[ask.niva][1].toLowerCase()}.` : ''}</p>
+  const rut = [['aska', 'Åska', askP], ['vind', 'Vind', byNiva(byMax) >= 1], ['regn', 'Skyfall', regnP], ['varme', 'Värme', varm]];
+  const rutKort = `<section class="vpanel"><h2>Starta väderrutinen</h2><p class="tips">Skapar ett ärende och går direkt till rätt steg. Vid åska frågar rutinen efter avståndet.</p>
     <div class="vrut">${rut.map(([k, t, ak]) => `<button class="btn ${ak ? 'pri' : ''}" data-vstart="${k}">${t}</button>`).join('')}</div>
     <p class="tips">${g ? `Vindgräns ${g} m/s.` : 'Ingen vindgräns är inlagd. Färgerna utgår från 14 och 20 m/s i byarna tills du lägger in gränsen.'} <a href="#installningar/evenemanget">Ändra under Inställningar</a></p></section>`;
   return `<div class="inre vsida"><header class="topp2"><h1>Väder</h1><span class="tips">${live.smhi?.ok ? `Från SMHI, hämtat ${klDag(live.smhi.ok)}` : ''}</span><button class="btn" data-hamta>Hämta nu</button></header>
   ${varn.map(w => `<div class="varn ljus v${{ YELLOW: 1, ORANGE: 2, RED: 3 }[w.niva] || 1}"><b>${{ YELLOW: 'Gul', ORANGE: 'Orange', RED: 'Röd' }[w.niva] || ''} varning från SMHI: ${esc(w.hand)}</b><p>${esc(w.nsv || '')}, från ${klDag(w.fran)}${w.till ? ` till ${klDag(w.till)}` : ''}</p></div>`).join('')}
-  <div class="vtopp">${nuKort}${askKort}${rutKort}</div>
+  <div class="vtopp">${nuKort}${rutKort}</div>
   ${fram.length > 2 ? `<section class="vdiagram"><h2>De närmaste ${fram.length} timmarna</h2><p class="tips vfork"><span class="f1">Håll koll</span><span class="f2">Agera</span><span class="fp">Programtid</span> Pilarna visar vart vinden blåser.</p>${vDiagram(fram, nu)}</section>` : `<p class="ing">${vaderText()}</p>`}
   ${d.length ? `<div class="vkorten">${vDagkort(d, nu)}</div><details class="vtimme"><summary>Timme för timme</summary>${vTabell(fram)}</details>` : ''}
   <p class="tips">Prognosen gäller evenemangsområdet. Gul färg: byar över 75 procent av vindgränsen, minst 1 mm regn i timmen eller viss åskrisk. Röd färg: över vindgränsen, minst 4 mm i timmen eller åska i prognosen.</p></div>`;
@@ -139,14 +132,11 @@ const vTabell = l => `<table class="vtab"><thead><tr><th>Tid</th><th>Väder</th>
 
 /* Starta väderrutinen på rätt steg: svaren ges i tur och ordning så att vägen dit syns i ärendets logg */
 function vaderRutin(k) {
-  const vag = k === 'aska' ? ['aska', ...(S.aska?.niva ? [ASKSTEG[S.aska.niva]] : [])] : [k];
+  const vag = [k];
   const a = skapa('vader', '', { aska: 'Åska', vind: 'Kraftig vind', regn: 'Skyfall', varme: 'Värme' }[k] || 'Väder', 'Annat');
   for (const t of vag) { const n = steget(a.guide), i = n ? n.a.findIndex(x => x[1] === t) : -1; if (i < 0) break; svara(a.guide, i, a); }
   spara(); ga('arende/' + a.id);
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-aska],[data-vstart]'); if (!b) return;
-  if (b.dataset.vstart) return vaderRutin(b.dataset.vstart);
-  const n = +b.dataset.aska; if ((S.aska?.niva || 0) === n) return;
-  S.aska = { niva: n, tid: iso() }; loggPost(`Åskläge: ${ASKLAGE[n][0].toLowerCase()}`); spara(); rita(); toast(`Åskläget är ändrat och loggat: ${ASKLAGE[n][0].toLowerCase()}.`);
+  const b = e.target.closest('[data-vstart]'); if (b) vaderRutin(b.dataset.vstart);
 });

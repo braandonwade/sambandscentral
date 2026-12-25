@@ -11,10 +11,10 @@
 <!-- Sidan får bara kontakta de öppna datakällorna nedan. Inmatade uppgifter lämnar aldrig datorn. -->
 <script>
 /* Spärren gäller när sidan öppnas direkt. I en förhandsvisning lägger visningen in egen kod, som spärren annars stoppar. */
-if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-BEimF4ok34oyyZVT86I+DUv4SCSTsjojx37pHR0lknI=\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
+if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-/6jVvCnLRs8GL3Wg8jnCJ7yzvFacFP6VgPPfNi7ydR4=\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-25 23.18'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-26 00.40'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -391,8 +391,7 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .vc .vr{position:absolute;left:0;bottom:0;width:.3rem;height:calc(var(--h) * 100%);background:#3aa0e6;pointer-events:none}
 .vc.n1{box-shadow:inset 0 -.28rem 0 var(--gulk)}.vc.n2{box-shadow:inset 0 -.28rem 0 var(--rod)}.vc em.b1{background:var(--gulk);color:var(--ink)}.vc em.b2{background:var(--rod);color:#fff}
 .vchip{display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .6rem;border-radius:1rem;font-size:1rem;font-weight:600;white-space:nowrap;background:var(--gulk);color:var(--ink)}
-.vchip small{font-weight:400;opacity:.8}.vchip.v2,.vchip.a3{background:var(--org)}.vchip.v3,.vchip.a4{background:var(--rod);color:#fff}.vchip.a1{background:var(--ice)}.vchip.a2{background:var(--gulk)}
-.halv .v6 .vc{width:2.4rem}.halv .vc:nth-child(n+5){display:none}.halv .vbild{gap:.7rem}.halv .vvind b{font-size:1.9rem}.halv .vvind small{display:none}
+.vchip small{font-weight:400;opacity:.8}.vchip.v2{background:var(--org)}.vchip.v3{background:var(--rod);color:#fff}.halv .v6 .vc{width:2.4rem}.halv .vc:nth-child(n+5){display:none}.halv .vbild{gap:.7rem}.halv .vvind b{font-size:1.9rem}.halv .vvind small{display:none}
 .dvanster .v6{display:none}.smal .v6{display:none}
 /* Väderraden i schemat */
 .vbana{background:none}.vt{position:absolute;top:.1rem;bottom:.1rem;display:flex;align-items:center;gap:.3rem;padding:0 .35rem;color:#fff;text-decoration:none;border-left:1px solid var(--b2);font-size:.9rem;white-space:nowrap;overflow:hidden}
@@ -405,9 +404,6 @@ a.vad{color:inherit;text-decoration:none;border-radius:.2rem;padding:.2rem .5rem
 .vkrad{display:flex;align-items:center;gap:.8rem}.vkt{display:flex;flex-direction:column}.vkt b{font-size:2.5rem;line-height:1;letter-spacing:-.02em}.vkt span{font-size:1rem}
 .vpanel .vvind{background:var(--ice);color:var(--ink)}.vpanel .vvind.n1{background:var(--gulk)}.vpanel .vvind.n2{background:var(--rod);color:#fff}.vvind.stor .vpil{width:2.6rem;height:2.6rem}.vvind.stor b{font-size:1.35rem}.vvind p{font-size:1rem}
 .vsida :is(.vik,.vg) .ic{fill:#e7eef6}.vsida :is(.vik,.vg) .isn{fill:#e7eef6}
-.askval{display:flex;flex-wrap:wrap;gap:.35rem}.askval button{flex:1 1 auto;text-align:center;white-space:nowrap;padding:.55rem .7rem;border:1px solid #c5d5e5;border-radius:.3rem;background:#fff;font-weight:500}
-.askval button:hover{background:var(--ice)}.askval button[aria-pressed=true]{font-weight:700;border-color:var(--ink);box-shadow:inset 0 -.3rem 0 var(--ink)}
-.askval .a1[aria-pressed=true]{background:var(--ice)}.askval .a2[aria-pressed=true]{background:var(--gulk)}.askval .a3[aria-pressed=true]{background:var(--org)}.askval .a4[aria-pressed=true]{background:var(--rod);color:#fff}
 .vrut{display:flex;flex-wrap:wrap;gap:.5rem}
 .vdiagram{margin-bottom:1.4rem}.vdiag{width:100%;height:auto;display:block;margin-top:.4rem;font-family:inherit}
 .vdiag text{font-size:16px;fill:var(--ink)}.vdiag .flbl{font-weight:700;font-size:16px}.vdiag .hlbl,.vdiag .dygnlbl{font-size:16px;fill:#4d6a8c}.vdiag .dygnlbl{font-weight:700;fill:var(--ink)}
@@ -657,8 +653,7 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .bred .inre:has(.arlista),.bred .inre.schema{max-width:78rem}
 .bred .ins{max-width:96rem;columns:2;column-gap:4.5rem}.bred .ins .block{break-inside:avoid}.bred .ins .kopstatus{column-span:all}
 /* Vädersidan på halv skärm */
-.halv .vtopp{grid-template-columns:1fr 1fr}.halv .vtopp>:last-child{grid-column:1/-1}
-/* Mobil */
+.halv .vtopp{grid-template-columns:1fr 1fr}/* Mobil */
 .smal .rad{align-items:stretch}.smal .ur{font-size:1.9rem;min-width:0;padding:.6rem .4rem .6rem 1rem}.smal .nytt{font-size:1rem;padding:0 .8rem}.smal .opknapp{margin:.45rem .4rem}
 .smal .ar b,.smal .ar small{white-space:normal;overflow:visible}.smal .vad{flex-wrap:wrap;gap:.6rem .8rem}
 .smal .prog>header{flex-wrap:wrap}.smal .prog>header>span:not(.tlnav){display:none}.smal .prog .tlnav{order:3}.smal .namn{font-size:.9rem;overflow-wrap:anywhere}
@@ -696,23 +691,12 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .ovtar{margin-top:2rem;background:var(--gul);padding:1rem 1.2rem}.ovtar h2{margin-top:0}.ovform{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}.ovform input{font-size:1.35rem;text-transform:uppercase;letter-spacing:.08em;width:9rem;display:block;margin-top:.2rem}
 .ovl .lgbok li.ovs{grid-template-columns:5rem minmax(0,1fr)}.ovans{display:inline-block;margin-left:.7rem;font-size:.9rem;background:var(--ice);padding:0 .4rem}
 
-/* ---------- Siffror i jämn bredd, roller, exempelrand och mörkt läge ---------- */
+/* ---------- Siffror i jämn bredd, roller och exempelrand ---------- */
 time,.nr,.ur,.tjtel,.stid{font-variant-numeric:tabular-nums}
 .tj{grid-template-columns:minmax(0,1fr) auto 5.2rem}.tj small{font-size:.9rem}.tjtel{white-space:nowrap;font-size:1rem}
 .tj em{background:none;border:1px solid var(--b3);font-size:.9rem;font-weight:500;text-align:center;padding:0 .3rem}.tj em.tom{border:0}
 body.exempelvy #rad::after{content:"Exempeldata visas, inte skarpt läge";display:block;text-align:center;font-weight:700;color:#00265a;padding:.2rem;background:repeating-linear-gradient(-45deg,#fac6cb 0 16px,#f3a9b2 16px 32px)}
-body.natt{background:#081a33;color:#e3edf7}
-.natt body,.natt nav a[aria-current],.natt nav em,.natt .nytt:hover,.natt .knapp,.natt .nu,.natt .nu::before,.natt .arenden,.natt .ar,.natt .btn,.natt .btn:hover,.natt input,.natt select,.natt textarea,.natt .nyar,.natt .vanster,.natt .atgrad,.natt .koppla,.natt .skicka button,.natt .svar .ljus,.natt kbd,.natt .statusval button,.natt .folj,.natt .kvar .atgrad,.natt .step button,.natt .step button:hover:enabled,.natt .filter button,.natt .arlista .ar,.natt .steg,.natt .ikoner button,.natt .duk,.natt .kort,.natt .ka :is(textarea,.natt input):is(:hover,.natt :focus),.natt .fr:is(:hover,.natt :focus),.natt .upp textarea:is(:hover,.natt :focus),.natt .svr option,.natt .svr optgroup,.natt .lnk,.natt .kort .rubr,.natt .kort .rubr:is(:hover,.natt :focus),.natt .omenyl,.natt .omenyl button:hover,.natt .oinfo,.natt .orgpanel,.natt .ostodl,.natt .runimp,.natt .runtab,.natt body.skriv,.natt .opruta,.natt .dagflik,.natt .dagflik button,.natt .dagflik button:hover:not([aria-pressed=true]),.natt .schhuvud:hover,.natt .schrad.soppen,.natt .schform,.natt .kv,.natt .schtom,.natt .filst.f-ingen:hover,.natt .filst.f-behorighet:hover,.natt .rlank:hover,.natt .rand:hover,.natt .olista tr.vald td,.natt .underflik a:hover,.natt .underflik a[aria-current],.natt .platsval button,.natt .platsval button:hover,.natt .utkort,.natt .uthuv:hover,.natt .uttext .fylls,.natt .vtab tr.vnu td,.natt .rptal,.natt .inkort,.natt .vchip.a1,.natt .vpanel .vvind,.natt .askval button,.natt .askval button:hover,.natt .askval .a1[aria-pressed=true],.natt /* Knappar på rutan */
-.oknapp,.natt .ospoke,.natt .ozon,.natt .otoppzon,.natt .otopp .ozoom .ozv[aria-pressed=true],.natt .ovem,.natt /* Ny version och säkerhetskopior */
-.nyver,.natt .kopfel,.natt .kopstatus,.natt /* Dagar som rubriker i ärendelistan och loggboken */
-.dagrub,.natt .ftal,.natt .flinje i::after,.natt /* Sambandsplanen */
-.sblage,.natt .sbt thead th,.natt .sbt tbody th,.natt .sbt tbody th button:hover,.natt .sbt i.l,.natt .sbforkl i.l,.natt .sbt .sbtfn.ok,.natt .sbt tr.sd th,.natt .sbpanel,.natt .orgflik button:hover,.natt .orgflik button[aria-current],.natt .ansvar,.natt .ovar:hover,.natt .ovans{background:#0f2b4f;color:#e3edf7}
-.natt .arenden>header span,.natt .arenden .tom,.natt dialog,.natt .svr>button:hover:enabled,.natt .ovar{color:#e3edf7}
-.natt input,.natt select,.natt textarea{background:#0f2b4f;color:#e3edf7;border-color:#3a6aa8}
-.natt .nytt{background:var(--gul);color:#00265a}.natt .nytt:hover{background:#fff}
-.natt .btn,.natt .knapp,.natt button.btn{border:1px solid #4f7fb8}.natt nav em{background:var(--ice2);color:#00265a}.natt nav em.sen{background:var(--gulk);color:#00265a}
-.natt .nu,.natt .nu::before{background:#fff;color:#00265a}
-.natt .ar.sen .st small,.natt .hp2.sen small,.natt .folj.sen{color:#00265a}
+.vchip.a2{background:var(--gulk)}
 </style>
 </head>
 <body>
@@ -720,7 +704,7 @@ body.natt{background:#081a33;color:#e3edf7}
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-25 23.18';
+const VERSION = '2026-12-26 00.40';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -972,13 +956,12 @@ const num = v => { const n = parseFloat(String(v ?? '').replace(/\s/g, '').repla
 const hel = v => Math.max(0, Math.round(num(v) || 0)), tal = n => Math.round(n).toLocaleString('sv-SE');
 
 const KLASS = { '': 'Ej klassad', gron: 'Grön', gul: 'Gul', org: 'Orange', rod: 'Röd' };
-const LAGEN = ['Normalläge', 'Förhöjt läge', 'Allvarligt läge'];
 const STATUS = ['Ny', 'Pågår', 'Väntar', 'Avslutat'], PRIO = ['Låg', 'Medel', 'Hög'];
 const ANMALT = ['', 'Radio', 'Telefon', 'På plats', 'Polisen', 'Annat'];
 
 function tomt() {
   return { v: 3, rv: 26, exempel: false, lage: 0, lageText: '', medd: '', meddTid: '', nr: 1,
-    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, vind: '', hallpam: 10, morkt: 'auto', platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
+    inst: { namn: 'Västerås Cityfestival', start: '', dagar: 3, lat: 59.61, lon: 16.5448, paminn: 15, vind: '', hallpam: 10, platser: { ...Object.fromEntries(PLATSER.map(p => [p, ''])), 'farliga platser i området': 'Svartån' }, snabbplatser: [] },
     scener: [], spel: [], hall: [], arenden: [], utkast: [], logg: [], aska: { niva: 0, tid: '' }, utrop: GRUNDUTROP(), scenarier: GRUNDSCEN(), ovning: null, resurser: [], org: grundOrg(), talgrupper: nyaTalgrupper(), op: { ini: '', sedan: '' }, pass: [], rutiner: GRUNDRUTINER().map(r => ({ fast: '', ...r, steg: r.steg.map(n => ({ rub: STEGNAMN[r.id]?.[n.id] || '', h: '', g: [], s: '', p: '', r: [], t: '', ...n, gi: (n.g || []).map((_, i) => (r.gp || '') + i) })) })) };
 }
 const avtryck = r => { let h = 5381; for (const c of JSON.stringify([r.namn, r.steg.map(n => [n.id, n.f || '', n.h || '', n.g, n.s || '', n.p || '', n.r, String(n.t || ''), n.a])])) h = (h * 33 ^ c.charCodeAt(0)) >>> 0; return h; };
@@ -1868,12 +1851,8 @@ $('#sida').addEventListener('change', async e => {
 
 /* ---------- Drift: operatörspass, sparning till fil, lagring, skärm och installation ---------- */
 
-/* Mörkt läge efter solnedgång, och en rand när exempeldata visas. Körs varje gång klockan i menyn ritas. */
-function skarmLage() {
-  const nu = Date.now(), m = S.inst.morkt || 'auto', sol = solned(nu), h = new Date(nu).getHours();
-  document.body.classList.toggle('natt', m === 'pa' || (m === 'auto' && (h < 5 || (!!sol && nu >= sol))));
-  document.body.classList.toggle('exempelvy', !!S.exempel);
-}
+/* En rand när exempeldata visas. Körs varje gång klockan i menyn ritas. */
+function skarmLage() { document.body.classList.toggle('exempelvy', !!S.exempel); }
 
 /* Operatörspass. Initialerna följer med varje loggrad. */
 function startaPass(ini, ovl) {
@@ -2339,10 +2318,7 @@ const regnNiva = mm => (mm = +mm || 0) >= 4 ? 2 : mm >= 1 ? 1 : 0;
 const askSym = s => s === 11 || s === 21;
 const askNiva = x => askSym(x.sym) || +x.ask >= 30 ? 2 : +x.ask >= 10 ? 1 : 0;
 const vNiva = x => Math.max(byNiva(x.by), regnNiva(x.mm), askNiva(x));
-const ASKLAGE = [['Ingen åska inom 30 km', 'Ingen åska'], ['Åska 20–30 km bort', '20–30 km'], ['Åska 10–20 km bort', '10–20 km'], ['Åska inom 10 km', 'Inom 10 km'], ['Åska över området', 'Över området']];
-const ASKSTEG = ['aska', 'mattlig', 'betydande', 'hog', 'akut'];
 const BLIXT = '<svg class="vblixt" viewBox="0 0 16 20" aria-hidden="true"><path d="M10 1L2 11h5l-2 8 9-11H9l2-7z"/></svg>';
-const askNu = () => S.aska?.niva ? S.aska : null;
 
 /* Vädersymbol som bild. Natt mellan solnedgång och klockan fyra ger måne i stället för sol. */
 function vIkon(sym, t, kl_ = '') {
@@ -2372,17 +2348,16 @@ const timmar = () => (data('smhi') || []).filter(x => isFinite(x.t)).sort((a, b)
 
 /* ---------- Översikten ---------- */
 function vadKort(nu) {
-  const d = timmar(), v = d.find(x => x.t > nu - TIM), ask = askNu();
+  const d = timmar(), v = d.find(x => x.t > nu - TIM);
   /* SMHI:s varningar visas redan i larmraden under bandet, så här visas bara åskläget */
-  const chip = [ask ? `<span class="vchip a${ask.niva}">${BLIXT}${ASKLAGE[ask.niva][1]}<small>${ask.tid ? kl(ms(ask.tid)) : ''}</small></span>` : ''].join('');
-  if (!v || !farsk('smhi')) return `<a class="vad" href="#vader"><span>${vaderText()}</span>${chip}<small class="vprog">Väder ›</small></a>`;
+  if (!v || !farsk('smhi')) return `<a class="vad" href="#vader"><span>${vaderText()}</span><small class="vprog">Väder ›</small></a>`;
   const sex = d.filter(x => x.t >= v.t).slice(0, 6), maxby = Math.max(...sex.map(x => +x.by || 0)), nb = byNiva(maxby);
-  const askPrognos = !ask && sex.find(x => askNiva(x) === 2);
+  const askPrognos = sex.find(x => askNiva(x) === 2);
   return `<a class="vad vbild" href="#vader" title="Väder för evenemangsområdet. Klicka för prognos.">
   <span class="vnu">${vIkon(v.sym, v.t)}<b>${Math.round(v.temp)}°</b></span>
   <span class="vvind n${nb}">${vPil(v.rikt)}<span><b>${Math.round(maxby)}</b><small>byar m/s<br>${Math.round(v.v)} m/s ${vFran(v.rikt)}</small></span></span>
   <span class="v6" aria-label="Kommande sex timmar">${sex.map(x => `<span class="vc n${vNiva(x)}" title="${kl(x.t)}: ${esc(SYM[x.sym] || '')}, byar ${Math.round(x.by)} m/s${+x.mm >= .1 ? ', ' + mmTxt(x.mm) + ' mm' : ''}"><small>${p2(new Date(x.t).getHours())}</small>${vIkon(x.sym, x.t)}<i class="vr" style="--h:${Math.min(1, (+x.mm || 0) / 4)}"></i><em class="b${byNiva(x.by)}">${Math.round(x.by)}</em></span>`).join('')}</span>
-  ${chip}${askPrognos ? `<span class="vchip a2">${BLIXT}Åskrisk ${kl(askPrognos.t)}</span>` : ''}</a>`;
+  ${askPrognos ? `<span class="vchip a2">${BLIXT}Åskrisk ${kl(askPrognos.t)}</span>` : ''}</a>`;
 }
 
 /* Väderraden i schemat, en ruta per timme */
@@ -2444,22 +2419,19 @@ function vDagkort(d, nu) {
 }
 
 function vVader() {
-  const d = timmar(), nu = Date.now(), varn = varnNu(), v = d.find(x => x.t > nu - TIM), ask = askNu(), g = vGrans();
+  const d = timmar(), nu = Date.now(), varn = varnNu(), v = d.find(x => x.t > nu - TIM), g = vGrans();
   const fram = d.filter(x => x.t > nu - TIM).slice(0, 36);
   const sex = fram.slice(0, 6), byMax = sex.length ? Math.max(...sex.map(x => +x.by || 0)) : 0, askP = fram.slice(0, 12).find(x => askNiva(x) === 2), regnP = fram.slice(0, 6).find(x => regnNiva(x.mm) === 2), varm = fram.slice(0, 12).some(x => x.temp >= 27);
   const nuKort = v ? `<section class="vpanel vnukort"><h2>Just nu</h2><div class="vkrad">${vIkon(v.sym, v.t, 'stor')}<p class="vkt"><b>${Math.round(v.temp)}°</b><span>${esc(SYM[v.sym] || '')}</span></p></div>
     <div class="vvind stor n${byNiva(byMax)}">${vPil(v.rikt)}<p><b>${Math.round(v.v)} m/s</b> ${vFran(v.rikt)}<br>Byar nu ${Math.round(v.by)} m/s, högst ${Math.round(byMax)} m/s närmaste sex timmarna</p></div>
     <p class="vnurad">${+v.mm >= .1 ? `Regn ${mmTxt(v.mm)} mm den här timmen.` : 'Uppehåll den här timmen.'}</p></section>` : '';
-  const askKort = `<section class="vpanel"><h2>Åskläge</h2><p class="tips">Avståndet finns inte i SMHI:s öppna data. Ange det från blixtkartan eller från personalen. Det loggas i loggboken.</p>
-    <div class="askval" role="group" aria-label="Åskläge">${ASKLAGE.map(([t, k], i) => `<button class="a${i}" data-aska="${i}" aria-pressed="${(S.aska?.niva || 0) === i}" title="${t}">${k}</button>`).join('')}</div>
-    <p class="tips">${ask ? `Angivet ${klDag(ms(ask.tid))}${ask.niva >= 3 ? '. Håll området stängt tills det har gått 30 minuter efter sista knallen.' : ''}` : askP ? `SMHI:s prognos visar åskrisk från ${kl(askP.t)}.` : ''}</p></section>`;
-  const rut = [['aska', 'Åska', ask?.niva >= 1 || askP], ['vind', 'Vind', byNiva(byMax) >= 1], ['regn', 'Skyfall', regnP], ['varme', 'Värme', varm]];
-  const rutKort = `<section class="vpanel"><h2>Starta väderrutinen</h2><p class="tips">Skapar ett ärende och går direkt till rätt steg.${ask ? ` Åska startar på nivån ${ASKLAGE[ask.niva][1].toLowerCase()}.` : ''}</p>
+  const rut = [['aska', 'Åska', askP], ['vind', 'Vind', byNiva(byMax) >= 1], ['regn', 'Skyfall', regnP], ['varme', 'Värme', varm]];
+  const rutKort = `<section class="vpanel"><h2>Starta väderrutinen</h2><p class="tips">Skapar ett ärende och går direkt till rätt steg. Vid åska frågar rutinen efter avståndet.</p>
     <div class="vrut">${rut.map(([k, t, ak]) => `<button class="btn ${ak ? 'pri' : ''}" data-vstart="${k}">${t}</button>`).join('')}</div>
     <p class="tips">${g ? `Vindgräns ${g} m/s.` : 'Ingen vindgräns är inlagd. Färgerna utgår från 14 och 20 m/s i byarna tills du lägger in gränsen.'} <a href="#installningar/evenemanget">Ändra under Inställningar</a></p></section>`;
   return `<div class="inre vsida"><header class="topp2"><h1>Väder</h1><span class="tips">${live.smhi?.ok ? `Från SMHI, hämtat ${klDag(live.smhi.ok)}` : ''}</span><button class="btn" data-hamta>Hämta nu</button></header>
   ${varn.map(w => `<div class="varn ljus v${{ YELLOW: 1, ORANGE: 2, RED: 3 }[w.niva] || 1}"><b>${{ YELLOW: 'Gul', ORANGE: 'Orange', RED: 'Röd' }[w.niva] || ''} varning från SMHI: ${esc(w.hand)}</b><p>${esc(w.nsv || '')}, från ${klDag(w.fran)}${w.till ? ` till ${klDag(w.till)}` : ''}</p></div>`).join('')}
-  <div class="vtopp">${nuKort}${askKort}${rutKort}</div>
+  <div class="vtopp">${nuKort}${rutKort}</div>
   ${fram.length > 2 ? `<section class="vdiagram"><h2>De närmaste ${fram.length} timmarna</h2><p class="tips vfork"><span class="f1">Håll koll</span><span class="f2">Agera</span><span class="fp">Programtid</span> Pilarna visar vart vinden blåser.</p>${vDiagram(fram, nu)}</section>` : `<p class="ing">${vaderText()}</p>`}
   ${d.length ? `<div class="vkorten">${vDagkort(d, nu)}</div><details class="vtimme"><summary>Timme för timme</summary>${vTabell(fram)}</details>` : ''}
   <p class="tips">Prognosen gäller evenemangsområdet. Gul färg: byar över 75 procent av vindgränsen, minst 1 mm regn i timmen eller viss åskrisk. Röd färg: över vindgränsen, minst 4 mm i timmen eller åska i prognosen.</p></div>`;
@@ -2468,16 +2440,13 @@ const vTabell = l => `<table class="vtab"><thead><tr><th>Tid</th><th>Väder</th>
 
 /* Starta väderrutinen på rätt steg: svaren ges i tur och ordning så att vägen dit syns i ärendets logg */
 function vaderRutin(k) {
-  const vag = k === 'aska' ? ['aska', ...(S.aska?.niva ? [ASKSTEG[S.aska.niva]] : [])] : [k];
+  const vag = [k];
   const a = skapa('vader', '', { aska: 'Åska', vind: 'Kraftig vind', regn: 'Skyfall', varme: 'Värme' }[k] || 'Väder', 'Annat');
   for (const t of vag) { const n = steget(a.guide), i = n ? n.a.findIndex(x => x[1] === t) : -1; if (i < 0) break; svara(a.guide, i, a); }
   spara(); ga('arende/' + a.id);
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-aska],[data-vstart]'); if (!b) return;
-  if (b.dataset.vstart) return vaderRutin(b.dataset.vstart);
-  const n = +b.dataset.aska; if ((S.aska?.niva || 0) === n) return;
-  S.aska = { niva: n, tid: iso() }; loggPost(`Åskläge: ${ASKLAGE[n][0].toLowerCase()}`); spara(); rita(); toast(`Åskläget är ändrat och loggat: ${ASKLAGE[n][0].toLowerCase()}.`);
+  const b = e.target.closest('[data-vstart]'); if (b) vaderRutin(b.dataset.vstart);
 });
 
 /* ---------- Dagrapport och statistik ----------
@@ -2651,7 +2620,7 @@ $('#sida').addEventListener('change', e => { if (e.target.id === 'angrans') { an
 $('#sida').addEventListener('click', e => { if (e.target.closest?.('[data-anpdf]')) try { analysPdf(); } catch (x) { console.error(x); toast('Exporten misslyckades. Försök igen.'); } });
 
 /* ---------- Överlämning vid passbyte ----------
-   Det den som tar över behöver veta: läget, öppna ärenden och var de står, det som ska göras snart
+   Det den som tar över behöver veta: vädret, öppna ärenden och var de står, det som ska göras snart
    och det som har loggats under passet. Den nya operatören tar över med sina initialer, och bytet loggas. */
 const OV_FRAM = 60 * MIN; /* så långt fram visas att göra och uppföljningar. Att göra som inte är avbockat visas tre timmar bakåt. */
 function ovData() {
@@ -2663,16 +2632,16 @@ function ovData() {
   ].sort((x, y) => x.t - y.t);
   const logg = S.logg.filter(l => ms(l.tid) >= sedan).sort((x, y) => ms(x.tid) - ms(y.tid));
   const nya = S.arenden.filter(a => ms(a.oppnad) >= sedan).length, stangda = S.arenden.filter(a => a.stat === 'Avslutat' && ms(stangd(a)) >= sedan).length;
-  const v = farsk('smhi') ? timmar().find(x => x.t > nu - TIM) : null, ask = askNu();
-  const vader = [v ? `${Math.round(v.temp)} °C, vind ${Math.round(v.v)} m/s, byar ${Math.round(v.by)} m/s` : 'Väderdata saknas', ask ? `${ASKLAGE[ask.niva][0]}${ask.tid ? ', satt ' + kl(ms(ask.tid)) : ''}` : 'Ingen åska rapporterad', vGrans() ? `Vindgräns ${vGrans()} m/s` : ''].filter(Boolean);
-  return { nu, sedan, ini: S.op?.ini || '', ar, snart, logg, nya, stangda, vader, lage: LAGEN[S.lage] || LAGEN[0] };
+  const v = farsk('smhi') ? timmar().find(x => x.t > nu - TIM) : null;
+  const vader = [v ? `${Math.round(v.temp)} °C, vind ${Math.round(v.v)} m/s, byar ${Math.round(v.by)} m/s` : 'Väderdata saknas', vGrans() ? `Vindgräns ${vGrans()} m/s` : ''].filter(Boolean);
+  return { nu, sedan, ini: S.op?.ini || '', ar, snart, logg, nya, stangda, vader };
 }
 const ovArText = x => `${x.a.prio === 'Hög' ? 'Hög prioritet. ' : ''}${x.steg ? 'Steg: ' + x.steg + '. ' : ''}${x.a.folj ? `Följ upp ${kl(ms(x.a.folj))}` : `Senast ändrat för ${sedan(ms(x.a.upd))} sedan`}${x.sen ? ', försenad' : ''}.`;
 function vOverlamning() {
   const d = ovData();
   return `<div class="inre ovl"><header class="topp2"><h1>Överlämning</h1><button class="btn" data-ovpdf>Skriv ut</button></header>
   <p class="ing">${d.ini ? `Operatör ${esc(d.ini)} sedan ${kl(d.sedan)}.` : `Inget pass pågår. Visar det som har hänt sedan ${klDag(d.sedan)}.`} Gå igenom sidan tillsammans innan den nya operatören tar över.</p>
-  <section class="ovlage"><b>${esc(d.lage)}</b>${d.vader.map(x => `<span>${esc(x)}</span>`).join('')}</section>
+  <section class="ovlage"><b>Vädret</b>${d.vader.map(x => `<span>${esc(x)}</span>`).join('')}</section>
   <div class="rptalrad"><div class="rptal"><b>${d.ar.length}</b><span>öppna ärenden</span><small>${d.ar.filter(x => x.sen).length} försenade</small></div><div class="rptal"><b>${d.nya}</b><span>nya under passet</span><small>${d.stangda} avslutade</small></div><div class="rptal"><b>${d.logg.length}</b><span>${d.logg.length === 1 ? 'post' : 'poster'} i loggboken</span><small>under passet</small></div></div>
   <h2>Öppna ärenden</h2>${d.ar.length ? `<div class="ovlista">${d.ar.map(x => `<a class="ovar ${x.sen ? 'sen' : ''} ${x.a.prio === 'Hög' ? 'hog' : ''}" href="#arende/${x.a.id}"><span class="nr">${x.a.nr}</span><span><b>${esc(x.a.typ)}${x.a.plats ? ', ' + esc(x.a.plats) : ''}</b><small>${esc(ovArText(x))}</small></span><span class="st">${esc(x.a.stat)}</span></a>`).join('')}</div>` : '<p class="tips">Inga öppna ärenden.</p>'}
   <h2>Den närmaste timmen</h2>${d.snart.length ? `<ul class="logg lgbok">${d.snart.map(s => `<li class="ovs ${s.sen ? 'ovsen' : ''}"><time>${kl(s.t)}</time><span>${esc(s.text)}${s.sen ? ' (tiden har passerat)' : ''}${s.ansv ? `<small class="ovans">${esc(s.ansv)}</small>` : ''}</span></li>`).join('')}</ul>` : '<p class="tips">Inget att göra och inga uppföljningar den närmaste timmen.</p>'}
@@ -2682,7 +2651,7 @@ function vOverlamning() {
 function ovPdf() {
   const d = ovData(), rad = (t, a, x) => `<tr><td>${t}</td><td>${esc(a)}</td><td>${esc(x)}</td></tr>`;
   skrivUt(`<h1>Överlämning, ${esc(S.inst.namn)}</h1><p>Utskriven ${klDag(d.nu)}.${d.ini ? ` Operatör ${esc(d.ini)} sedan ${kl(d.sedan)}.` : ''}${S.ovning ? ' Övning.' : S.exempel ? ' Exempeldata.' : ''}</p>
-  <p>${esc([d.lage, ...d.vader].join('. '))}.</p><p>${d.ar.length} öppna ärenden, ${d.nya} nya och ${d.stangda} avslutade under passet.</p>
+  <p>${esc(d.vader.join('. '))}.</p><p>${d.ar.length} öppna ärenden, ${d.nya} nya och ${d.stangda} avslutade under passet.</p>
   <h2>Öppna ärenden</h2><table class="usum"><thead><tr><th>Nr</th><th>Ärende</th><th>Läge</th></tr></thead><tbody>${d.ar.map(x => rad(x.a.nr, `${x.a.typ}${x.a.plats ? ', ' + x.a.plats : ''}`, `${x.a.stat}. ${ovArText(x)}`)).join('') || '<tr><td colspan="3">Inga.</td></tr>'}</tbody></table>
   <h2>Den närmaste timmen</h2><table class="usum"><thead><tr><th>Tid</th><th>Ansvarig</th><th>Vad</th></tr></thead><tbody>${d.snart.map(s => rad(kl(s.t), s.ansv, s.text)).join('') || '<tr><td colspan="3">Inget.</td></tr>'}</tbody></table>
   <h2>Loggat under passet</h2><table class="usum"><thead><tr><th>Tid</th><th>Av</th><th>Händelse</th></tr></thead><tbody>${d.logg.map(l => rad(kl(ms(l.tid)), l.av || '', l.text)).join('') || '<tr><td colspan="3">Inget.</td></tr>'}</tbody></table>`, `overlamning-${stampel()}`);
@@ -3010,7 +2979,7 @@ const vaderText = () => live.smhi?.ok ? `Vädret är för gammalt.<br>Senast hä
 function vOversikt() {
   const nu = Date.now(), dag = S.inst.start ? Math.floor((new Date(lok(nu).slice(0, 10)) - new Date(S.inst.start)) / 864e5) + 1 : 0;
   const ar = sorterade(), hp = S.hall.filter(h => !h.klar && ms(h.tid) < nu + 14 * TIM).sort((a, b) => ms(a.tid) - ms(b.tid));
-  return `<section class="band" data-l="${S.lage}"><button class="lage" data-lage><b>${LAGEN[S.lage]}</b><span>${esc(S.lageText || S.inst.namn + (dag >= 1 && dag <= +S.inst.dagar ? `, dag ${dag} av ${S.inst.dagar}` : ''))}</span></button>
+  return `<section class="band" data-l="0"><button class="lage" data-lage title="Meddelande från staben"><b>${esc(S.inst.namn)}</b><span>${dag >= 1 && dag <= +S.inst.dagar ? `Dag ${dag} av ${S.inst.dagar}` : ''}</span></button>
   ${vadKort(nu)}</section>
   <div class="larm" role="status">${larm()}</div>
   <section class="falt prog"><header><h2>Schema</h2><span>Färgen visar artistanalysen, röd väntas dra mest publik</span>${tlNav()}<a class="knapp" href="#schema">Ändra schema</a></header><div class="tidram">${tidslinje(nu)}</div></section>
@@ -3148,7 +3117,7 @@ let insFlik = (() => { try { return localStorage.getItem('sambandsskarm-insflik'
 const saknasPlatser = () => PLATSER.filter(p => !S.inst.platser[p]).length, insAnt = () => { const n = saknasPlatser(); return n ? `${n} saknas` : ''; };
 const insRad = (rub, txt, k, enhet, attr) => `<label class="insrad"><span><b>${rub}</b><small>${txt}</small></span><span class="enh"><input data-i="${k}" value="${esc(S.inst[k])}" ${attr}>${enhet}</span></label>`;
 const INSVY = {
-  evenemanget: () => `${block('Namn och datum', '', `<div class="rutn"><label class="b3">Namn<input data-i="namn" value="${esc(S.inst.namn)}"></label><label class="b2">Första dagen<input data-i="start" type="date" value="${esc(S.inst.start)}"></label><label class="b1">Antal dagar<input data-i="dagar" type="number" min="1" value="${esc(S.inst.dagar)}"></label></div>`)}${block('Scener', 'Scenerna visas i den här ordningen i schemat och på översikten. Tar du bort en scen försvinner också dess spelningar.', tabell('scener'), 'scener')}${block('Påminnelser och gränser', '', insRad('Ärende utan uppföljning', 'Påminn när inget har hänt i ärendet på så här länge', 'paminn', 'min', 'type="number" min="1"') + insRad('Att göra', 'Börja blinka så här långt före', 'hallpam', 'min', 'type="number" min="0"') + insRad('Vindgräns för scener och tält', 'Vind i byarna. Står i leverantörens dokumentation', 'vind', 'm/s', 'inputmode="decimal"'))}${block('Skärmen', 'Mörkt läge bländar mindre i ett mörkt rum.', `<label class="b3">Mörkt läge<select data-i="morkt">${opt({ auto: 'Efter solnedgång', pa: 'Alltid', av: 'Aldrig' }, S.inst.morkt || 'auto')}</select></label>`)}`,
+  evenemanget: () => `${block('Namn och datum', '', `<div class="rutn"><label class="b3">Namn<input data-i="namn" value="${esc(S.inst.namn)}"></label><label class="b2">Första dagen<input data-i="start" type="date" value="${esc(S.inst.start)}"></label><label class="b1">Antal dagar<input data-i="dagar" type="number" min="1" value="${esc(S.inst.dagar)}"></label></div>`)}${block('Scener', 'Scenerna visas i den här ordningen i schemat och på översikten. Tar du bort en scen försvinner också dess spelningar.', tabell('scener'), 'scener')}${block('Påminnelser och gränser', '', insRad('Ärende utan uppföljning', 'Påminn när inget har hänt i ärendet på så här länge', 'paminn', 'min', 'type="number" min="1"') + insRad('Att göra', 'Börja blinka så här långt före', 'hallpam', 'min', 'type="number" min="0"') + insRad('Vindgräns för scener och tält', 'Vind i byarna. Står i leverantörens dokumentation', 'vind', 'm/s', 'inputmode="decimal"'))}`,
   platser: () => `${block('Platser och avstånd i rutinerna', 'Guiden skriver ut uppgifterna i åtgärderna. Det som saknas markeras med gult.', `<div class="rutn">${PLATSER.map(p => `<label class="b3">${p[0].toUpperCase() + p.slice(1)}<input data-pl="${p}" value="${esc(S.inst.platser[p])}" class="${S.inst.platser[p] ? '' : 'saknas'}"></label>`).join('')}</div>`)}${block('Fler snabbval i nytt ärende', 'Scenerna och platserna ovan visas redan som knappar när ett nytt ärende skapas. Lägg till fler här, en per rad.', `<textarea data-snabbpl rows="5" aria-label="Fler platser för snabbval, en per rad" placeholder="Entré 1&#10;Entré 2&#10;Serveringen">${esc((S.inst.snabbplatser || []).join('\n'))}</textarea>`)}`,
   kopior: () => `<div class="kopstatus"></div>${block('Gå tillbaka till en tidigare kopia', 'Kopior tas automatiskt var tionde minut när något har ändrats, och före varje uppdatering, tömning och inläsning.', '<div class="koplista"></div>')}${block('Mapp på datorn', '', filPanel())}${block('Flytta till en annan dator', 'Spara allt till en fil och läs in den på den andra datorn. Filen innehåller även era rutiner.', '<p><button class="btn" data-export>Spara till fil</button> <button class="btn" data-import>Läs in från fil</button></p><input type="file" id="fil" accept=".json" hidden>')}${LAGRING && localStorage.getItem('sambandsskarm-raddad') ? block('Räddad kopia', 'Vid ett tillfälle gick sparade uppgifter inte att läsa. De finns kvar i den här kopian.', '<p><button class="btn" data-raddad>Ladda ner kopian</button></p>') : ''}`,
   ovning: () => ovningBlock(),
@@ -3157,7 +3126,7 @@ function vInst(i) {
   const f = INSVY[i] ? i : INSVY[insFlik] ? insFlik : 'evenemanget'; if (f !== insFlik) { insFlik = f; try { localStorage.setItem('sambandsskarm-insflik', f); } catch { } }
   return `<div class="inre"><h1>Inställningar</h1>${S.exempel ? '<p class="exrad">Exempeldata visas. <button class="btn liten" data-tom>Töm och börja med egna uppgifter</button></p>' : ''}<nav class="underflik" aria-label="Inställningar">${Object.entries(INSFLIKAR).map(([k, n]) => `<a href="#installningar/${k}" ${k === f ? 'aria-current="page"' : ''}>${n}${k === 'platser' ? `<em class="insant">${insAnt()}</em>` : ''}</a>`).join('')}</nav><div class="ins">${INSVY[f]()}</div></div>`;
 }
-function vLage() { $('.dlg')?.remove(); const d = document.createElement('dialog'); d.className = 'dlg'; d.innerHTML = `<div><h2>Läge och meddelande</h2><div class="statusval">${LAGEN.map((l, i) => `<button type="button" data-l="${i}" aria-pressed="${S.lage === i}">${l}</button>`).join('')}</div><label>Förklaring till läget<input id="lageText" value="${esc(S.lageText)}" maxlength="90"></label><label>Meddelande från staben<input id="medd" value="${esc(S.medd)}" maxlength="160"></label><p><button class="btn pri" data-ok>Spara</button> <button class="btn" data-nej>Avbryt</button></p></div>`; document.body.append(d); let l = S.lage; d.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') d.close('ok'); }; d.onclick = e => { if (e.target.closest('[data-ok]')) return d.close('ok'); if (e.target.closest('[data-nej]')) return d.close(''); const b = e.target.closest('[data-l]'); if (b) { l = +b.dataset.l; alla$('[data-l]', d).forEach(x => x.setAttribute('aria-pressed', x === b)); } }; d.onclose = () => { if (d.returnValue === 'ok') { S.lage = l; S.lageText = $('#lageText', d).value.trim(); const m = $('#medd', d).value.trim(); if (m !== S.medd) { S.medd = m; S.meddTid = m ? iso() : ''; } spara(); rita(); } d.remove(); }; d.showModal(); }
+function vLage() { $('.dlg')?.remove(); const d = document.createElement('dialog'); d.className = 'dlg'; d.innerHTML = `<div><h2>Meddelande från staben</h2><label>Meddelandet visas på översikten<input id="medd" value="${esc(S.medd)}" maxlength="160"></label><p><button class="btn pri" data-ok>Spara</button> <button class="btn" data-nej>Avbryt</button></p></div>`; document.body.append(d); d.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') d.close('ok'); }; d.onclick = e => { if (e.target.closest('[data-ok]')) return d.close('ok'); if (e.target.closest('[data-nej]')) return d.close('');}; d.onclose = () => { if (d.returnValue === 'ok') { const m = $('#medd', d).value.trim(); if (m !== S.medd) { S.medd = m; S.meddTid = m ? iso() : ''; } spara(); rita(); } d.remove(); }; d.showModal(); }
 
 /* ---------- Rita ---------- */
 const VY = { '': vOversikt, nytt: vNytt, arende: vArende, arenden: vArenden, rutiner: vRutiner, rutin: vRutin, redigera: vRedigera, schema: vSchema, logg: vLogg, rapport: vRapport, analys: vAnalys, overlamning: vOverlamning, utrop: vUtrop, vader: vVader, ovning: vOvning, org: vOrg, installningar: vInst };
@@ -3222,7 +3191,7 @@ function andra(e) {
   if (v === 'arende') { const a = arende(vi); if (d.af) { const fore = a[d.af] || '', ny = t.value.trim(); a[d.af] = ny; if (d.af === 'prio') logga(a, `Prioritet: ${t.value.toLowerCase()}`); else if (fore && fore !== ny) logga(a, `Ändrat ${{ plats: 'plats', besk: 'vad som har hänt', anm: 'kom in via' }[d.af] || d.af}: ”${fore}” till ”${ny || '(tomt)'}”`); a.upd = iso(); spara(); ritaRad(); if (d.af === 'prio') rita(); } if ('byt' in d && t.value) { starta(a, t.value); logga(a, `Startade rutinen ${rutin(t.value).namn}`); spara(); rita(); } return; }
   if (v === 'redigera') return edAndra(t);
   if (v === 'org' && orgAndra(t)) return;
-  if (d.i === 'vind') { const v = parseFloat(String(t.value).replace(',', '.')); S.inst.vind = v > 0 ? v : ''; t.value = S.inst.vind; spara(); return; } if (d.i) { const n = ['dagar', 'paminn', 'hallpam'].includes(d.i) ? num(t.value) : t.value; if (n == null) { t.value = S.inst[d.i]; return; } S.inst[d.i] = n; spara(); if (d.i === 'morkt') skarmLage(); } if (d.pl) { S.inst.platser[d.pl] = t.value.trim(); t.classList.toggle('saknas', !S.inst.platser[d.pl]); const m = $('.insant'); if (m) m.textContent = insAnt(); spara(); }
+  if (d.i === 'vind') { const v = parseFloat(String(t.value).replace(',', '.')); S.inst.vind = v > 0 ? v : ''; t.value = S.inst.vind; spara(); return; } if (d.i) { const n = ['dagar', 'paminn', 'hallpam'].includes(d.i) ? num(t.value) : t.value; if (n == null) { t.value = S.inst[d.i]; return; } S.inst[d.i] = n; spara(); } if (d.pl) { S.inst.platser[d.pl] = t.value.trim(); t.classList.toggle('saknas', !S.inst.platser[d.pl]); const m = $('.insant'); if (m) m.textContent = insAnt(); spara(); }
 }
 
 /* ---------- Start ---------- */

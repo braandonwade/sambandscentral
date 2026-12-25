@@ -1,11 +1,7 @@
 /* ---------- Drift: operatörspass, sparning till fil, lagring, skärm och installation ---------- */
 
-/* Mörkt läge efter solnedgång, och en rand när exempeldata visas. Körs varje gång klockan i menyn ritas. */
-function skarmLage() {
-  const nu = Date.now(), m = S.inst.morkt || 'auto', sol = solned(nu), h = new Date(nu).getHours();
-  document.body.classList.toggle('natt', m === 'pa' || (m === 'auto' && (h < 5 || (!!sol && nu >= sol))));
-  document.body.classList.toggle('exempelvy', !!S.exempel);
-}
+/* En rand när exempeldata visas. Körs varje gång klockan i menyn ritas. */
+function skarmLage() { document.body.classList.toggle('exempelvy', !!S.exempel); }
 
 /* Operatörspass. Initialerna följer med varje loggrad. */
 function startaPass(ini, ovl) {

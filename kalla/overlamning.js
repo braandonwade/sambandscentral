@@ -1,5 +1,5 @@
 /* ---------- Överlämning vid passbyte ----------
-   Det den som tar över behöver veta: läget, öppna ärenden och var de står, det som ska göras snart
+   Det den som tar över behöver veta: vädret, öppna ärenden och var de står, det som ska göras snart
    och det som har loggats under passet. Den nya operatören tar över med sina initialer, och bytet loggas. */
 const OV_FRAM = 60 * MIN; /* så långt fram visas att göra och uppföljningar. Att göra som inte är avbockat visas tre timmar bakåt. */
 function ovData() {
@@ -11,16 +11,16 @@ function ovData() {
   ].sort((x, y) => x.t - y.t);
   const logg = S.logg.filter(l => ms(l.tid) >= sedan).sort((x, y) => ms(x.tid) - ms(y.tid));
   const nya = S.arenden.filter(a => ms(a.oppnad) >= sedan).length, stangda = S.arenden.filter(a => a.stat === 'Avslutat' && ms(stangd(a)) >= sedan).length;
-  const v = farsk('smhi') ? timmar().find(x => x.t > nu - TIM) : null, ask = askNu();
-  const vader = [v ? `${Math.round(v.temp)} °C, vind ${Math.round(v.v)} m/s, byar ${Math.round(v.by)} m/s` : 'Väderdata saknas', ask ? `${ASKLAGE[ask.niva][0]}${ask.tid ? ', satt ' + kl(ms(ask.tid)) : ''}` : 'Ingen åska rapporterad', vGrans() ? `Vindgräns ${vGrans()} m/s` : ''].filter(Boolean);
-  return { nu, sedan, ini: S.op?.ini || '', ar, snart, logg, nya, stangda, vader, lage: LAGEN[S.lage] || LAGEN[0] };
+  const v = farsk('smhi') ? timmar().find(x => x.t > nu - TIM) : null;
+  const vader = [v ? `${Math.round(v.temp)} °C, vind ${Math.round(v.v)} m/s, byar ${Math.round(v.by)} m/s` : 'Väderdata saknas', vGrans() ? `Vindgräns ${vGrans()} m/s` : ''].filter(Boolean);
+  return { nu, sedan, ini: S.op?.ini || '', ar, snart, logg, nya, stangda, vader };
 }
 const ovArText = x => `${x.a.prio === 'Hög' ? 'Hög prioritet. ' : ''}${x.steg ? 'Steg: ' + x.steg + '. ' : ''}${x.a.folj ? `Följ upp ${kl(ms(x.a.folj))}` : `Senast ändrat för ${sedan(ms(x.a.upd))} sedan`}${x.sen ? ', försenad' : ''}.`;
 function vOverlamning() {
   const d = ovData();
   return `<div class="inre ovl"><header class="topp2"><h1>Överlämning</h1><button class="btn" data-ovpdf>Skriv ut</button></header>
   <p class="ing">${d.ini ? `Operatör ${esc(d.ini)} sedan ${kl(d.sedan)}.` : `Inget pass pågår. Visar det som har hänt sedan ${klDag(d.sedan)}.`} Gå igenom sidan tillsammans innan den nya operatören tar över.</p>
-  <section class="ovlage"><b>${esc(d.lage)}</b>${d.vader.map(x => `<span>${esc(x)}</span>`).join('')}</section>
+  <section class="ovlage"><b>Vädret</b>${d.vader.map(x => `<span>${esc(x)}</span>`).join('')}</section>
   <div class="rptalrad"><div class="rptal"><b>${d.ar.length}</b><span>öppna ärenden</span><small>${d.ar.filter(x => x.sen).length} försenade</small></div><div class="rptal"><b>${d.nya}</b><span>nya under passet</span><small>${d.stangda} avslutade</small></div><div class="rptal"><b>${d.logg.length}</b><span>${d.logg.length === 1 ? 'post' : 'poster'} i loggboken</span><small>under passet</small></div></div>
   <h2>Öppna ärenden</h2>${d.ar.length ? `<div class="ovlista">${d.ar.map(x => `<a class="ovar ${x.sen ? 'sen' : ''} ${x.a.prio === 'Hög' ? 'hog' : ''}" href="#arende/${x.a.id}"><span class="nr">${x.a.nr}</span><span><b>${esc(x.a.typ)}${x.a.plats ? ', ' + esc(x.a.plats) : ''}</b><small>${esc(ovArText(x))}</small></span><span class="st">${esc(x.a.stat)}</span></a>`).join('')}</div>` : '<p class="tips">Inga öppna ärenden.</p>'}
   <h2>Den närmaste timmen</h2>${d.snart.length ? `<ul class="logg lgbok">${d.snart.map(s => `<li class="ovs ${s.sen ? 'ovsen' : ''}"><time>${kl(s.t)}</time><span>${esc(s.text)}${s.sen ? ' (tiden har passerat)' : ''}${s.ansv ? `<small class="ovans">${esc(s.ansv)}</small>` : ''}</span></li>`).join('')}</ul>` : '<p class="tips">Inget att göra och inga uppföljningar den närmaste timmen.</p>'}
@@ -30,7 +30,7 @@ function vOverlamning() {
 function ovPdf() {
   const d = ovData(), rad = (t, a, x) => `<tr><td>${t}</td><td>${esc(a)}</td><td>${esc(x)}</td></tr>`;
   skrivUt(`<h1>Överlämning, ${esc(S.inst.namn)}</h1><p>Utskriven ${klDag(d.nu)}.${d.ini ? ` Operatör ${esc(d.ini)} sedan ${kl(d.sedan)}.` : ''}${S.ovning ? ' Övning.' : S.exempel ? ' Exempeldata.' : ''}</p>
-  <p>${esc([d.lage, ...d.vader].join('. '))}.</p><p>${d.ar.length} öppna ärenden, ${d.nya} nya och ${d.stangda} avslutade under passet.</p>
+  <p>${esc(d.vader.join('. '))}.</p><p>${d.ar.length} öppna ärenden, ${d.nya} nya och ${d.stangda} avslutade under passet.</p>
   <h2>Öppna ärenden</h2><table class="usum"><thead><tr><th>Nr</th><th>Ärende</th><th>Läge</th></tr></thead><tbody>${d.ar.map(x => rad(x.a.nr, `${x.a.typ}${x.a.plats ? ', ' + x.a.plats : ''}`, `${x.a.stat}. ${ovArText(x)}`)).join('') || '<tr><td colspan="3">Inga.</td></tr>'}</tbody></table>
   <h2>Den närmaste timmen</h2><table class="usum"><thead><tr><th>Tid</th><th>Ansvarig</th><th>Vad</th></tr></thead><tbody>${d.snart.map(s => rad(kl(s.t), s.ansv, s.text)).join('') || '<tr><td colspan="3">Inget.</td></tr>'}</tbody></table>
   <h2>Loggat under passet</h2><table class="usum"><thead><tr><th>Tid</th><th>Av</th><th>Händelse</th></tr></thead><tbody>${d.logg.map(l => rad(kl(ms(l.tid)), l.av || '', l.text)).join('') || '<tr><td colspan="3">Inget.</td></tr>'}</tbody></table>`, `overlamning-${stampel()}`);
