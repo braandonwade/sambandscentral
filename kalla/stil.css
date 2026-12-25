@@ -667,3 +667,10 @@ li.lagk>.ow .ostam{top:calc(100% - .3rem);height:.6rem;width:8rem;margin-left:-4
 .anandel{display:inline-block;width:6rem;margin-right:.5rem;background:#eef3f8;vertical-align:-.05rem}.anandel i{display:block;height:.8rem;background:var(--b3)}
 @media print{#utskrift .analys *{print-color-adjust:exact;-webkit-print-color-adjust:exact}#utskrift .analys{font-size:10pt}#utskrift .andel{margin-top:6mm}#utskrift .andygn,#utskrift .anprick,#utskrift .ansvar{break-inside:avoid}#utskrift .andel h2,#utskrift .andygn h3{break-after:avoid}#utskrift .ansvar{padding:3mm 4mm;margin:0 0 3mm;font-size:11pt}#utskrift .antab .h{text-align:right}#utskrift .antab tbody tr:nth-child(even){background:none}#utskrift .analys a{color:inherit;text-decoration:none}}
 .anej{white-space:nowrap}
+.ovl .ovlage{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.4rem;background:var(--navy);color:#fff;padding:.8rem 1.1rem;margin:0 0 1.2rem}.ovl .ovlage b{font-size:1.5rem}.ovl .ovlage span{color:var(--ice)}
+.ovl h2{margin:1.6rem 0 .6rem}.ovlista{display:flex;flex-direction:column;border-top:1px solid var(--ice2)}
+.ovar{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.6rem .4rem;border-bottom:1px solid var(--ice2);color:var(--ink);text-decoration:none}.ovar:hover{background:var(--ice)}
+.ovar .nr{font-weight:700;font-size:1.2rem}.ovar b{display:block}.ovar small{display:block;font-size:.95rem}.ovar.sen{background:var(--rosa)}.ovar.hog .nr{color:var(--rod)}.ovar .st{font-size:.95rem}
+.ovl .ovsen span{color:var(--rod);font-weight:500}
+.ovtar{margin-top:2rem;background:var(--gul);padding:1rem 1.2rem}.ovtar h2{margin-top:0}.ovform{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end}.ovform input{font-size:1.4rem;text-transform:uppercase;letter-spacing:.08em;width:9rem;display:block;margin-top:.2rem}
+.ovl .lgbok li.ovs{grid-template-columns:5rem minmax(0,1fr)}.ovans{display:inline-block;margin-left:.7rem;font-size:.9rem;background:var(--ice);padding:0 .4rem}

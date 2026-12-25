@@ -1,26 +1,28 @@
 /* ---------- Drift: operatörspass, sparning till fil, lagring, skärm och installation ---------- */
 
 /* Operatörspass. Initialerna följer med varje loggrad. */
-function startaPass(ini) {
+function startaPass(ini, ovl) {
   ini = ini.trim().toUpperCase().slice(0, 6); if (!ini) return;
-  S.pass ||= []; const t = iso(), p = S.pass.at(-1); if (p && !p.till) p.till = t;
-  S.pass.push({ ini, fran: t, till: '' }); S.op = { ini, sedan: t }; spara(); stangOp(); rita(); toast(`Pass startat för ${ini}.`);
+  S.pass ||= []; const t = iso(), p = S.pass.at(-1), gammal = S.op?.ini || ''; if (p && !p.till) p.till = t;
+  S.pass.push({ ini, fran: t, till: '' }); S.op = { ini, sedan: t };
+  loggPost(gammal && gammal !== ini ? `Passbyte: ${gammal} lämnade över till ${ini}${ovl ? ' efter genomgång av överlämningen' : ''}` : `Pass startat: ${ini}`, t); spara(); stangOp(); rita(); toast(`Pass startat för ${ini}.`);
 }
-function avslutaPass() { S.pass ||= []; const t = iso(), p = S.pass.at(-1); if (p && !p.till) p.till = t; const ini = S.op?.ini; S.op = { ini: '', sedan: '' }; spara(); stangOp(); rita(); toast(`Passet för ${ini} är avslutat.`); }
+function avslutaPass() { S.pass ||= []; const t = iso(), p = S.pass.at(-1); if (p && !p.till) p.till = t; const ini = S.op?.ini; if (ini) loggPost(`Pass avslutat: ${ini}`, t); S.op = { ini: '', sedan: '' }; spara(); stangOp(); rita(); toast(`Passet för ${ini} är avslutat.`); }
 const stangOp = () => $('.opruta')?.remove();
 function visaOp() {
   if ($('.opruta')) return stangOp();
   const d = document.createElement('div'); d.className = 'opruta'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Operatörspass');
-  d.innerHTML = `<label>Dina initialer<input id="opini" maxlength="6" autocomplete="off" value="" placeholder="${esc(S.op?.ini || 'AB')}"></label><p class="tips">Initialerna skrivs på varje rad i loggen tills nästa pass startar.</p><p class="lagg"><button class="btn pri" data-opstart>${S.op?.ini ? 'Byt operatör' : 'Starta pass'}</button>${S.op?.ini ? ' <button class="btn" data-opslut>Avsluta pass</button>' : ''}</p>${S.pass?.length ? `<p class="tips">Senaste pass: ${S.pass.slice(-3).reverse().map(p => `${esc(p.ini)} ${klDag(ms(p.fran))}${p.till ? '–' + kl(ms(p.till)) : ', pågår'}`).join('; ')}</p>` : ''}`;
+  d.innerHTML = `<label>Dina initialer<input id="opini" maxlength="6" autocomplete="off" value="" placeholder="${esc(S.op?.ini || 'AB')}"></label><p class="tips">Initialerna skrivs på varje rad i loggen tills nästa pass startar.</p><p class="lagg"><button class="btn pri" data-opstart>${S.op?.ini ? 'Byt operatör' : 'Starta pass'}</button>${S.op?.ini ? ' <button class="btn" data-opslut>Avsluta pass</button>' : ''}</p>${S.op?.ini ? '<p class="lagg"><a class="btn" href="#overlamning" data-opovl>Visa överlämningen</a></p><p class="tips">Gå igenom överlämningen tillsammans vid passbyte.</p>' : ''}${S.pass?.length ? `<p class="tips">Senaste pass: ${S.pass.slice(-3).reverse().map(p => `${esc(p.ini)} ${klDag(ms(p.fran))}${p.till ? '–' + kl(ms(p.till)) : ', pågår'}`).join('; ')}</p>` : ''}`;
   document.body.append(d); $('#opini').focus();
 }
 document.addEventListener('click', e => {
-  const b = e.target.closest?.('[data-op],[data-opstart],[data-opslut],[data-filval],[data-filslut],[data-filfortsatt],[data-installera],[data-mappnej],[data-kopflik]');
+  const b = e.target.closest?.('[data-op],[data-opstart],[data-opslut],[data-filval],[data-filslut],[data-filfortsatt],[data-installera],[data-mappnej],[data-kopflik],[data-opovl]');
   if (!b) { if ($('.opruta') && !e.target.closest('.opruta')) stangOp(); return; }
   e.preventDefault();
   if ('op' in b.dataset) visaOp();
   else if ('opstart' in b.dataset) startaPass($('#opini')?.value || '');
   else if ('opslut' in b.dataset) avslutaPass();
+  else if ('opovl' in b.dataset) { stangOp(); ga('overlamning'); }
   else if ('filval' in b.dataset) valjFil();
   else if ('filslut' in b.dataset) slutaFil();
   else if ('filfortsatt' in b.dataset) fortsattFil();

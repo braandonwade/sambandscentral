@@ -51,6 +51,7 @@ const VERSION = '{ver}';
 {r('vader.js')}
 {r('rapport.js')}
 {r('analys.js')}
+{r('overlamning.js')}
 {r('ovning.js')}
 {r('exempel.js')}
 {r('vyer.js')}
