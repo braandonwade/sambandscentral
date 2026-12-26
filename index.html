@@ -11,10 +11,10 @@
 <!-- Sidan får bara kontakta de öppna datakällorna nedan. Inmatade uppgifter lämnar aldrig datorn. -->
 <script>
 /* Spärren gäller när sidan öppnas direkt. I en förhandsvisning lägger visningen in egen kod, som spärren annars stoppar. */
-if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-rRCPwf25p6OkcFAW4uI95v4qBAkCDLihIhfHXdhx1yw=\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
+if (window.top === window) document.write('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'sha256-PCVV2VjKiEM77qh60Mztf2/NV5SZDM2+EiTyHJEI3hc=\'; style-src \'unsafe-inline\'; font-src data:; img-src data: \'self\'; connect-src \'self\' https://opendata-download-metfcst.smhi.se https://opendata-download-warnings.smhi.se https://vmaapi.sr.se; worker-src \'self\'; manifest-src \'self\'; form-action \'none\'; base-uri \'none\'">');
 /* Visar var ett oväntat fel uppstod, så att det går att rätta */
 const radnr = () => +((new Error().stack || '').match(/:\d+:\d+/g)?.[1]?.split(':')[1] || 0), egna = [];
-addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-26 12.41'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
+addEventListener('error', e => { if (!e.message || document.getElementById('felruta')) return; if (egna.length === 2 && e.lineno && (e.lineno < egna[0] || e.lineno > egna[1])) return; /* fel i kod som en förhandsvisning har lagt till */ const d = document.createElement('div'); d.id = 'felruta'; d.style.cssText = 'position:fixed;left:1rem;bottom:1rem;max-width:40rem;background:#fac6cb;color:#00265a;padding:.8rem 1rem;z-index:99;font:15px Arial'; const t = document.createElement('p'); t.textContent = 'Något gick fel, men dina uppgifter är kvar. Skicka den här texten: ' + e.message + ', rad ' + e.lineno + ':' + e.colno + (e.filename ? ', ' + e.filename.split(/[?#]/)[0].slice(-50) : '') + ', version 2026-12-26 20.49'; const k = document.createElement('button'); k.textContent = 'Stäng'; k.onclick = () => d.remove(); d.append(t, k); (document.body || document.documentElement).append(d); });
 </script>
 <title>Sambandscentral</title>
 <style>/* DM Sans: SIL Open Font License 1.1 */
@@ -761,6 +761,32 @@ button.lank{background:none;border:0;padding:0;color:inherit;font:inherit;text-d
 .rad nav a:focus-visible,.rad .nytt:focus-visible,.rad button:focus-visible{outline-offset:-3px}
 /* Anteckningsfältet ligger i den fasta raden ovanför frågan */
 .guide .beslut .gnot{margin:0 0 .4rem}
+/* Diagrammet för de närmaste timmarna */
+.vsamm{font-size:1.15rem;font-weight:600;margin:.3rem 0 .5rem}
+.vdiag .vg path{transform-box:view-box}
+.vdiag .fenh{font-size:16px;fill:var(--bla-80)}
+.vdiag .dprog{fill:var(--ljusbla)}.vdiag .dproglbl{font-size:15px;font-weight:600;fill:var(--bla)}
+.vdiag .byyta{fill:rgba(0,38,90,.12)}.vdiag .bys.n1{fill:var(--gulk);opacity:.75}.vdiag .bys.n2{fill:var(--rod);opacity:.6}
+.vdiag .bylinje{stroke:var(--bla-80)}.vdiag .lvind{stroke:var(--bla);stroke-width:2.5;stroke-dasharray:none}
+.vdiag .bval.max{font-size:18px}
+.vdiag .mm{fill:#3a7dc9}.vdiag .mmkant.n1{fill:var(--gulk)}.vdiag .mmkant.n2{fill:var(--rod)}.vdiag .mmval{font-size:16px;font-weight:600}
+.vdiag .askval{font-size:15px;font-weight:700;fill:var(--bla)}.vdiag .askval.n2{fill:#fff}
+.vdiag .nulinje{stroke:var(--bla);stroke-width:3}.vdiag .nutag{fill:var(--bla)}.vdiag .nulbl{fill:#fff;font-weight:700}
+.vfork .fy::before{background:rgba(0,38,90,.12);border-top:2px solid var(--bla-80)}.vfork .fl::before{height:0;border-top:3px solid var(--bla)}.vfork .fp::before{background:var(--ljusbla);border:0}
+/* Vädersidan efter granskningen */
+.vsida .vsamm{font-size:1.25rem;max-width:62rem;margin:.2rem 0 1rem}
+.vstatus{background:var(--ljusgul);color:var(--bla);border-radius:var(--radie-liten);padding:.8rem 1rem;margin-bottom:1rem}.vstatus.ingen{background:#fff;border:2px solid var(--gulk)}.vstatus.ingen h2{margin-top:0}
+.vgammal{filter:grayscale(.85);opacity:.8}
+.varn.ljus{max-width:none}
+.vrut .btn{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}.vrut .btn small{font-size:max(1rem,16px);font-weight:400}
+.vregel{margin-top:-.3rem}.vsida p.tips{max-width:75ch}
+.vdiag .grans.std{stroke:var(--bla-80);stroke-width:1.5;stroke-dasharray:4 4}.vdiag .granslbl.std{fill:var(--bla-80);font-weight:600}
+.vdiag .tom{fill:var(--bla-80);font-style:italic}
+.vdiag .dproglbl,.vdiag .askval{font-size:16px}
+.vkort{border-top-color:var(--ljusbla)}
+.vtimme summary{min-height:44px;display:flex;align-items:center}
+.vtab .h{text-align:right;font-variant-numeric:tabular-nums}.vtab tr.vdag th{background:var(--ljusbla-50);color:var(--bla);text-align:left;padding:.35rem .4rem;font-weight:700}
+.vsida .vpanel p.tips a{display:inline-block;padding:.5rem 0}
 </style>
 </head>
 <body>
@@ -768,7 +794,7 @@ button.lank{background:none;border:0;padding:0;color:inherit;font:inherit;text-d
 <main id="sida"></main>
 <script>
 egna.push(radnr());
-const VERSION = '2026-12-26 12.41';
+const VERSION = '2026-12-26 20.49';
 /* Ikoner: Lucide, ISC-licens (lucide.dev) */
 const IKON = {"heart-pulse": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "swords": "<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/> <line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/> <line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/> <line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/> <polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/> <line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/> <line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/> <line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>", "siren": "<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/> <path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/> <path d=\"M21 12h1\"/> <path d=\"M18.5 4.5 18 5\"/> <path d=\"M2 12h1\"/> <path d=\"M12 2v1\"/> <path d=\"m4.929 4.929.707.707\"/> <path d=\"M12 12v6\"/>", "user-search": "<circle cx=\"10\" cy=\"7\" r=\"4\"/> <path d=\"M10.3 15H7a4 4 0 0 0-4 4v2\"/> <circle cx=\"17\" cy=\"17\" r=\"3\"/> <path d=\"m21 21-1.9-1.9\"/>", "baby": "<path d=\"M9 12h.01\"/> <path d=\"M15 12h.01\"/> <path d=\"M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5\"/> <path d=\"M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "backpack": "<path d=\"M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M8 10h8\"/> <path d=\"M8 18h8\"/> <path d=\"M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6\"/> <path d=\"M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2\"/>", "bomb": "<circle cx=\"11\" cy=\"13\" r=\"9\"/> <path d=\"M14.35 4.65 16.3 2.7a2.41 2.41 0 0 1 3.4 0l1.6 1.6a2.4 2.4 0 0 1 0 3.4l-1.95 1.95\"/> <path d=\"m22 2-1.5 1.5\"/>", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>", "beer": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/> <path d=\"M9 12v6\"/> <path d=\"M13 12v6\"/> <path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/> <path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>", "cloud-lightning": "<path d=\"M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973\"/> <path d=\"m13 12-3 5h4l-3 5\"/>", "plug-zap": "<path d=\"M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z\"/> <path d=\"m2 22 3-3\"/> <path d=\"M7.5 13.5 10 11\"/> <path d=\"M10.5 16.5 13 14\"/> <path d=\"m18 3-4 4h6l-4 4\"/>", "car": "<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/> <circle cx=\"7\" cy=\"17\" r=\"2\"/> <path d=\"M9 17h6\"/> <circle cx=\"17\" cy=\"17\" r=\"2\"/>", "megaphone": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "circle-help": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "shield-alert": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/> <path d=\"M12 8v4\"/> <path d=\"M12 16h.01\"/>", "key-round": "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "phone-call": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/> <path d=\"M14.05 2a9 9 0 0 1 8 7.94\"/> <path d=\"M14.05 6A5 5 0 0 1 18 10\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "dog": "<path d=\"M11.25 16.25h1.5L12 17z\"/> <path d=\"M16 14v.5\"/> <path d=\"M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309\"/> <path d=\"M8 14v.5\"/> <path d=\"M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5\"/>", "bike": "<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>", "toilet": "<path d=\"M7 12h13a1 1 0 0 1 1 1 5 5 0 0 1-5 5h-.598a.5.5 0 0 0-.424.765l1.544 2.47a.5.5 0 0 1-.424.765H5.402a.5.5 0 0 1-.424-.765L7 18\"/> <path d=\"M8 18a5 5 0 0 1-5-5V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8\"/>", "map-pin": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "ticket": "<path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"/> <path d=\"M13 5v2\"/> <path d=\"M13 17v2\"/> <path d=\"M13 11v2\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/> <circle cx=\"12\" cy=\"13\" r=\"3\"/>", "droplets": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\"/> <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\"/>"};
 const STDIKON = {"sjuk": "heart-pulse", "brand": "flame", "brak": "swords", "pdv": "siren", "saknad": "user-search", "barn": "baby", "trangsel": "users", "foremal": "backpack", "hot": "bomb", "ofred": "hand", "berus": "beer", "vader": "cloud-lightning", "teknik": "plug-zap", "trafik": "car", "beslut": "megaphone", "ovrigt": "circle-help"};
@@ -2419,45 +2445,64 @@ function vadKort(nu) {
   const askPrognos = sex.find(x => askNiva(x) === 2);
   return `<a class="vad vbild" href="#vader" title="Väder för evenemangsområdet. Klicka för prognos.">
   <span class="vnu">${vIkon(v.sym, v.t)}<b>${Math.round(v.temp)}°</b></span>
-  <span class="vvind n${nb}">${vPil(v.rikt)}<span><b>${Math.round(maxby)}</b><small>max byar m/s inom 6 h<br>nu ${Math.round(v.v)} m/s ${vFran(v.rikt)}</small><small class="vmaxt">max<br>m/s</small></span></span>
+  <span class="vvind n${nb}">${vPil(v.rikt)}<span><b>${Math.round(maxby)}</b><small>max byar m/s inom 6 h<br>nu ${Math.round(v.v)} m/s ${vFran(v.rikt)}</small><small class="vmaxt">max m/s<br>6 h</small></span></span>
   <span class="v6" aria-label="Kommande sex timmar">${sex.map(x => `<span class="vc n${vNiva(x)}" title="${kl(x.t)}: ${esc(SYM[x.sym] || '')}, byar ${Math.round(x.by)} m/s${+x.mm >= .1 ? ', ' + mmTxt(x.mm) + ' mm' : ''}"><small>${p2(new Date(x.t).getHours())}</small>${vIkon(x.sym, x.t)}<i class="vr" style="--h:${Math.min(1, (+x.mm || 0) / 4)}"></i><em class="b${byNiva(x.by)}">${Math.round(x.by)}</em></span>`).join('')}</span>
-  ${askPrognos ? `<span class="vchip a2">${BLIXT}Åskrisk ${kl(askPrognos.t)}</span>` : ''}</a>`;
+  ${askPrognos ? `<span class="vchip a2">${BLIXT}Åska ${spanKort(sex.filter(x => askNiva(x) === 2))}</span>` : ''}</a>`;
 }
 
 /* ---------- Sidan Väder ---------- */
+/* Programtid per dag som [början, slut], från första till sista spelningen */
+const progTider = () => { const dagar = {}; S.spel.forEach(q => { const p = ms(q.a), r = ms(q.e); if (p && r) { const k = lok(p - 5 * TIM).slice(0, 10); dagar[k] = [Math.min(dagar[k]?.[0] ?? p, p), Math.max(dagar[k]?.[1] ?? r, r)]; } }); return Object.values(dagar); };
+const iProgram = l => l.some(x => progTider().some(([p, r]) => x.t + TIM > p && x.t < r));
+/* Tidsspann för timmar: "kl. 18" eller "18–20" */
+const spanKort = l => !l.length ? '' : l.length === 1 ? `kl. ${p2(new Date(l[0].t).getHours())}` : `${p2(new Date(l[0].t).getHours())}–${p2(new Date(l.at(-1).t + TIM).getHours())}`;
+const narTxt = t => `${dagTxt(t) === dagTxt(Date.now()) ? '' : dagTxt(t) + ' '}kl. ${kl(t)}`;
+const askTxt = d => { const t = d.filter(x => askNiva(x) === 2), alla = d.filter(x => askNiva(x)); return t.length ? `Åska trolig ${spanKort(t)}${alla.length > t.length ? ` (viss risk ${spanKort(alla)})` : ''}` : alla.length ? `Viss åskrisk ${spanKort(alla)}` : ''; };
+/* Sammanfattning i en mening, i det beslut operatören fattar: över vindgränsen, under programtid? */
+function vSamman(d) {
+  const g = vGrans(), mx = d.reduce((m, x) => (+x.by || 0) > (+m.by || 0) ? x : m, d[0]), over = d.filter(x => byNiva(x.by) === 2), prog = l => iProgram(l) ? ', under programtid' : '';
+  const vind = g ? over.length ? `Byar över vindgränsen ${g} m/s ${spanKort(over)}${prog(over)}, högst ${Math.round(mx.by)} m/s ${narTxt(mx.t)}` : `Byarna håller sig under vindgränsen ${g} m/s, högst ${Math.round(mx.by)} m/s ${narTxt(mx.t)}` : `Byar högst ${Math.round(mx.by)} m/s ${narTxt(mx.t)}. Ingen vindgräns är inlagd, så färgerna utgår från 14 och 20 m/s`;
+  const ask = askTxt(d), regn = d.filter(x => +x.mm >= .1), mest = regn.reduce((m, x) => +x.mm > +(m?.mm || 0) ? x : m, null);
+  return `<p class="vsamm">${[vind, ask ? ask + prog(d.filter(x => askNiva(x))) : 'Ingen åskrisk', regn.length ? `Regn ${spanKort(regn)}, mest ${mmTxt(mest.mm)} mm ${narTxt(mest.t)}` : 'Inget regn'].join('. ')}.</p>`;
+}
 function vDiagram(d, nu) {
-  const W = Math.round(Math.max(640, Math.min(2400, ($('#sida')?.clientWidth || 1000) - 80))), PL = 62, PR = 14, a = d[0].t, e = d.at(-1).t + TIM, X = t => PL + (t - a) / (e - a) * (W - PL - PR), bw = X(a + TIM) - X(a);
+  const W = Math.round(Math.max(640, Math.min(2400, ($('#sida')?.clientWidth || 1000) - 80))), PL = 78, PR = 14, a = d[0].t, e = d.at(-1).t + TIM, X = t => PL + (t - a) / (e - a) * (W - PL - PR), bw = X(a + TIM) - X(a);
   const g = vGrans(), maxBy = Math.max(g ? g * 1.15 : 0, 12, ...d.map(x => +x.by || 0)) * 1.08, maxMm = Math.max(4, ...d.map(x => +x.mm || 0));
   const tmp = d.map(x => x.temp).filter(isFinite), tl = Math.floor(Math.min(...tmp) - 1), th = Math.ceil(Math.max(...tmp) + 1);
-  /* Fyra fält under varandra: symboler, temperatur, vind och byar, nederbörd. Åskrisk som band längst ner. */
-  const Y = { sym: [26, 78], tmp: [104, 190], by: [212, 352], mm: [376, 444], ask: [456, 478] }, H = 528;
+  /* Klockslag överst, programtid som list, symboler, vind med pilar, regn, åska, temperatur och klockslag nederst */
+  const Y = { prog: [30, 52], sym: [58, 108], by: [128, 268], pil: [274, 300], mm: [322, 382], ask: [394, 422], tmp: [446, 496] }, H = 526, topp = Y.sym[0], botten = Y.tmp[1];
   const yT = v => Y.tmp[1] - (v - tl) / (th - tl) * (Y.tmp[1] - Y.tmp[0]), yB = v => Y.by[1] - v / maxBy * (Y.by[1] - Y.by[0]), yM = v => Y.mm[1] - Math.min(v, maxMm) / maxMm * (Y.mm[1] - Y.mm[0]);
-  const mid = x => X(x.t) + bw / 2;
+  const mid = x => X(x.t) + bw / 2, nuX = nu > a && nu < e ? X(nu) : null;
+  const rad = (namn, enhet, y) => `<text class="flbl" x="4" y="${y}">${namn}</text><text class="fenh" x="4" y="${y + 18}">${enhet}</text>`;
   let s = '';
-  /* Programtid skuggas, från första spelningen till sista per dag */
-  const dagar = {}; S.spel.forEach(q => { const p = ms(q.a), r = ms(q.e); if (p && r) { const k = lok(p - 5 * TIM).slice(0, 10); dagar[k] = [Math.min(dagar[k]?.[0] ?? p, p), Math.max(dagar[k]?.[1] ?? r, r)]; } });
-  Object.values(dagar).forEach(([p, r]) => { if (r > a && p < e) { const l = X(Math.max(p, a)), rr = X(Math.min(r, e)); s += `<rect class="dprog" x="${l}" y="10" width="${rr - l}" height="${Y.ask[1] - 10}"/><text class="dproglbl" x="${l + 4}" y="${Y.ask[1] + 18}">Program</text>`; } });
-  /* Dygnsskiften och klockslag */
-  for (let t = Math.ceil(a / TIM) * TIM; t <= e; t += TIM) { const h = new Date(t).getHours(), x = X(t); if (h === 0) s += `<line class="dygn" x1="${x}" x2="${x}" y1="10" y2="${Y.ask[1]}"/><text class="dygnlbl" x="${x + 4}" y="${H - 4}">${esc(dagTxt(t))}</text>`; else if (h % 3 === 0 && h !== 3) s += `<line class="grid" x1="${x}" x2="${x}" y1="${Y.tmp[0]}" y2="${Y.ask[1]}"/><text class="hlbl" x="${x}" y="${H - 4}" text-anchor="middle">${p2(h)}</text>`; }
+  /* Programtiden som en list högst upp */
+  progTider().forEach(([p, r]) => { if (r > a && p < e) { const l = X(Math.max(p, a)), rr = X(Math.min(r, e)), w = rr - l, lang = p < a ? `Program till ${kl(r)}` : `Program ${kl(p)}–${kl(r)}`, txt = w > lang.length * 8.6 + 14 ? lang : w > 84 ? `till ${kl(r)}` : ''; s += `<rect class="dprog" x="${l}" y="${Y.prog[0]}" width="${w}" height="${Y.prog[1] - Y.prog[0]}" rx="3"/>${txt ? `<text class="dproglbl" x="${l + 7}" y="${Y.prog[1] - 6}">${txt}</text>` : ''}`; } });
+  /* Dygnsskiften och klockslag, överst och nederst */
+  const lbl = (x, t, k) => `<text class="${k}" x="${x}" y="18" text-anchor="${k === 'dygnlbl' ? 'start' : 'middle'}">${t}</text><text class="${k}" x="${x}" y="${H - 4}" text-anchor="${k === 'dygnlbl' ? 'start' : 'middle'}">${t}</text>`;
+  for (let t = Math.ceil(a / TIM) * TIM; t <= e; t += TIM) { const h = new Date(t).getHours(), x = X(t); if (h === 0) s += `<line class="dygn" x1="${x}" x2="${x}" y1="${topp}" y2="${botten}"/>` + lbl(x + 4, esc(dagTxt(t)), 'dygnlbl'); else if (h % 3 === 0 && h !== 3 && (nuX === null || Math.abs(x - nuX) > 26)) s += `<line class="grid" x1="${x}" x2="${x}" y1="${Y.by[0]}" y2="${botten}"/>` + lbl(x, p2(h), 'hlbl'); }
   /* Symboler var tredje timme */
   d.forEach((x, i) => { if (i % 3 === 0) s += `<g class="vg" transform="translate(${mid(x) - 22} ${Y.sym[0]}) scale(.92)">${vIkon(x.sym, x.t).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`; });
   /* Temperatur */
-  s += `<text class="flbl" x="4" y="${Y.tmp[0] + 14}">Temp</text><polyline class="ltemp" points="${d.filter(x => isFinite(x.temp)).map(x => `${mid(x)},${yT(x.temp)}`).join(' ')}"/>`;
-  d.forEach((x, i) => { if (i % 3 === 0 && isFinite(x.temp)) s += `<text class="tval" x="${mid(x)}" y="${yT(x.temp) - 9}" text-anchor="middle">${Math.round(x.temp)}°</text>`; });
-  /* Vind: byar som yta, medelvind som linje, gränsen som röd linje. Timmar över gränsen färgas. */
-  s += `<text class="flbl" x="4" y="${Y.by[0] + 14}">Vind</text>`;
-  d.forEach(x => { const n = byNiva(x.by); if (n) s += `<rect class="bys n${n}" x="${X(x.t)}" y="${yB(x.by)}" width="${bw}" height="${Y.by[1] - yB(x.by)}"/>`; });
-  s += `<path class="byyta" d="M${mid(d[0])},${Y.by[1]} ${d.map(x => `L${mid(x)},${yB(+x.by || 0)}`).join(' ')} L${mid(d.at(-1))},${Y.by[1]}Z"/><polyline class="bylinje" points="${d.map(x => `${mid(x)},${yB(+x.by || 0)}`).join(' ')}"/><polyline class="lvind" points="${d.map(x => `${mid(x)},${yB(+x.v || 0)}`).join(' ')}"/>`;
-  if (g) s += `<line class="grans" x1="${PL}" x2="${W - PR}" y1="${yB(g)}" y2="${yB(g)}"/><text class="granslbl" x="${W - PR - 4}" y="${yB(g) - 5}" text-anchor="end">Vindgräns ${g} m/s</text>`;
+  s += rad('Temp', '°C', Y.tmp[0] + 14) + `<polyline class="ltemp" points="${d.filter(x => isFinite(x.temp)).map(x => `${mid(x)},${yT(x.temp)}`).join(' ')}"/>`;
+  d.forEach((x, i) => { if (i % 3 === 0 && isFinite(x.temp) && (nuX === null || Math.abs(mid(x) - nuX) > 16)) s += `<text class="tval" x="${mid(x)}" y="${yT(x.temp) - 7}" text-anchor="middle">${Math.round(x.temp)}°</text>`; });
+  /* Vind: byarna som yta som blir gul eller röd över gränserna, medelvinden som heldragen linje */
+  const yta = `M${mid(d[0])},${Y.by[1]} ${d.map(x => `L${mid(x)},${yB(+x.by || 0)}`).join(' ')} L${mid(d.at(-1))},${Y.by[1]}Z`;
+  s += rad('Vind', 'm/s', Y.by[0] + 14) + `<clipPath id="byklipp"><path d="${yta}"/></clipPath><path class="byyta" d="${yta}"/>`;
+  d.forEach(x => { const n = byNiva(x.by); if (n) s += `<rect class="bys n${n}" clip-path="url(#byklipp)" x="${X(x.t)}" y="${Y.by[0]}" width="${bw + .5}" height="${Y.by[1] - Y.by[0]}"/>`; });
+  s += `<polyline class="bylinje" points="${d.map(x => `${mid(x)},${yB(+x.by || 0)}`).join(' ')}"/><polyline class="lvind" points="${d.map(x => `${mid(x)},${yB(+x.v || 0)}`).join(' ')}"/>`;
+  if (g) s += `<line class="grans" x1="${PL}" x2="${W - PR}" y1="${yB(g)}" y2="${yB(g)}"/><text class="granslbl" x="${W - PR - 4}" y="${yB(g) - 6}" text-anchor="end">Vindgräns ${g} m/s</text>`;
+  else [[14, 'Håll koll 14 m/s'], [20, 'Agera 20 m/s, ingen vindgräns inlagd']].forEach(([v, t]) => { if (v < maxBy) s += `<line class="grans std" x1="${PL}" x2="${W - PR}" y1="${yB(v)}" y2="${yB(v)}"/><text class="granslbl std" x="${W - PR - 4}" y="${yB(v) - 6}" text-anchor="end">${t}</text>`; });
   const imax = d.reduce((m, x, i) => (+x.by || 0) > (+d[m].by || 0) ? i : m, 0);
-  d.forEach((x, i) => { if (i % 3 === 0 || i === imax) s += `<text class="bval n${byNiva(x.by)}" x="${mid(x)}" y="${yB(+x.by || 0) - 8}" text-anchor="middle">${Math.round(x.by)}</text><g class="vpg" transform="translate(${mid(x) - 9} ${Y.by[1] - 24}) scale(.75)">${vPil(x.rikt).replace(/^<svg[^>]*style="--r:([\d.]+)deg"[^>]*>/, (m, r) => `<g transform="rotate(${r} 12 12)">`).replace('</svg>', '</g>')}</g>`; });
-  /* Nederbörd */
-  s += `<text class="flbl" x="4" y="${Y.mm[0] + 14}">Regn</text><line class="bas" x1="${PL}" x2="${W - PR}" y1="${Y.mm[1]}" y2="${Y.mm[1]}"/>`;
-  d.forEach(x => { if (+x.mm >= .1) s += `<rect class="mm n${regnNiva(x.mm)}" x="${X(x.t) + 1.5}" y="${yM(+x.mm)}" width="${bw - 3}" height="${Y.mm[1] - yM(+x.mm)}"/>${+x.mm >= 1 ? `<text class="mmval" x="${mid(x)}" y="${yM(+x.mm) - 5}" text-anchor="middle">${mmTxt(x.mm)}</text>` : ''}`; });
-  /* Åskrisk */
-  s += `<text class="flbl" x="4" y="${Y.ask[1] - 4}">Åska</text>`;
-  d.forEach(x => { const n = askNiva(x); if (n) s += `<rect class="ask n${n}" x="${X(x.t)}" y="${Y.ask[0]}" width="${bw}" height="${Y.ask[1] - Y.ask[0]}"/>`; });
-  if (nu > a && nu < e) s += `<line class="nulinje" x1="${X(nu)}" x2="${X(nu)}" y1="10" y2="${Y.ask[1]}"/><text class="nulbl" x="${X(nu) + 5}" y="${Y.tmp[1] + 16}">Nu</text>`;
+  d.forEach((x, i) => { const nara = nuX !== null && Math.abs(mid(x) - nuX) < 14; if ((i % 3 === 0 && !nara) || i === imax) s += `<text class="bval n${byNiva(x.by)} ${i === imax ? 'max' : ''}" x="${mid(x) + (nara ? 14 : 0)}" y="${yB(+x.by || 0) - 8}" text-anchor="${nara ? 'start' : 'middle'}">${Math.round(x.by)}</text>`; if (i % 3 === 1) s += `<g class="vpg" transform="translate(${mid(x) - 12} ${Y.pil[0]}) scale(1.05)">${vPil(x.rikt).replace(/^<svg[^>]*style="--r:([\d.]+)deg"[^>]*>/, (m, r) => `<g transform="rotate(${r} 12 12)">`).replace('</svg>', '</g>')}</g>`; });
+  /* Regn i blått, med gul eller röd kant överst när det passerar gränserna */
+  s += rad('Regn', 'mm/h', Y.mm[0] + 14) + `<line class="bas" x1="${PL}" x2="${W - PR}" y1="${Y.mm[1]}" y2="${Y.mm[1]}"/>`;
+  d.forEach(x => { if (+x.mm >= .1) { const n = regnNiva(x.mm), y = yM(+x.mm); s += `<rect class="mm" x="${X(x.t) + 1.5}" y="${y}" width="${bw - 3}" height="${Y.mm[1] - y}"/>${n ? `<rect class="mmkant n${n}" x="${X(x.t) + 1.5}" y="${y}" width="${bw - 3}" height="8"/>` : ''}${+x.mm >= .5 ? `<text class="mmval" x="${mid(x)}" y="${y - 6}" text-anchor="middle">${mmTxt(x.mm)}</text>` : ''}`; } });
+  if (!d.some(x => +x.mm >= .1)) s += `<text class="tom" x="${PL + 8}" y="${Y.mm[1] - 8}">Inget regn</text>`;
+  /* Åska: sammanhängande timmar med samma nivå blir ett band med procent */
+  s += rad('Åska', '%', Y.ask[0] + 4);
+  for (let i = 0; i < d.length;) { const n = askNiva(d[i]); let j = i; while (j + 1 < d.length && askNiva(d[j + 1]) === n) j++; if (n) { const l = X(d[i].t), w = X(d[j].t) + bw - l, pr = Math.max(...d.slice(i, j + 1).map(x => +x.ask || 0)), txt = pr ? `${Math.round(pr)} %` : 'Åska'; s += `<rect class="ask n${n}" x="${l}" y="${Y.ask[0]}" width="${w}" height="${Y.ask[1] - Y.ask[0]}"/>${w >= 26 ? `<text class="askval n${n}" x="${l + w / 2}" y="${Y.ask[1] - 8}" text-anchor="middle">${w < 44 && pr ? Math.round(pr) : txt}</text>` : ''}`; } i = j + 1; }
+  if (!d.some(x => askNiva(x))) s += `<text class="tom" x="${PL + 8}" y="${Y.ask[1] - 8}">Ingen åskrisk</text>`;
+  if (nuX !== null) s += `<line class="nulinje" x1="${nuX}" x2="${nuX}" y1="24" y2="${Y.prog[0] - 2}"/><line class="nulinje" x1="${nuX}" x2="${nuX}" y1="${Y.prog[1] + 2}" y2="${botten}"/><rect class="nutag" x="${nuX - 18}" y="2" width="36" height="22" rx="3"/><text class="nulbl" x="${nuX}" y="18" text-anchor="middle">Nu</text>`;
   return `<svg class="vdiag" viewBox="0 0 ${W} ${H}" role="img" aria-label="Prognos timme för timme: temperatur, vind och byar, regn och åskrisk">${s}</svg>`;
 }
 
@@ -2473,32 +2518,44 @@ function vDagkort(d, nu) {
   }).join('');
 }
 
+/* Färgreglerna, skrivna utifrån de gränser som gäller just nu */
+const vRegler = () => { const g = vGrans(); return `Gul: byar från ${g ? Math.ceil(g * .75) : 14} m/s, minst 1 mm regn i timmen eller viss åskrisk. Röd: byar från ${g || 20} m/s${g ? ' (vindgränsen)' : ''}, minst 4 mm i timmen eller trolig åska.`; };
+/* När prognos saknas: vad som hänt, senaste försöket och vad som händer sedan */
+const vStatus = () => { const l = live.smhi || {}; return `<section class="vpanel vstatus ingen"><h2>Ingen prognos</h2><p>${l.fel && l.forsok ? `Senaste försöket att hämta från SMHI misslyckades ${klDag(l.forsok)}.` : l.forsok ? `Prognosen hämtas, försöket startade ${klDag(l.forsok)}.` : 'Ingen prognos har hämtats ännu.'} Nytt försök görs automatiskt var ${KALLA.smhi.var}:e minut, eller tryck på Hämta nu.</p><p>Använd under tiden SMHI:s app eller webbplats för vädret på evenemangsområdet.</p></section>`; };
 function vVader() {
   const d = timmar(), nu = Date.now(), varn = varnNu(), v = d.find(x => x.t > nu - TIM), g = vGrans();
   const fram = d.filter(x => x.t > nu - TIM).slice(0, 36);
   const sex = fram.slice(0, 6), byMax = sex.length ? Math.max(...sex.map(x => +x.by || 0)) : 0, askP = fram.slice(0, 12).find(x => askNiva(x) === 2), regnP = fram.slice(0, 6).find(x => regnNiva(x.mm) === 2), varm = fram.slice(0, 12).some(x => x.temp >= 27);
-  const nuKort = v ? `<section class="vpanel vnukort"><h2>Just nu</h2><div class="vkrad">${vIkon(v.sym, v.t, 'stor')}<p class="vkt"><b>${Math.round(v.temp)}°</b><span>${esc(SYM[v.sym] || '')}</span></p></div>
-    <div class="vvind stor n${byNiva(byMax)}">${vPil(v.rikt)}<p><b>${Math.round(v.v)} m/s</b> ${vFran(v.rikt)}<br>Byar nu ${Math.round(v.by)} m/s, högst ${Math.round(byMax)} m/s närmaste sex timmarna</p></div>
+  const gammal = d.length && !farsk('smhi'), byT = sex.reduce((m, x) => (+x.by || 0) > (+m?.by || 0) ? x : m, null);
+  /* Just nu leder med det beslutet gäller: högsta byn de närmaste sex timmarna, mot vindgränsen */
+  const nuKort = v ? `<section class="vpanel vnukort"><h2>${gammal ? 'Senast kända' : 'Just nu'}</h2><div class="vkrad">${vIkon(v.sym, v.t, 'stor')}<p class="vkt"><b>${Math.round(v.temp)}°</b><span>${esc(SYM[v.sym] || '')}</span></p></div>
+    <div class="vvind stor n${byNiva(byMax)}">${vPil(v.rikt)}<p><b>Byar upp till ${Math.round(byMax)} m/s</b> ${byT ? 'kl. ' + kl(byT.t) : ''}${g ? byMax >= g ? `, över vindgränsen ${g} m/s` : `, under vindgränsen ${g} m/s` : ''}<br>Nu ${Math.round(v.v)} m/s ${vFran(v.rikt)}, byar ${Math.round(v.by)} m/s. Pilen visar vart vinden blåser.</p></div>
     <p class="vnurad">${+v.mm >= .1 ? `Regn ${mmTxt(v.mm)} mm den här timmen.` : 'Uppehåll den här timmen.'}</p></section>` : '';
-  const rut = [['aska', 'Åska', askP], ['vind', 'Vind', byNiva(byMax) >= 1], ['regn', 'Skyfall', regnP], ['varme', 'Värme', varm]];
+  /* Bara den största risken får den fyllda knappen, och skälet står på knappen */
+  const askL = fram.slice(0, 12).filter(x => askNiva(x) === 2), maxT = Math.max(...fram.slice(0, 12).map(x => +x.temp || 0));
+  const rut = [['aska', 'Åska', askP ? `trolig ${spanKort(askL)}` : '', askP ? 4 : 0], ['vind', 'Vind', byNiva(byMax) ? `byar ${Math.round(byMax)} m/s kl. ${kl(byT.t)}` : '', byNiva(byMax) === 2 ? 3 : byNiva(byMax) ? 1 : 0], ['regn', 'Skyfall', regnP ? `${mmTxt(regnP.mm)} mm kl. ${kl(regnP.t)}` : '', regnP ? 2 : 0], ['varme', 'Värme', varm ? `upp till ${Math.round(maxT)}°` : '', varm ? 1.5 : 0]];
+  const topp = rut.reduce((m, x) => x[3] > (m?.[3] || 0) ? x : m, null)?.[0];
   const rutKort = `<section class="vpanel"><h2>Starta väderrutinen</h2><p class="tips">Skapar ett ärende och går direkt till rätt steg. Vid åska frågar rutinen efter avståndet.</p>
-    <div class="vrut">${rut.map(([k, t, ak]) => `<button class="btn ${ak ? 'pri' : ''}" data-vstart="${k}">${t}</button>`).join('')}</div>
+    <div class="vrut">${rut.map(([k, t, skal]) => `<button class="btn ${k === topp ? 'pri' : ''}" data-vstart="${k}">${t}${skal ? `<small>${skal}</small>` : ''}</button>`).join('')}</div>
     <p class="tips">${g ? `Vindgräns ${g} m/s.` : 'Ingen vindgräns är inlagd. Färgerna utgår från 14 och 20 m/s i byarna tills du lägger in gränsen.'} <a href="#installningar/evenemanget">Ändra under Inställningar</a></p></section>`;
   return `<div class="inre vsida"><header class="topp2"><h1>Väder</h1><span class="tips">${live.smhi?.ok ? `Från SMHI, hämtat ${klDag(live.smhi.ok)}` : ''}</span><button class="btn" data-hamta>Hämta nu</button></header>
+  ${gammal ? `<div class="vstatus"><b>Prognosen är från ${klDag(live.smhi.ok)}, ${sedan(live.smhi.ok)} gammal.</b> Nytt försök görs automatiskt. Färgerna är dämpade tills en ny prognos har hämtats.</div>` : ''}${!d.length ? vStatus() : ''}
+  ${fram.length > 2 ? vSamman(fram) : ''}
   ${varn.map(w => `<div class="varn ljus v${{ YELLOW: 1, ORANGE: 2, RED: 3 }[w.niva] || 1}"><b>${{ YELLOW: 'Gul', ORANGE: 'Orange', RED: 'Röd' }[w.niva] || ''} varning från SMHI: ${esc(w.hand)}</b><p>${esc(w.nsv || '')}, från ${klDag(w.fran)}${w.till ? ` till ${klDag(w.till)}` : ''}</p></div>`).join('')}
-  <div class="vtopp">${nuKort}${rutKort}</div>
-  ${fram.length > 2 ? `<section class="vdiagram"><h2>De närmaste ${fram.length} timmarna</h2><p class="tips vfork"><span class="f1">Håll koll</span><span class="f2">Agera</span><span class="fp">Programtid</span> Pilarna visar vart vinden blåser.</p>${vDiagram(fram, nu)}</section>` : `<p class="ing">${vaderText()}</p>`}
-  ${d.length ? `<div class="vkorten">${vDagkort(d, nu)}</div><details class="vtimme"><summary>Timme för timme</summary>${vTabell(fram)}</details>` : ''}
-  <p class="tips">Prognosen gäller evenemangsområdet. Gul färg: byar över 75 procent av vindgränsen, minst 1 mm regn i timmen eller viss åskrisk. Röd färg: över vindgränsen, minst 4 mm i timmen eller åska i prognosen.</p></div>`;
+  <div class="vtopp ${gammal ? 'vgammal' : ''}">${nuKort}${rutKort}</div>
+  ${fram.length > 2 ? `<section class="vdiagram ${gammal ? 'vgammal' : ''}"><h2>De närmaste ${fram.length} timmarna</h2><p class="tips vfork"><span class="f1">Håll koll</span><span class="f2">Agera</span><span class="fy">Byar</span><span class="fl">Medelvind</span><span class="fp">Programtid</span> Pilarna visar vart vinden blåser.</p><p class="tips vregel">${vRegler()}</p>${vDiagram(fram, nu)}</section>` : d.length ? `<p class="ing">${vaderText()}</p>` : ''}
+  ${d.length ? `<div class="vkorten ${gammal ? 'vgammal' : ''}">${vDagkort(d, nu)}</div><details class="vtimme"><summary>Timme för timme</summary>${vTabell(fram)}</details>` : ''}
+  <p class="tips">Prognosen gäller evenemangsområdet.</p></div>`;
 }
-const vTabell = l => `<table class="vtab"><thead><tr><th>Tid</th><th>Väder</th><th class="h">Temp</th><th>Vind, m/s</th><th>Byar</th><th>Nederbörd</th><th>Åskrisk</th></tr></thead><tbody>${l.map(x => `<tr class="${x.t <= Date.now() && Date.now() < x.t + TIM ? 'vnu' : ''}"><td>${klDag(x.t)}</td><td>${vIkon(x.sym, x.t, 'liten')} ${esc(SYM[x.sym] || '')}</td><td class="h">${isFinite(x.temp) ? Math.round(x.temp) + '°' : ''}</td><td>${vPil(x.rikt)} ${isFinite(x.v) ? Math.round(x.v) : ''}</td><td class="n${byNiva(x.by)}">${isFinite(x.by) ? Math.round(x.by) : ''}</td><td class="n${regnNiva(x.mm)}">${+x.mm >= .1 ? mmTxt(x.mm) + ' mm' : ''}</td><td class="n${askNiva(x)}">${isFinite(x.ask) && x.ask !== null ? Math.round(x.ask) + ' %' : askSym(x.sym) ? 'Åska' : ''}</td></tr>`).join('')}</tbody></table>`;
+const vTabell = l => `<table class="vtab"><thead><tr><th>Tid</th><th>Väder</th><th class="h">Temp</th><th class="h">Vind, m/s</th><th class="h">Byar, m/s</th><th class="h">Regn</th><th class="h">Åskrisk</th></tr></thead><tbody>${l.map((x, i) => `${i === 0 || new Date(x.t).getHours() === 0 ? `<tr class="vdag"><th colspan="7">${esc(dagTxt(x.t))}</th></tr>` : ''}<tr class="${x.t <= Date.now() && Date.now() < x.t + TIM ? 'vnu' : ''}"><td>${kl(x.t)}</td><td>${vIkon(x.sym, x.t, 'liten')} ${esc(SYM[x.sym] || '')}</td><td class="h">${isFinite(x.temp) ? Math.round(x.temp) + '°' : ''}</td><td class="h">${vPil(x.rikt)} ${isFinite(x.v) ? Math.round(x.v) : ''}</td><td class="h n${byNiva(x.by)}">${isFinite(x.by) ? Math.round(x.by) : ''}</td><td class="h n${regnNiva(x.mm)}">${+x.mm >= .1 ? mmTxt(x.mm) + ' mm' : ''}</td><td class="h n${askNiva(x)}">${+x.ask >= 1 ? Math.round(x.ask) + ' %' : askSym(x.sym) ? 'Åska' : ''}</td></tr>`).join('')}</tbody></table>`;
 
 /* Starta väderrutinen på rätt steg: svaren ges i tur och ordning så att vägen dit syns i ärendets logg */
 function vaderRutin(k) {
   const vag = [k];
+  const f = JSON.stringify({ arenden: S.arenden, nr: S.nr, logg: S.logg }), v = () => toast('Ärende skapat för vädret.', () => { S = { ...S, ...JSON.parse(f) }; spara(); ga('vader'); });
   const a = skapa('vader', '', { aska: 'Åska', vind: 'Kraftig vind', regn: 'Skyfall', varme: 'Värme' }[k] || 'Väder', 'Annat');
   for (const t of vag) { const n = steget(a.guide), i = n ? n.a.findIndex(x => x[1] === t) : -1; if (i < 0) break; svara(a.guide, i, a); }
-  spara(); ga('arende/' + a.id);
+  spara(); ga('arende/' + a.id); v();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-vstart]'); if (b) vaderRutin(b.dataset.vstart);

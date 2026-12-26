@@ -740,3 +740,29 @@ button.lank{background:none;border:0;padding:0;color:inherit;font:inherit;text-d
 .rad nav a:focus-visible,.rad .nytt:focus-visible,.rad button:focus-visible{outline-offset:-3px}
 /* Anteckningsfältet ligger i den fasta raden ovanför frågan */
 .guide .beslut .gnot{margin:0 0 .4rem}
+/* Diagrammet för de närmaste timmarna */
+.vsamm{font-size:1.15rem;font-weight:600;margin:.3rem 0 .5rem}
+.vdiag .vg path{transform-box:view-box}
+.vdiag .fenh{font-size:16px;fill:var(--bla-80)}
+.vdiag .dprog{fill:var(--ljusbla)}.vdiag .dproglbl{font-size:15px;font-weight:600;fill:var(--bla)}
+.vdiag .byyta{fill:rgba(0,38,90,.12)}.vdiag .bys.n1{fill:var(--gulk);opacity:.75}.vdiag .bys.n2{fill:var(--rod);opacity:.6}
+.vdiag .bylinje{stroke:var(--bla-80)}.vdiag .lvind{stroke:var(--bla);stroke-width:2.5;stroke-dasharray:none}
+.vdiag .bval.max{font-size:18px}
+.vdiag .mm{fill:#3a7dc9}.vdiag .mmkant.n1{fill:var(--gulk)}.vdiag .mmkant.n2{fill:var(--rod)}.vdiag .mmval{font-size:16px;font-weight:600}
+.vdiag .askval{font-size:15px;font-weight:700;fill:var(--bla)}.vdiag .askval.n2{fill:#fff}
+.vdiag .nulinje{stroke:var(--bla);stroke-width:3}.vdiag .nutag{fill:var(--bla)}.vdiag .nulbl{fill:#fff;font-weight:700}
+.vfork .fy::before{background:rgba(0,38,90,.12);border-top:2px solid var(--bla-80)}.vfork .fl::before{height:0;border-top:3px solid var(--bla)}.vfork .fp::before{background:var(--ljusbla);border:0}
+/* Vädersidan efter granskningen */
+.vsida .vsamm{font-size:1.25rem;max-width:62rem;margin:.2rem 0 1rem}
+.vstatus{background:var(--ljusgul);color:var(--bla);border-radius:var(--radie-liten);padding:.8rem 1rem;margin-bottom:1rem}.vstatus.ingen{background:#fff;border:2px solid var(--gulk)}.vstatus.ingen h2{margin-top:0}
+.vgammal{filter:grayscale(.85);opacity:.8}
+.varn.ljus{max-width:none}
+.vrut .btn{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.2}.vrut .btn small{font-size:max(1rem,16px);font-weight:400}
+.vregel{margin-top:-.3rem}.vsida p.tips{max-width:75ch}
+.vdiag .grans.std{stroke:var(--bla-80);stroke-width:1.5;stroke-dasharray:4 4}.vdiag .granslbl.std{fill:var(--bla-80);font-weight:600}
+.vdiag .tom{fill:var(--bla-80);font-style:italic}
+.vdiag .dproglbl,.vdiag .askval{font-size:16px}
+.vkort{border-top-color:var(--ljusbla)}
+.vtimme summary{min-height:44px;display:flex;align-items:center}
+.vtab .h{text-align:right;font-variant-numeric:tabular-nums}.vtab tr.vdag th{background:var(--ljusbla-50);color:var(--bla);text-align:left;padding:.35rem .4rem;font-weight:700}
+.vsida .vpanel p.tips a{display:inline-block;padding:.5rem 0}
