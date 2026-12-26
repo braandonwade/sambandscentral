@@ -91,7 +91,7 @@ function anDelar(d, helt) {
   <p class="tips">Första åtgärd är den första avbockade åtgärden eller egna anteckningen. Det som programmet skriver själv räknas inte, och inte heller svar på frågor i rutinen. Prioriteten är den som ärendet har nu. Ett ärende är öppet länge efter en timme.</p>`;
 }
 const anTim = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
-const anMark = () => S.ovning ? 'Analysen gäller övningen.' : S.exempel ? 'Analysen bygger på exempeldata.' : '';
+const anMark = () => S.ovning ? 'Analysen gäller övningen.' : '';
 function vAnalys() {
   const d = analysData(), r = d.r;
   return `<div class="inre rapport analys"><header class="topp2"><h1>Analys</h1><label class="rpval">Period<select id="rpdag">${opt({ ...Object.fromEntries(r.dagar.map(x => [x, dagNamn(x)])), alla: 'Hela evenemanget' }, r.val)}</select></label><label class="rpval">Sent efter<select id="angrans">${opt(Object.fromEntries([3, 5, 10, 15].map(m => [m, `${m} min`])), anGrans)}</select></label><button class="btn" data-anpdf ${d.ar.length ? '' : 'disabled'}>PDF</button></header>${arFlikar('analys')}

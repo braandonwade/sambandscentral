@@ -8,7 +8,7 @@ const id = () => Math.random().toString(36).slice(2, 9);
 const MIN = 6e4, TIM = 36e5, p2 = n => String(n).padStart(2, '0');
 const lok = d => { d = new Date(d); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}T${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 const ms = s => s ? new Date(s).getTime() : NaN, iso = () => new Date().toISOString();
-const kl = t => { const d = new Date(t); return isNaN(d) ? '–' : `${p2(d.getHours())}.${p2(d.getMinutes())}`; };
+const kl = t => { const d = new Date(t); return isNaN(d) ? '–' : `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
 const DAGF = new Intl.DateTimeFormat('sv-SE', { weekday: 'short', day: 'numeric', month: 'short' }), dagTxt = t => DAGF.format(new Date(t));
 const klDag = t => new Date(t).toDateString() === new Date().toDateString() || Math.abs(t - Date.now()) < 8 * TIM ? kl(t) : dagTxt(t) + ' ' + kl(t);
 const langd = m => m < 60 ? `${m} min` : m < 1440 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}` : `${Math.round(m / 1440)} dygn`;
