@@ -42,12 +42,12 @@ const timmar = () => (data('smhi') || []).filter(x => isFinite(x.t)).sort((a, b)
 function vadKort(nu) {
   const d = timmar(), v = d.find(x => x.t > nu - TIM);
   /* SMHI:s varningar visas redan i larmraden under bandet, så här visas bara åskläget */
-  if (!v || !farsk('smhi')) return `<a class="vad" href="#vader"><span>${vaderText()}</span><small class="vprog">Väder ›</small></a>`;
+  if (!v || !farsk('smhi')) return `<a class="vad ${live.smhi?.ok || live.smhi?.fel ? 'gammal' : ''}" href="#vader"><span>${vaderText()}</span><small class="vprog">Väder ›</small></a>`;
   const sex = d.filter(x => x.t >= v.t).slice(0, 6), maxby = Math.max(...sex.map(x => +x.by || 0)), nb = byNiva(maxby);
   const askPrognos = sex.find(x => askNiva(x) === 2);
   return `<a class="vad vbild" href="#vader" title="Väder för evenemangsområdet. Klicka för prognos.">
   <span class="vnu">${vIkon(v.sym, v.t)}<b>${Math.round(v.temp)}°</b></span>
-  <span class="vvind n${nb}">${vPil(v.rikt)}<span><b>${Math.round(maxby)}</b><small>byar m/s<br>${Math.round(v.v)} m/s ${vFran(v.rikt)}</small></span></span>
+  <span class="vvind n${nb}">${vPil(v.rikt)}<span><b>${Math.round(maxby)}</b><small>max byar m/s inom 6 h<br>nu ${Math.round(v.v)} m/s ${vFran(v.rikt)}</small><small class="vmaxt">max<br>m/s</small></span></span>
   <span class="v6" aria-label="Kommande sex timmar">${sex.map(x => `<span class="vc n${vNiva(x)}" title="${kl(x.t)}: ${esc(SYM[x.sym] || '')}, byar ${Math.round(x.by)} m/s${+x.mm >= .1 ? ', ' + mmTxt(x.mm) + ' mm' : ''}"><small>${p2(new Date(x.t).getHours())}</small>${vIkon(x.sym, x.t)}<i class="vr" style="--h:${Math.min(1, (+x.mm || 0) / 4)}"></i><em class="b${byNiva(x.by)}">${Math.round(x.by)}</em></span>`).join('')}</span>
   ${askPrognos ? `<span class="vchip a2">${BLIXT}Åskrisk ${kl(askPrognos.t)}</span>` : ''}</a>`;
 }

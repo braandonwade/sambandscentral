@@ -84,7 +84,7 @@ function vSchema(i) {
   const att = `<ul class="schlista">${hall.map(h => schHallRad(h, nu)).join('') || '<li class="schinget">Inget att göra den här dagen.</li>'}</ul><div class="snabb"><input id="snabb-hall" data-snabb="hall" placeholder="Klockslag och vad som ska göras, till exempel 21.00 Kontrollera utryckningsvägar" aria-label="Ny hållpunkt: klockslag och vad som ska göras" autocomplete="off"><input id="snabb-ansv" class="ansvin" data-snabb="hall" placeholder="Ansvarig" aria-label="Ansvarig" autocomplete="off"><button class="btn" data-sch="snabb" data-v="hall">Lägg till</button></div>`;
   const scrad = S.scener.length ? `<p class="schscener">Scener: ${S.scener.map(s => `<b>${esc(s.namn)}</b>`).join(', ')} <a href="#installningar/evenemanget">Ändra under Inställningar</a></p>` : '';
   return `<div class="inre schema"><header class="topp2"><h1>Schema</h1>${runLast ? '' : runKnapp()}</header>${runsheetBlock()}${flikar}${scrad}
-  ${block('Artistprogram', 'Klicka på en spelning för att ändra den. Färgen visar artistanalysen.', prog)}
+  ${block('Artistprogram', `Klicka på en spelning för att ändra den. Färgen visar artistanalysen: ${['gron', 'gul', 'org', 'rod', ''].map(k => `<span class="fkl ${k || 'ej'}">${KLASS[k]}</span>`).join(' ')}`, prog)}
   ${block('Att göra', 'Hållpunkter för sådant som ska utföras. De ligger kvar på översikten tills någon bockar av dem.', att, 'hall')}</div>`;
 }
 

@@ -702,4 +702,41 @@ a.vad:hover{background:var(--bla-80)}
 /* Platser som saknas: vit ruta med texten Saknas, inte gul */
 .ins input::placeholder{color:var(--bla-80);opacity:1}
 /* Organisationen krymps för att få plats. Texten i rutorna är större, så att den är minst 16 px även då */
-.oruta span,.oruta em,.trad ul.lodrat .oruta strong{font-size:1.15rem}
+.oruta span,.oruta em,.trad ul.lodrat .oruta strong{font-size:1.15rem}/* ---------- Efter granskningen ---------- */
+/* Guiden: frågan och svaren ligger fast längst ned, så att de syns även när det finns många åtgärder */
+.guide .beslut{position:sticky;bottom:0;z-index:3;background:var(--ice);margin:0 -2rem;padding:.6rem 2rem .2rem;box-shadow:0 -.4rem .6rem -.3rem rgba(0,38,90,.18)}
+.halv .guide .beslut{margin-inline:-1.1rem;padding-inline:1.1rem}
+.guide .beslut .svar{margin-bottom:.8rem}
+/* En plats som saknas skrivs dämpat, inte som en varning */
+.plsak{color:var(--bla-80);font-style:italic;border-bottom:1px dashed currentColor}
+/* Påbörjad rutin som inte är sparad i ett ärende */
+.ar.ejsparad{border-left-color:var(--bla-80);background:#fff;outline:2px dashed var(--bla-80);outline-offset:-2px}.ar.ejsparad u{text-decoration:none;font-weight:700;background:none;color:var(--bla);padding:0}
+/* Knappen för meddelande från staben syns under evenemangets namn */
+.lage .stabkn{display:inline-block;margin-top:.35rem;font-style:normal;font-size:1rem;font-weight:500;text-decoration:underline;text-underline-offset:.2em}
+.lage>span{margin-right:.9rem}
+/* Uppgifter som snart ska göras blinkar i 10 sekunder och har sedan en fast markering */
+.hp2.blink{animation-iteration-count:10}.falt>header .hsnart{animation:none}
+/* Vinden på halv skärm: kort text om att siffran är högsta byn */
+.vmaxt{display:none}.halv .vvind small.vmaxt,.dvanster .vvind small.vmaxt{display:block;font-size:1rem;line-height:1.1}
+/* Färgförklaring för artistanalysen */
+.fkl{display:inline-block;padding:0 .45rem;border-radius:var(--radie-liten);font-weight:600;white-space:nowrap}.fkl.gron{background:var(--gron);color:#fff}.fkl.gul{background:var(--gulk);color:var(--bla)}.fkl.org{background:var(--org);color:var(--bla)}.fkl.rod{background:var(--rod);color:#fff}.fkl.ej{background:var(--b3);color:#fff}
+/* Kortkommandon */
+.kortk dl{display:grid;gap:.4rem;margin:1rem 0}.kortk dl div{display:grid;grid-template-columns:4.5rem 1fr;align-items:center}.kortk kbd{display:inline-block;border:1px solid var(--kant-stark);border-radius:var(--radie-liten);padding:.1rem .45rem}
+button.lank{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+/* Större klickytor: bockrutor, fäll ihop i trädet och ärenderader */
+.bock{position:relative;width:2.1rem;height:2.1rem}.bock::before{content:"";position:absolute;inset:-.45rem}
+.ofall{min-width:2.4rem;height:2rem;font-size:1rem}
+.tat .ar{padding-block:.3rem}
+.gig.org,.gig.org.slut,.fkl.org{color:#000}
+/* Text som ska läsas är minst 16 px, som designsystemet anger */
+.vc small,.tj small,.tj em,.rutk,.guide .utk,.topp2 small,.santal em,.rptal small,.ovans,.ovl .av,.insant,.vtab th,.vvind small,.spar i,.falt>header .mer{font-size:max(1rem,16px)}
+/* Vem har rollen: talgruppen får den plats den behöver, långa rollnamn bryts i stället för att gå in i telefonnumret */
+.tj{grid-template-columns:minmax(0,1fr) auto auto}.tj b{overflow-wrap:anywhere;hyphens:auto}
+.dagflik button small{font-size:max(1rem,16px)}
+.schscen h3 small{font-size:max(1rem,16px)}
+/* Gammalt väder syns tydligt i bandet */
+.vad.gammal{background:var(--ljusgul);color:var(--bla);padding:.45rem .8rem;border-radius:var(--radie-liten);font-weight:600}.vad.gammal small{color:var(--bla)}
+/* Fokusringen i menyraden ritas inåt så att den inte klipps */
+.rad nav a:focus-visible,.rad .nytt:focus-visible,.rad button:focus-visible{outline-offset:-3px}
+/* Anteckningsfältet ligger i den fasta raden ovanför frågan */
+.guide .beslut .gnot{margin:0 0 .4rem}
