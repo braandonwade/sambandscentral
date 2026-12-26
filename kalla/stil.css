@@ -676,3 +676,11 @@ time,.nr,.ur,.tjtel,.stid{font-variant-numeric:tabular-nums}
 .tj em{background:none;border:1px solid var(--b3);font-size:.9rem;font-weight:500;text-align:center;padding:0 .3rem}.tj em.tom{border:0}
 body.exempelvy #rad::after{content:"Exempeldata visas, inte skarpt läge";display:block;text-align:center;font-weight:700;color:#00265a;padding:.2rem;background:repeating-linear-gradient(-45deg,#fac6cb 0 16px,#f3a9b2 16px 32px)}
 .vchip.a2{background:var(--gulk)}
+/* Rutiner som rutor */
+.rrutor{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:.7rem}
+.rrutor li{display:flex;flex-direction:column;background:#fff;border:1px solid #c9d6e3;border-top:.35rem solid var(--navy)}
+.rrutor li.akut{border-top-color:var(--rod)}
+.rruta{flex:1;display:flex;flex-direction:column;gap:.4rem;padding:.7rem .9rem .5rem;text-decoration:none;color:var(--ink)}
+.rruta:hover{background:var(--ice)}.rruta .ik{width:2rem;height:2rem}.rruta b{font-size:1.15rem;line-height:1.2}.rruta small{font-size:.9rem}
+.rfot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.2rem .4rem .3rem .9rem;border-top:1px solid #e3ebf2}
+.rutk{font-style:normal;font-size:.9rem;color:#3b5578}

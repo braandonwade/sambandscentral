@@ -52,15 +52,6 @@ function vadKort(nu) {
   ${askPrognos ? `<span class="vchip a2">${BLIXT}Åskrisk ${kl(askPrognos.t)}</span>` : ''}</a>`;
 }
 
-/* Väderraden i schemat, en ruta per timme */
-function vaderBana(X, A, E, nu) {
-  const d = timmar().filter(x => x.t + TIM > A && x.t < E); if (!d.length || !farsk('smhi')) return '';
-  return `<span class="namn sv">Väder</span><div class="bana vbana"><div class="spar">${d.map(x => {
-    const l = Math.max(0, X(x.t)), r = Math.min(100, X(x.t + TIM)), n = vNiva(x), vad = [askNiva(x) === 2 ? 'åska' : '', regnNiva(x.mm) ? mmTxt(x.mm) + ' mm' : '', byNiva(x.by) ? 'byar ' + Math.round(x.by) : ''].filter(Boolean);
-    return `<a href="#vader" class="vt n${n} ${x.t + TIM < nu ? 'forbi' : ''}" style="left:${l}%;width:${r - l}%" title="${kl(x.t)}: ${esc(SYM[x.sym] || '')}, ${Math.round(x.temp)}°, byar ${Math.round(x.by)} m/s${+x.mm >= .1 ? ', ' + mmTxt(x.mm) + ' mm' : ''}">${vIkon(x.sym, x.t)}<b>${Math.round(x.temp)}°</b><span>${vad.length ? esc(vad.join(', ')) : Math.round(x.by) + ' m/s'}</span></a>`;
-  }).join('')}</div></div>`;
-}
-
 /* ---------- Sidan Väder ---------- */
 function vDiagram(d, nu) {
   const W = Math.round(Math.max(640, Math.min(2400, ($('#sida')?.clientWidth || 1000) - 80))), PL = 62, PR = 14, a = d[0].t, e = d.at(-1).t + TIM, X = t => PL + (t - a) / (e - a) * (W - PL - PR), bw = X(a + TIM) - X(a);
